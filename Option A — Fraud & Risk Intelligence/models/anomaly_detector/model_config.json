@@ -1,0 +1,65 @@
+{
+    "artifact_filename": "isolation_forest.joblib",
+    "model_configuration": {
+        "algorithm": "IsolationForest",
+        "excluded_features": [
+            "new_device_count_7d"
+        ],
+        "feature_columns": [
+            "transaction_count_7d",
+            "transaction_count_30d",
+            "average_transaction_amount_30d",
+            "max_transaction_amount_30d",
+            "failed_login_count_7d",
+            "distinct_devices_30d",
+            "distinct_ip_count_30d"
+        ],
+        "feature_pipeline_version": "feature_pipeline_v1.0",
+        "model_feature_count": 7,
+        "model_parameters": {
+            "contamination": "auto",
+            "max_samples": "auto",
+            "n_estimators": 200,
+            "n_jobs": -1,
+            "random_state": 42
+        },
+        "model_version": "iforest_v1.0",
+        "preprocessing": {
+            "add_indicator": true,
+            "imputer": "SimpleImputer",
+            "keep_empty_features": true,
+            "strategy": "median"
+        },
+        "source_feature_count": 8
+    },
+    "training_metadata": {
+        "algorithm": "IsolationForest",
+        "excluded_features": [
+            "new_device_count_7d"
+        ],
+        "excluded_records": 0,
+        "feature_columns": [
+            "transaction_count_7d",
+            "transaction_count_30d",
+            "average_transaction_amount_30d",
+            "max_transaction_amount_30d",
+            "failed_login_count_7d",
+            "distinct_devices_30d",
+            "distinct_ip_count_30d"
+        ],
+        "feature_pipeline_version": "feature_pipeline_v1.0",
+        "model_feature_count": 7,
+        "model_parameters": {
+            "contamination": "auto",
+            "max_samples": "auto",
+            "n_estimators": 200,
+            "n_jobs": -1,
+            "random_state": 42
+        },
+        "model_version": "iforest_v1.0",
+        "source_feature_count": 8,
+        "training_as_of": "2026-10-31T17:00:00+00:00",
+        "training_records": 300,
+        "training_status": "completed"
+    }
+}

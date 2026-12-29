@@ -10,3 +10,4 @@ AI yang digunakan adalah ChatGPT Free Tier
 3. PRD selesai dibuat pukul 20.50
 4. Istirahat
 5. Lanjut lagi pukul 11.00 (29-12-2026)
+6. Istirahat di pukul 16.00, lanjut lagi di pukul 16.30

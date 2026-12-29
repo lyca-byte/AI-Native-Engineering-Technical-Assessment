@@ -6,7 +6,6 @@ from sqlalchemy.orm import Session
 
 from app.feature_engineering.feature_engineering_service import (
     ACTIVITY_START_UTC,
-    FeatureEngineeringService,
 )
 from app.models import CustomerProfile, LoginEvent, Transaction
 
@@ -24,20 +23,30 @@ class NewDeviceFeatureService:
         return value.astimezone(timezone.utc)
 
     @classmethod
-    def has_complete_customer_history(cls, customer, as_of):
+    def has_sufficient_customer_history(
+        cls,
+        customer,
+        window_start,
+    ):
         """
         Check whether the available dataset covers the customer's
-        full activity history from registration until as_of.
+        device history needed before the 7-day observation window.
+
+        Customers registered before the dataset activity period are
+        excluded because earlier device usage may be unavailable.
         """
 
         registration_date = cls.normalize_datetime_for_comparison(
             customer.registration_date
         )
 
-        # The dataset must cover the customer's history from registration.
+        normalized_window_start = cls.normalize_datetime_for_comparison(
+            window_start
+        )
+
         return (
             registration_date >= ACTIVITY_START_UTC
-            and registration_date <= as_of
+            and registration_date < normalized_window_start
         )
 
     @classmethod
@@ -71,24 +80,7 @@ class NewDeviceFeatureService:
             ),
         }
 
-        # Check dataset-level coverage of the requested 7-day window.
         if window["status"] != "complete":
-            return {
-                **result_metadata,
-                "features": {
-                    feature_name: None,
-                },
-                "feature_status": {
-                    feature_name: "insufficient_history",
-                },
-            }
-
-        # Check whether the dataset contains the customer's full
-        # activity history from registration until as_of.
-        if not cls.has_complete_customer_history(
-            customer,
-            context["as_of"],
-        ):
             return {
                 **result_metadata,
                 "features": {
@@ -102,7 +94,20 @@ class NewDeviceFeatureService:
         window_start = window["window_start"]
         window_end = window["window_end"]
 
-        # Retrieve devices used before the 7-day window from login events.
+        if not cls.has_sufficient_customer_history(
+            customer,
+            window_start,
+        ):
+            return {
+                **result_metadata,
+                "features": {
+                    feature_name: None,
+                },
+                "feature_status": {
+                    feature_name: "insufficient_history",
+                },
+            }
+
         previous_login_devices = db.execute(
             select(LoginEvent.device_id).where(
                 LoginEvent.customer_id == customer_id,
@@ -110,7 +115,6 @@ class NewDeviceFeatureService:
             )
         ).scalars().all()
 
-        # Retrieve devices used before the 7-day window from transactions.
         previous_transaction_devices = db.execute(
             select(Transaction.device_id).where(
                 Transaction.customer_id == customer_id,
@@ -123,7 +127,6 @@ class NewDeviceFeatureService:
             | set(previous_transaction_devices)
         )
 
-        # Retrieve devices used within the 7-day window from login events.
         recent_login_devices = db.execute(
             select(LoginEvent.device_id).where(
                 LoginEvent.customer_id == customer_id,
@@ -132,7 +135,6 @@ class NewDeviceFeatureService:
             )
         ).scalars().all()
 
-        # Retrieve devices used within the 7-day window from transactions.
         recent_transaction_devices = db.execute(
             select(Transaction.device_id).where(
                 Transaction.customer_id == customer_id,
@@ -146,7 +148,6 @@ class NewDeviceFeatureService:
             | set(recent_transaction_devices)
         )
 
-        # A new device appears in recent activity but not in prior history.
         new_devices = recently_used_devices - previously_used_devices
 
         if not recently_used_devices:

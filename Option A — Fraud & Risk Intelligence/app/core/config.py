@@ -1,8 +1,10 @@
+
 import os
 from pathlib import Path
 
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parents[2]
+
 
 class Settings:
     """Application configuration."""
@@ -28,8 +30,20 @@ class Settings:
     PROCESSED_DATA_DIR: Path = BASE_DIR / "data" / "processed"
     QUARANTINE_DATA_DIR: Path = BASE_DIR / "data" / "quarantine"
 
+    # Machine learning model directories
+    MODEL_DIR: Path = BASE_DIR / "models"
+    ANOMALY_MODEL_DIR: Path = MODEL_DIR / "anomaly_detector"
+
+    ANOMALY_MODEL_PATH: Path = (
+        ANOMALY_MODEL_DIR / "isolation_forest.joblib"
+    )
+    ANOMALY_MODEL_CONFIG_PATH: Path = (
+        ANOMALY_MODEL_DIR / "model_config.json"
+    )
+
     # Application directories
     TEMPLATE_DIR: Path = BASE_DIR / "app" / "templates"
     STATIC_DIR: Path = BASE_DIR / "app" / "static"
+
 
 settings = Settings()
