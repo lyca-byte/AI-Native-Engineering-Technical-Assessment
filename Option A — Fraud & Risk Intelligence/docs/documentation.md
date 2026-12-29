@@ -1,0 +1,12 @@
+# Waktu Pengerjaan
+Option A mulai dikerjakan `Senin (28-12-2026) pukul 19.35-[]`
+
+> **Note:**  
+AI yang digunakan adalah ChatGPT Free Tier
+
+# Step Pengerjaan
+1. Membaca dan memahami maksud option A.
+2. Meminta chatgpt untuk membuat PRD terlebih dahulu sebelum melanjutkan ke proses teknis, kemudian melakukan pengecekan hasil prd yang dibuat oleh chatgpt.
+3. PRD selesai dibuat pukul 20.50
+4. Istirahat
+5. 

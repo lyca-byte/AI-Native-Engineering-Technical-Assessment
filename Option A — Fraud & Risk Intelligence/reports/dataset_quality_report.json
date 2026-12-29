@@ -1,0 +1,180 @@
+{
+    "dataset_structure": {
+        "customers": {
+            "record_count": 300,
+            "column_count": 7,
+            "columns": [
+                "customer_id",
+                "full_name",
+                "email",
+                "phone_number",
+                "registration_date",
+                "account_status",
+                "legacy_blocked"
+            ]
+        },
+        "devices": {
+            "record_count": 50,
+            "column_count": 5,
+            "columns": [
+                "device_id",
+                "device_type",
+                "operating_system",
+                "browser",
+                "first_seen_at"
+            ]
+        },
+        "logins": {
+            "record_count": 2001,
+            "column_count": 7,
+            "columns": [
+                "event_id",
+                "customer_id",
+                "device_id",
+                "event_timestamp",
+                "ip_address",
+                "location",
+                "login_status"
+            ]
+        },
+        "transactions": {
+            "record_count": 3001,
+            "column_count": 8,
+            "columns": [
+                "transaction_id",
+                "customer_id",
+                "device_id",
+                "transaction_timestamp",
+                "amount",
+                "transaction_type",
+                "transaction_status",
+                "merchant_id"
+            ]
+        },
+        "reviews": {
+            "record_count": 45,
+            "column_count": 5,
+            "columns": [
+                "review_id",
+                "customer_id",
+                "review_timestamp",
+                "outcome",
+                "analyst_note"
+            ]
+        }
+    },
+    "status_distribution": {
+        "logins": {
+            "Success": 1447,
+            "Failed": 553,
+            "Unknown": 1
+        },
+        "transactions": {
+            "Success": 2371,
+            "Failed": 420,
+            "Pending": 209,
+            "Reversed": 1
+        },
+        "customers": {
+            "Active": 251,
+            "Inactive": 35,
+            "Suspended": 14
+        },
+        "reviews": {
+            "confirmed_legitimate": 21,
+            "confirmed_fraud": 20,
+            "inconclusive": 4
+        }
+    },
+    "transaction_amounts": {
+        "total_records": 3001,
+        "valid_amounts": 3001,
+        "invalid_amounts": 0,
+        "negative_amounts": 1,
+        "zero_amounts": 0,
+        "minimum": -50000.0,
+        "maximum": 3763990.16,
+        "mean": 133086.08102632454,
+        "median": 56825.66,
+        "standard_deviation": 198586.72936519995,
+        "percentile_95": 476003.62,
+        "percentile_99": 873075.6
+    },
+    "customer_activity": {
+        "customer_count": 300,
+        "customers_with_login": 80,
+        "customers_with_transactions": 80,
+        "customers_without_activity": 220,
+        "average_logins": 6.663333333333333,
+        "average_transactions": 9.996666666666666,
+        "maximum_logins": 42,
+        "maximum_transactions": 53
+    },
+    "shared_devices": {
+        "devices_used": 41,
+        "shared_devices": 13,
+        "devices_used_by_3_or_more_customers": 10,
+        "maximum_customers_per_device": 7
+    },
+    "data_quality": {
+        "customers": {
+            "missing_identifiers": 0,
+            "duplicate_identifiers": 0,
+            "duplicate_rows": 0
+        },
+        "devices": {
+            "missing_identifiers": 0,
+            "duplicate_identifiers": 0,
+            "duplicate_rows": 0
+        },
+        "logins": {
+            "missing_identifiers": 1,
+            "duplicate_identifiers": 1,
+            "duplicate_rows": 1,
+            "unknown_customer_references": 2,
+            "unknown_device_references": 1
+        },
+        "transactions": {
+            "missing_identifiers": 1,
+            "duplicate_identifiers": 1,
+            "duplicate_rows": 1,
+            "unknown_customer_references": 2,
+            "unknown_device_references": 1
+        },
+        "reviews": {
+            "missing_identifiers": 0,
+            "duplicate_identifiers": 0,
+            "duplicate_rows": 0
+        }
+    },
+    "timestamps": {
+        "customers": {
+            "total": 300,
+            "valid": 300,
+            "invalid": 0
+        },
+        "devices": {
+            "total": 50,
+            "valid": 50,
+            "invalid": 0
+        },
+        "logins": {
+            "total": 2001,
+            "valid": 2000,
+            "invalid": 1,
+            "out_of_activity_period": 0
+        },
+        "transactions": {
+            "total": 3001,
+            "valid": 3000,
+            "invalid": 1,
+            "out_of_activity_period": 0
+        },
+        "reviews": {
+            "total": 45,
+            "valid": 45,
+            "invalid": 0,
+            "outside_review_period": 0
+        }
+    }
+}
