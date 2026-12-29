@@ -4,7 +4,7 @@ from app.models.login_event import LoginEvent
 from app.models.transaction import Transaction
 from app.models.reviewed_outcome import ReviewedOutcome
 from app.models.ingestion_batch import IngestionBatch
-
+from app.models.customer_feature import CustomerFeature
 
 __all__ = [
     "CustomerProfile",
@@ -13,4 +13,5 @@ __all__ = [
     "Transaction",
     "ReviewedOutcome",
     "IngestionBatch",
+    "CustomerFeature",
 ]
