@@ -1,0 +1,301 @@
+customer_id,full_name,email,phone_number,registration_date,account_status,legacy_blocked
+CUST0001,"Balidin Dongoran, S.T.",ivanmandala@example.net,+62 (081) 960-0133,2026-05-12 08:46:46+00:00,Active,False
+CUST0002,Drs. Akarsana Purwanti,salsabilapalastri@example.com,+62-0794-026-5423,2025-04-19 02:10:31+00:00,Active,False
+CUST0003,"Tgk. Baktiono Iswahyudi, S.Sos",tambamalik@example.net,+62 (0078) 161 8495,2025-03-09 05:39:26+00:00,Active,False
+CUST0004,R.A. Tiara Hidayat,wijayantijaga@example.com,+62 (031) 647 5255,2025-06-30 10:06:48+00:00,Active,False
+CUST0005,Mumpuni Santoso,sudiatirahmi@example.org,0832764835,2026-05-20 11:43:26+00:00,Active,False
+CUST0006,"Cut Ghaliyati Firmansyah, S.Psi",esantoso@example.org,+62 (376) 724 2388,2025-08-04 18:51:02+00:00,Active,False
+CUST0007,Ulva Padmasari,zpadmasari@example.com,+62-0287-101-2269,2026-06-26 23:15:41+00:00,Active,False
+CUST0008,Harsana Wibowo,qnuraini@example.net,+62-18-451-4627,2026-08-16 17:33:43+00:00,Active,False
+CUST0009,Xanana Saptono,cinthiakurniawan@example.net,+62 (0893) 252-8809,2025-09-24 20:47:57+00:00,Active,False
+CUST0010,Nurul Budiyanto,tarihoranluwes@example.org,+62-039-117-1822,2026-02-21 05:00:58+00:00,Active,False
+CUST0011,"Jaswadi Pudjiastuti, S.E.",elvina96@example.org,0834657871,2025-08-16 10:14:21+00:00,Active,False
+CUST0012,Darmanto Haryanto,artanto98@example.org,+62-0010-310-5183,2026-03-25 03:37:26+00:00,Active,False
+CUST0013,Salsabila Laksita,ghaliyatimustofa@example.net,(0376) 311-6566,2026-08-24 04:02:18+00:00,Active,False
+CUST0014,Zelaya Habibi,halimreksa@example.net,+62 (133) 387 2624,2025-03-20 03:48:11+00:00,Active,False
+CUST0015,Hilda Hutagalung,gpudjiastuti@example.org,0801326773,2025-05-07 01:05:31+00:00,Active,False
+CUST0016,"drg. Almira Marbun, S.Sos",wibisonokarta@example.com,+62 (0687) 234-3098,2026-06-15 15:15:07+00:00,Active,False
+CUST0017,Pangeran Sihotang,hardiansyahlaila@example.com,088 208 1219,2026-07-21 00:54:31+00:00,Active,False
+CUST0018,Mursita Prakasa,klazuardi@example.org,+62-091-699-8543,2026-05-12 19:27:36+00:00,Active,False
+CUST0019,"Nasrullah Sihotang, S.H.",prima24@example.com,+62 (107) 991 1838,2026-08-20 11:24:11+00:00,Active,True
+CUST0020,Diah Tampubolon,prasastaokta@example.com,+62 (78) 498-0841,2025-09-02 17:28:15+00:00,Active,False
+CUST0021,Eman Latupono,puspasarigalang@example.com,+62 (0935) 348-7401,2026-03-17 06:00:08+00:00,Inactive,False
+CUST0022,"Indra Saefullah, S.Gz",sitoruselon@example.net,+62 (0278) 680 1128,2025-11-04 00:06:47+00:00,Inactive,False
+CUST0023,Rafid Uwais,satyamahendra@example.org,+62 (0505) 331-5869,2025-04-19 03:53:52+00:00,Active,False
+CUST0024,"Eva Prakasa, S.E.",rudidongoran@example.org,+62 (634) 216 0733,2026-03-30 18:28:21+00:00,Active,False
+CUST0025,"Dr. Kamaria Samosir, S.H.",asirwadawahyuni@example.org,(054) 145 8685,2025-04-18 03:41:26+00:00,Active,True
+CUST0026,Bambang Rajata,kaniasaptono@example.org,+62 (096) 556-9816,2025-03-26 21:00:28+00:00,Active,False
+CUST0027,R.A. Hamima Gunawan,hadriansyah@example.net,+62-561-595-1484,2026-04-08 22:52:12+00:00,Active,False
+CUST0028,"Hasan Simbolon, S.Sos",irma23@example.com,(029) 946 8044,2026-02-15 16:24:22+00:00,Active,False
+CUST0029,Irfan Prastuti,wadi77@example.net,+62-872-148-9513,2026-06-13 02:24:06+00:00,Active,False
+CUST0030,"Galak Prasetyo, S.Kom",asirwandagunawan@example.org,(0917) 693-6763,2025-07-26 22:58:55+00:00,Active,False
+CUST0031,Marwata Ardianto,anggrainiismail@example.org,087 083 1727,2025-05-03 13:16:27+00:00,Active,False
+CUST0032,"Karta Purwanti, M.Ak",timbul98@example.com,0872774348,2025-07-24 06:55:39+00:00,Suspended,False
+CUST0033,Sari Permadi,tasnim14@example.org,+62 (0558) 122 3623,2025-03-24 08:38:29+00:00,Inactive,False
+CUST0034,Heryanto Wasita,halima76@example.org,+62-669-096-7054,2026-04-18 17:01:39+00:00,Active,False
+CUST0035,"dr. Simon Andriani, M.Pd",ayuprasetya@example.com,(070) 656-2729,2026-08-28 11:38:58+00:00,Inactive,False
+CUST0036,Dt. Umaya Wijaya,hutasoitsyahrini@example.com,+62 (72) 046 5375,2026-01-15 05:16:14+00:00,Active,False
+CUST0037,Vanya Wibowo,saiful41@example.com,+62-80-531-0033,2025-08-27 13:28:43+00:00,Active,False
+CUST0038,"Cut Sarah Mangunsong, S.H.",warsitawinarsih@example.org,+62-745-299-1241,2025-03-02 21:08:16+00:00,Active,False
+CUST0039,Cut Ira Permata,twidodo@example.org,+62 (093) 149 1905,2026-08-14 11:39:07+00:00,Active,False
+CUST0040,dr. Mitra Uwais,mayasarisalimah@example.com,+62-67-165-7262,2026-03-03 18:04:54+00:00,Active,False
+CUST0041,"Putri Yulianti, S.T.",bhastuti@example.net,+62 (0531) 473 7996,2025-06-14 05:12:16+00:00,Inactive,False
+CUST0042,Ana Lailasari,galih73@example.com,+62 (0549) 480 8313,2026-07-08 11:19:55+00:00,Active,False
+CUST0043,"Laila Lestari, M.Pd",zahrakusmawati@example.net,(0701) 436-3495,2025-12-06 23:46:38+00:00,Inactive,False
+CUST0044,Puspa Nuraini,soleh85@example.com,(0444) 313 5182,2025-02-19 10:31:45+00:00,Active,False
+CUST0045,Darijan Laksmiwati,maria89@example.com,+62 (034) 352-4082,2025-06-20 18:08:58+00:00,Active,False
+CUST0046,Aurora Habibi,zelda27@example.org,+62-94-777-5204,2025-02-22 01:25:59+00:00,Inactive,False
+CUST0047,"Dr. Calista Haryanto, S.Sos",khidayanto@example.net,+62-022-941-3186,2025-07-04 13:43:40+00:00,Active,False
+CUST0048,Ir. Widya Safitri,elisawibowo@example.com,(0496) 499 0913,2026-07-16 13:16:08+00:00,Inactive,False
+CUST0049,"Danuja Saptono, S.Pt",jatmikonatsir@example.net,+62 (020) 679 7403,2026-01-03 01:51:16+00:00,Active,False
+CUST0050,Tiara Suryono,rhidayanto@example.org,+62 (0936) 183 2421,2025-12-01 12:22:35+00:00,Active,False
+CUST0051,Catur Samosir,tomi17@example.net,+62 (0648) 877-1906,2025-02-11 18:49:26+00:00,Active,False
+CUST0052,"Janet Suartini, S.T.",iswahyudijagapati@example.net,+62-49-027-8742,2025-11-09 10:24:16+00:00,Active,False
+CUST0053,drg. Siska Lestari,halimahmursinin@example.com,+62 (512) 567 4680,2025-05-29 12:29:52+00:00,Active,False
+CUST0054,Clara Sihotang,marsudi16@example.net,+62-87-603-8597,2025-08-05 01:27:28+00:00,Active,False
+CUST0055,"Ilyas Habibi, S.Kom",hasna24@example.com,(0109) 324-8086,2026-03-04 03:48:26+00:00,Active,False
+CUST0056,Darmanto Latupono,plazuardi@example.org,(0484) 677-3782,2025-01-12 04:06:22+00:00,Suspended,False
+CUST0057,Fitriani Rahimah,cahyonosaefullah@example.com,+62 (840) 449 9727,2025-05-09 21:15:49+00:00,Active,False
+CUST0058,drg. Gangsar Sitorus,uhasanah@example.org,+62-0963-605-7662,2025-02-15 06:02:35+00:00,Active,False
+CUST0059,Ani Mahendra,daliono71@example.net,(0026) 217 4596,2025-12-20 02:58:14+00:00,Active,False
+CUST0060,"Bajragin Sitompul, M.Pd",osimanjuntak@example.net,(0809) 134-3161,2026-03-08 09:16:20+00:00,Active,False
+CUST0061,"Ir. Niyaga Januar, M.M.",zulfasalahudin@example.org,+62-050-455-6238,2025-06-18 19:14:19+00:00,Suspended,False
+CUST0062,Padmi Zulaika,ganepnatsir@example.org,(093) 792 3747,2026-08-04 16:16:30+00:00,Active,False
+CUST0063,Salwa Anggriawan,rsuwarno@example.net,+62 (17) 594-6474,2026-02-17 05:54:31+00:00,Active,False
+CUST0064,Harjo Laksmiwati,prakasaprabowo@example.net,+62 (944) 064-0909,2025-05-25 01:01:42+00:00,Active,False
+CUST0065,"Najwa Suwarno, S.H.",ismail39@example.com,+62 (10) 470 9521,2025-11-10 07:55:18+00:00,Active,False
+CUST0066,Jane Agustina,himawanmustofa@example.net,+62 (884) 247-4517,2026-04-07 11:38:25+00:00,Active,False
+CUST0067,Caket Prasetyo,xpuspita@example.org,(004) 817 5496,2026-03-15 17:35:36+00:00,Active,False
+CUST0068,"Hj. Kasiyah Kurniawan, S.H.",ndongoran@example.net,+62 (931) 746 1200,2026-07-10 23:46:58+00:00,Active,False
+CUST0069,Nilam Latupono,prakasagawati@example.org,(075) 869 2617,2026-05-17 02:00:24+00:00,Active,False
+CUST0070,drg. Indah Firmansyah,ibrahim77@example.org,+62 (158) 506-4317,2025-02-26 01:18:06+00:00,Active,False
+CUST0071,Mujur Prabowo,hardiansyahmulyanto@example.org,+62 (93) 183 9335,2025-03-19 08:47:08+00:00,Active,False
+CUST0072,"R.M. Pandu Riyanti, S.Ked",elvin28@example.com,+62 (10) 205-3950,2025-09-28 18:59:46+00:00,Inactive,False
+CUST0073,Eman Habibi,saifulnovitasari@example.org,+62 (077) 589 1783,2025-05-03 05:36:50+00:00,Active,False
+CUST0074,Cut Titi Wahyuni,vero00@example.com,(061) 771 1592,2026-05-23 16:00:07+00:00,Active,False
+CUST0075,Budi Saefullah,prabowo98@example.com,(0896) 118 3673,2026-05-30 23:27:43+00:00,Active,False
+CUST0076,Jessica Hasanah,uagustina@example.org,+62 (654) 527 1111,2025-03-24 20:17:42+00:00,Active,False
+CUST0077,Cinta Wahyudin,idahalim@example.net,0885165604,2025-06-13 07:25:16+00:00,Active,False
+CUST0078,Tgk. Kamila Jailani,galakwahyuni@example.com,+62-0158-514-9368,2025-07-24 18:00:59+00:00,Active,False
+CUST0079,"Drs. Luwes Wulandari, M.Pd",sudiatitira@example.net,+62 (0024) 455 0229,2025-02-09 03:57:36+00:00,Active,False
+CUST0080,"Himawan Hidayat, S.E.I",iswahyudifebi@example.org,(067) 525 4599,2025-01-03 11:05:47+00:00,Active,False
+CUST0081,Tasdik Habibi,galihsafitri@example.org,+62 (047) 679 7643,2025-05-06 05:06:22+00:00,Active,False
+CUST0082,"Dr. Balijan Situmorang, S.Farm",suryonoviolet@example.net,(0840) 369-0034,2025-01-08 05:15:22+00:00,Active,False
+CUST0083,Pranata Mandala,labuh51@example.org,(0622) 683-8851,2025-04-26 11:34:23+00:00,Active,False
+CUST0084,Zelda Gunarto,dbudiyanto@example.org,+62 (969) 664 1605,2025-04-25 17:40:05+00:00,Active,False
+CUST0085,Rama Safitri,ftarihoran@example.com,+62 (036) 968-1645,2025-01-31 16:41:39+00:00,Inactive,False
+CUST0086,Ganda Narpati,melanirahmi@example.org,088 355 2312,2025-03-21 13:12:43+00:00,Active,False
+CUST0087,Faizah Natsir,taliahutagalung@example.org,(0799) 799-5527,2026-04-27 18:58:08+00:00,Active,False
+CUST0088,Jarwadi Handayani,kunthara90@example.com,081 477 0054,2025-05-06 22:15:08+00:00,Suspended,False
+CUST0089,Mariadi Iswahyudi,lhariyah@example.net,+62-079-359-7820,2025-01-19 23:03:04+00:00,Active,False
+CUST0090,Ciaobella Siregar,mayasarisafina@example.org,+62-037-788-9255,2025-11-16 11:53:22+00:00,Active,False
+CUST0091,Kayla Wasita,winda90@example.net,+62 (151) 864 4925,2025-07-26 22:37:08+00:00,Active,False
+CUST0092,Lamar Wijayanti,naradisaragih@example.net,(029) 148 6528,2025-01-30 18:52:44+00:00,Inactive,False
+CUST0093,Mariadi Winarsih,xmelani@example.org,+62 (423) 573-3221,2025-12-24 05:40:27+00:00,Active,False
+CUST0094,Zulfa Januar,wijayantimuni@example.net,+62 (96) 222 9270,2025-06-22 20:35:46+00:00,Active,False
+CUST0095,Karimah Wastuti,tirtasuryatmi@example.com,(0383) 473 5977,2025-02-23 15:05:47+00:00,Suspended,False
+CUST0096,"T. Prayogo Wibowo, M.TI.",mmarpaung@example.net,+62 (40) 758 1814,2025-11-07 03:32:42+00:00,Active,False
+CUST0097,Prabowo Marpaung,uda82@example.com,+62 (037) 506 0685,2025-01-22 03:30:40+00:00,Active,False
+CUST0098,Harsana Hutapea,ikin05@example.org,+62 (220) 472 7790,2025-07-25 21:39:06+00:00,Active,False
+CUST0099,Ajiman Rajasa,ejapudjiastuti@example.net,086 143 4103,2025-09-01 08:22:08+00:00,Active,False
+CUST0100,Suci Oktaviani,hharyanto@example.com,0808932460,2026-03-24 13:22:48+00:00,Active,False
+CUST0101,dr. Halima Pertiwi,qnashiruddin@example.net,+62 (085) 188 8880,2026-02-08 13:01:03+00:00,Inactive,False
+CUST0102,Nadine Gunawan,qwahyudin@example.net,+62-51-531-9520,2026-07-30 23:57:06+00:00,Active,False
+CUST0103,Puji Sirait,yessihariyah@example.net,(0221) 704-3030,2026-05-31 15:17:16+00:00,Inactive,False
+CUST0104,Ira Mulyani,epalastri@example.com,+62-034-505-4156,2025-04-07 12:11:03+00:00,Active,False
+CUST0105,Uli Farida,lsirait@example.com,(0584) 161-6928,2025-11-13 21:59:44+00:00,Active,False
+CUST0106,Janet Jailani,simbolontania@example.com,+62 (0796) 275-7059,2025-05-29 17:09:30+00:00,Active,False
+CUST0107,Ika Uyainah,hutagalungusyi@example.net,(058) 202 9702,2025-05-15 21:06:17+00:00,Active,False
+CUST0108,Daryani Yuliarti,nyoman69@example.org,+62 (75) 571 9285,2025-01-01 00:34:02+00:00,Active,False
+CUST0109,Iriana Yulianti,jamil10@example.net,+62 (78) 681-4473,2026-04-16 21:59:28+00:00,Active,False
+CUST0110,Tgk. Talia Lestari,dipamansur@example.org,(0271) 551 8844,2025-06-15 16:40:58+00:00,Active,False
+CUST0111,"R. Tania Uyainah, S.E.",ciaobella31@example.org,+62 (37) 058 9578,2026-07-26 08:18:56+00:00,Active,False
+CUST0112,Luwar Irawan,saragihraden@example.net,(0866) 912-5177,2026-05-07 07:52:21+00:00,Active,False
+CUST0113,"Kariman Situmorang, S.E.I",ekaastuti@example.net,+62-018-242-2535,2025-07-02 03:16:04+00:00,Active,False
+CUST0114,T. Slamet Hutapea,hartana84@example.org,+62 (0981) 829-9229,2025-01-19 16:19:20+00:00,Active,False
+CUST0115,"Rahmi Sirait, M.Farm",dabukkecarub@example.org,+62 (0396) 907 8447,2026-08-20 14:40:46+00:00,Active,False
+CUST0116,Reksa Waskita,umaya10@example.org,(0677) 359 2555,2025-05-31 17:32:07+00:00,Active,False
+CUST0117,Diah Uwais,simanjuntakjayadi@example.com,+62 (047) 321-0469,2025-04-25 07:55:45+00:00,Active,False
+CUST0118,Hilda Manullang,kezia53@example.org,(0877) 470-1687,2026-08-21 19:42:04+00:00,Inactive,False
+CUST0119,Darijan Padmasari,bakti04@example.com,(0480) 162-4565,2026-06-25 05:44:08+00:00,Active,False
+CUST0120,Himawan Habibi,olgapuspasari@example.com,+62 (068) 784 9912,2025-04-04 23:17:17+00:00,Active,False
+CUST0121,Hartana Wahyudin,ilsa52@example.org,086 800 0257,2026-03-10 20:07:21+00:00,Active,False
+CUST0122,drg. Cakrawala Sudiati,marwatasuryatmi@example.com,+62 (69) 495-8887,2026-04-21 13:40:01+00:00,Active,False
+CUST0123,"Padmi Salahudin, M.Kom.",uwaismujur@example.net,+62 (069) 409-7499,2026-03-02 06:04:24+00:00,Active,False
+CUST0124,Najam Habibi,hnarpati@example.net,(023) 091 3075,2025-12-16 06:54:30+00:00,Active,False
+CUST0125,Eka Zulkarnain,rizkimardhiyah@example.net,(0028) 385-7865,2026-08-18 12:48:06+00:00,Active,False
+CUST0126,Jagaraga Nasyidah,hamima54@example.net,(0334) 843-4437,2025-12-08 08:49:10+00:00,Active,False
+CUST0127,Natalia Tampubolon,kamal19@example.net,0866524041,2025-09-06 00:49:05+00:00,Inactive,False
+CUST0128,Maimunah Yolanda,yusuf33@example.net,+62 (0842) 199 3308,2025-10-25 05:17:43+00:00,Active,False
+CUST0129,Makuta Pradipta,januarraden@example.com,(0120) 826-7734,2025-11-13 07:12:10+00:00,Active,False
+CUST0130,Irma Yuliarti,irawanshania@example.net,+62-0802-620-6724,2025-11-23 01:02:34+00:00,Active,False
+CUST0131,Adika Salahudin,sitoruskairav@example.com,0887287431,2025-01-15 21:06:07+00:00,Inactive,False
+CUST0132,Elisa Haryanti,hardana05@example.com,+62-296-685-1612,2025-01-05 06:54:39+00:00,Inactive,False
+CUST0133,Jati Sinaga,adinatarajata@example.com,+62-0745-499-0453,2025-11-22 04:07:22+00:00,Active,False
+CUST0134,Mulyanto Lazuardi,ksamosir@example.com,084 145 9332,2025-06-21 00:08:21+00:00,Active,False
+CUST0135,Eva Hasanah,radika87@example.net,+62-391-878-5191,2025-10-29 17:49:25+00:00,Active,False
+CUST0136,Radit Pudjiastuti,karennasyiah@example.org,+62 (58) 713-9718,2025-05-08 21:39:24+00:00,Active,False
+CUST0137,Yessi Hakim,gmustofa@example.com,(0908) 740 6403,2026-02-19 13:47:10+00:00,Active,False
+CUST0138,Puti Aurora Anggraini,cagak80@example.org,(0046) 226-5676,2025-01-21 18:13:07+00:00,Active,False
+CUST0139,Cindy Zulaika,silviatampubolon@example.org,+62 (86) 823-0047,2025-05-21 20:40:28+00:00,Active,False
+CUST0140,"Najib Palastri, S.Farm",ppradana@example.com,+62 (243) 106-9033,2025-09-11 13:50:50+00:00,Active,False
+CUST0141,Baktianto Riyanti,hassanahmalika@example.net,+62-030-673-8302,2025-11-24 03:32:16+00:00,Active,True
+CUST0142,T. Daruna Permata,kezia95@example.org,+62 (0283) 644-0892,2026-02-23 16:29:59+00:00,Active,False
+CUST0143,"Mustika Aryani, M.Pd",whardiansyah@example.net,(085) 662 4628,2025-02-23 00:08:20+00:00,Active,False
+CUST0144,Halima Prasetyo,edward70@example.net,(068) 826-3435,2025-07-11 18:41:41+00:00,Active,False
+CUST0145,"Bahuwirya Hartati, S.I.Kom",nasyiahharjaya@example.org,+62 (0699) 013 9837,2025-04-08 17:55:46+00:00,Active,False
+CUST0146,Tedi Sitorus,among33@example.net,+62 (073) 936-3854,2025-12-27 21:51:42+00:00,Active,False
+CUST0147,Nadia Nasyidah,latif45@example.net,(0717) 535-5609,2026-04-17 08:54:49+00:00,Suspended,False
+CUST0148,"R.A. Ulya Maulana, S.Ked",intan99@example.net,(042) 353-6937,2025-05-07 21:48:57+00:00,Suspended,True
+CUST0149,Ir. Warsa Sirait,aisyah77@example.org,+62 (228) 728-0801,2025-08-31 00:18:16+00:00,Active,False
+CUST0150,"Hj. Alika Ardianto, S.Farm",rikapradipta@example.org,+62 (03) 875 0997,2026-07-10 01:50:24+00:00,Active,False
+CUST0151,"Jinawi Budiyanto, S.Ked",bbudiman@example.net,+62 (0840) 862 1182,2025-07-08 08:02:26+00:00,Active,False
+CUST0152,Dadi Safitri,nugraha46@example.org,+62 (679) 334-1016,2026-04-12 01:29:01+00:00,Active,False
+CUST0153,Keisha Puspasari,ohakim@example.org,+62 (17) 659-1803,2025-02-01 14:35:02+00:00,Active,False
+CUST0154,Umay Purnawati,csaputra@example.org,+62 (0890) 250 3926,2026-01-28 16:47:33+00:00,Active,False
+CUST0155,Eja Marpaung,jessicawibisono@example.net,0856218501,2026-01-16 11:01:19+00:00,Active,False
+CUST0156,Gina Hutagalung,nurul99@example.com,+62 (047) 735 8662,2025-12-23 19:09:45+00:00,Active,False
+CUST0157,"Lanang Wijayanti, S.Sos",safitrilantar@example.org,+62 (014) 262 6551,2026-05-20 22:24:18+00:00,Active,False
+CUST0158,Adhiarja Samosir,wtarihoran@example.com,+62 (021) 267-8886,2026-01-11 06:02:48+00:00,Active,False
+CUST0159,Akarsana Irawan,irma19@example.net,+62 (604) 661 8398,2025-09-08 01:11:34+00:00,Inactive,False
+CUST0160,Mahdi Wibowo,estiawansantoso@example.com,+62 (0721) 264 6471,2025-12-16 20:33:30+00:00,Active,False
+CUST0161,Hafshah Prayoga,nriyanti@example.org,(0124) 065 9657,2025-10-22 01:52:21+00:00,Active,False
+CUST0162,Mala Yulianti,limarsinaga@example.net,+62-752-654-7935,2026-01-14 09:35:22+00:00,Active,False
+CUST0163,Indah Wijaya,darsirah93@example.net,0828073741,2026-04-08 18:08:05+00:00,Active,True
+CUST0164,"drg. Samiah Mandasari, S.E.I",jayadi42@example.net,(061) 797-9688,2025-05-29 02:32:59+00:00,Active,False
+CUST0165,"drg. Puji Firgantoro, S.I.Kom",kurniawanjamal@example.net,+62 (290) 965-6101,2026-08-12 14:12:48+00:00,Active,False
+CUST0166,Gawati Melani,triwahyudin@example.com,(0982) 507 1461,2025-12-14 19:34:44+00:00,Active,False
+CUST0167,Radika Megantara,leo57@example.org,087 571 7751,2026-06-22 00:50:50+00:00,Active,False
+CUST0168,Aurora Latupono,siregarsalimah@example.org,+62 (38) 282-5867,2026-03-06 14:29:01+00:00,Active,False
+CUST0169,Raditya Waskita,hardanauyainah@example.net,(060) 937-9660,2025-09-14 15:23:48+00:00,Active,False
+CUST0170,"Gabriella Putra, S.T.",permatadamu@example.net,+62 (55) 371-4785,2025-06-28 18:32:26+00:00,Active,False
+CUST0171,drg. Rahmi Wijaya,tampubolonniyaga@example.com,+62 (49) 912-5134,2026-02-20 22:13:41+00:00,Suspended,False
+CUST0172,Cemplunk Wahyudin,calistawibisono@example.com,+62 (96) 627 8282,2026-07-28 09:35:19+00:00,Active,False
+CUST0173,Irma Mandala,lasmonohartati@example.net,+62-050-723-6887,2026-02-12 04:56:24+00:00,Active,False
+CUST0174,Silvia Lestari,fhandayani@example.org,+62 (090) 340 4384,2025-08-18 19:26:03+00:00,Active,True
+CUST0175,Purwadi Haryanti,santosohesti@example.com,0807836134,2026-02-19 13:59:59+00:00,Active,False
+CUST0176,"Cut Mila Saptono, S.I.Kom",faridadaryani@example.org,+62-959-629-2330,2025-08-15 14:49:18+00:00,Active,False
+CUST0177,dr. Patricia Setiawan,marsudisiregar@example.com,+62 (0812) 604 2232,2026-01-16 23:38:31+00:00,Active,False
+CUST0178,"Janet Prayoga, S.Sos",kmegantara@example.net,+62 (0667) 116 8457,2026-01-07 12:52:46+00:00,Active,False
+CUST0179,Jane Prastuti,iswahyudivero@example.net,+62 (186) 363-7454,2026-01-06 18:31:03+00:00,Active,False
+CUST0180,Pia Permata,julilaksita@example.com,+62-001-701-2770,2026-03-24 21:27:14+00:00,Active,False
+CUST0181,Farah Mustofa,galiono41@example.net,+62 (415) 206-4361,2026-03-13 21:05:25+00:00,Inactive,False
+CUST0182,"Cinta Adriansyah, S.Kom",ihutagalung@example.net,+62-0870-051-6271,2026-03-10 04:14:07+00:00,Active,False
+CUST0183,Harjo Irawan,jailaniluis@example.com,+62 (0262) 218-9092,2025-06-25 00:06:47+00:00,Active,False
+CUST0184,Kamaria Prabowo,ridwansusanti@example.net,(0311) 219 6565,2025-08-19 16:03:50+00:00,Inactive,False
+CUST0185,"R.M. Dirja Saefullah, S.Pt",intanrahimah@example.net,+62 (0043) 898-3640,2026-04-28 01:47:18+00:00,Active,False
+CUST0186,"KH. Xanana Permadi, M.Kom.",pkusumo@example.com,+62 (080) 552 6965,2026-08-16 03:27:00+00:00,Active,False
+CUST0187,Ir. Cawuk Halimah,budiyantolili@example.org,+62-43-006-8486,2025-05-02 16:45:23+00:00,Active,False
+CUST0188,Tira Wacana,uyainahgasti@example.net,+62 (41) 418 3285,2025-11-14 00:19:10+00:00,Active,False
+CUST0189,Rini Usada,saragihzelaya@example.com,+62-0031-617-9904,2025-06-29 12:01:47+00:00,Active,False
+CUST0190,"Opung Wahyuni, S.E.",budimanendra@example.net,+62-27-588-4252,2025-02-24 23:53:12+00:00,Active,False
+CUST0191,"Victoria Santoso, S.IP",sitorussidiq@example.com,081 491 7785,2026-05-01 04:55:32+00:00,Active,False
+CUST0192,Jamil Purnawati,omanmanullang@example.com,+62 (091) 380-0030,2025-03-30 20:35:07+00:00,Active,False
+CUST0193,Karimah Winarno,gatotfirgantoro@example.net,(035) 365-4195,2025-04-21 04:28:35+00:00,Active,False
+CUST0194,Jefri Wulandari,nugrohoivan@example.net,+62-061-744-5187,2026-08-05 10:35:01+00:00,Active,False
+CUST0195,Gading Pangestu,jane49@example.org,(0597) 383 2060,2025-12-30 18:09:48+00:00,Active,False
+CUST0196,Kemba Situmorang,sitorusade@example.net,(041) 383 6702,2026-01-24 10:28:39+00:00,Active,False
+CUST0197,"Indah Iswahyudi, S.Gz",ekazulkarnain@example.net,+62 (719) 182-6199,2025-12-02 06:35:52+00:00,Active,True
+CUST0198,Ibrahim Wijayanti,jasmanisiregar@example.com,+62 (655) 743 1329,2025-06-27 12:27:37+00:00,Suspended,False
+CUST0199,Chandra Kurniawan,udahastuti@example.com,(018) 537-4741,2025-01-16 19:43:23+00:00,Suspended,False
+CUST0200,Candrakanta Sihombing,pratamamarwata@example.org,+62 (035) 680 4420,2025-01-31 22:58:21+00:00,Active,False
+CUST0201,Zulaikha Hartati,dacinhariyah@example.org,+62 (10) 032 3651,2025-12-10 04:45:12+00:00,Inactive,False
+CUST0202,Ir. Hana Hutagalung,haryantoharto@example.net,(0215) 107 0296,2026-05-08 18:14:41+00:00,Active,False
+CUST0203,"drg. Najwa Dabukke, S.Sos",wnatsir@example.org,+62 (44) 720-9993,2025-11-13 21:09:36+00:00,Active,False
+CUST0204,"Ega Mandasari, S.Farm",fhalim@example.com,(026) 383 8065,2025-09-13 20:59:09+00:00,Active,False
+CUST0205,Puji Laksita,juli85@example.com,+62 (0205) 930 4078,2025-11-07 17:58:15+00:00,Active,False
+CUST0206,Vivi Padmasari,galuhjanuar@example.org,+62-0480-396-5223,2025-09-02 00:01:29+00:00,Active,False
+CUST0207,dr. Yani Tamba,thamrinjasmin@example.net,+62 (93) 784 2701,2026-02-04 09:46:09+00:00,Active,False
+CUST0208,Daruna Suartini,artanovitasari@example.com,+62-59-325-2500,2025-12-25 12:51:47+00:00,Active,False
+CUST0209,Langgeng Megantara,novitasariomar@example.org,+62 (691) 545-2267,2026-08-11 06:07:20+00:00,Active,False
+CUST0210,"Galiono Natsir, M.Pd",ivan92@example.com,+62 (0422) 096-9029,2025-07-27 03:17:20+00:00,Active,False
+CUST0211,Yessi Suryatmi,saripratiwi@example.org,(0251) 355-2157,2026-06-27 01:19:26+00:00,Active,False
+CUST0212,Eman Pranowo,zaenabhidayat@example.com,+62 (0100) 676 2676,2025-07-05 13:49:40+00:00,Active,True
+CUST0213,Puji Waluyo,kuswandarikezia@example.net,+62-0271-040-5411,2025-11-13 14:29:51+00:00,Active,False
+CUST0214,Ella Waluyo,cakrawalapudjiastuti@example.org,+62 (997) 062 9620,2025-12-25 03:00:43+00:00,Inactive,False
+CUST0215,Gamblang Putra,rezapuspasari@example.net,0844431069,2026-07-11 07:27:15+00:00,Active,False
+CUST0216,drg. Candra Habibi,adiarja61@example.com,(0310) 324-1714,2026-01-10 11:26:38+00:00,Suspended,False
+CUST0217,"dr. Jarwi Lestari, S.T.",yuniarhilda@example.com,+62 (56) 527-0477,2025-10-25 15:33:41+00:00,Active,False
+CUST0218,Genta Santoso,maryadizamira@example.net,+62 (015) 869-3806,2025-04-16 17:41:59+00:00,Inactive,False
+CUST0219,"Drs. Lili Nasyiah, M.Kom.",wawansalahudin@example.org,(008) 989 9217,2025-11-19 00:05:14+00:00,Active,False
+CUST0220,Warta Marbun,harsanamahendra@example.org,(016) 329-4511,2025-01-02 16:49:11+00:00,Active,False
+CUST0221,Puti Widodo,kusuma87@example.org,086 162 2999,2026-05-28 07:11:14+00:00,Active,False
+CUST0222,"R. Wahyu Kurniawan, M.Farm",suwarnogabriella@example.com,(046) 799-7024,2025-09-25 18:34:35+00:00,Active,False
+CUST0223,Dinda Safitri,zfirgantoro@example.com,+62-0074-505-4447,2025-09-07 15:21:52+00:00,Inactive,False
+CUST0224,"Hj. Cinthia Pradana, S.E.I",timbul54@example.net,(091) 373-6785,2025-10-25 04:05:38+00:00,Active,True
+CUST0225,"Cut Oliva Manullang, S.Pt",cinta62@example.net,+62-23-303-0705,2026-08-02 03:18:36+00:00,Active,False
+CUST0226,"Faizah Saefullah, S.I.Kom",zmayasari@example.net,+62 (003) 579-7279,2026-05-31 05:03:23+00:00,Active,False
+CUST0227,Tgk. Gangsar Marpaung,yunita14@example.org,(002) 933 3346,2025-01-29 11:05:44+00:00,Active,False
+CUST0228,Dt. Saka Zulaika,kusmawatieman@example.net,+62 (90) 349-4466,2025-03-19 15:55:54+00:00,Inactive,False
+CUST0229,"dr. Michelle Ramadan, S.Kom",rsihombing@example.net,(091) 085 8994,2025-12-21 14:45:24+00:00,Active,False
+CUST0230,Silvia Kurniawan,vharyanto@example.com,+62 (444) 328 3096,2025-04-30 14:30:06+00:00,Active,False
+CUST0231,"Galuh Zulaika, S.E.I",yolandaalmira@example.com,+62 (0666) 099 3538,2026-04-29 19:23:50+00:00,Active,False
+CUST0232,"Purwanto Kusmawati, S.I.Kom",ganep82@example.com,+62 (072) 482-5135,2026-06-08 11:56:05+00:00,Inactive,False
+CUST0233,Panca Samosir,xsitompul@example.com,+62 (0717) 099-9173,2026-07-12 22:51:49+00:00,Inactive,False
+CUST0234,R. Taswir Zulaika,tnuraini@example.com,+62-022-356-9725,2026-04-25 07:16:43+00:00,Active,False
+CUST0235,"R. Victoria Hutapea, M.Kom.",rina25@example.net,+62-007-432-9271,2025-06-26 09:39:05+00:00,Active,False
+CUST0236,Luwes Fujiati,bwaskita@example.com,(000) 835 0583,2026-05-07 22:54:56+00:00,Active,False
+CUST0237,Murti Ardianto,jabalsitumorang@example.com,+62 (16) 894 2104,2025-08-21 07:27:08+00:00,Inactive,False
+CUST0238,Mutia Nurdiyanti,taswir25@example.com,+62 (326) 033-2309,2025-08-16 13:46:18+00:00,Active,False
+CUST0239,R.M. Bancar Utama,waluyositi@example.com,0890901001,2025-11-16 18:12:04+00:00,Active,False
+CUST0240,Maimunah Wibowo,pudjiastutijohan@example.com,+62 (30) 461 8499,2025-03-03 01:04:36+00:00,Active,False
+CUST0241,"Dina Andriani, S.IP",suryonodarsirah@example.org,(0393) 483-5642,2026-01-22 06:11:23+00:00,Inactive,False
+CUST0242,Kuncara Mandasari,yunilaksmiwati@example.com,+62-0001-197-2181,2025-07-16 23:28:50+00:00,Active,False
+CUST0243,"Tari Januar, S.T.",vinosihombing@example.com,(0012) 045 5611,2025-12-28 01:56:57+00:00,Inactive,False
+CUST0244,"Cut Ajeng Mandala, S.E.",nasrullah79@example.com,+62 (055) 216 6746,2025-12-09 19:26:23+00:00,Inactive,False
+CUST0245,"Zizi Kuswandari, S.Farm",darmantomustofa@example.net,+62-021-697-9729,2025-11-26 06:41:30+00:00,Active,False
+CUST0246,Victoria Tamba,mustofaade@example.com,+62 (067) 014-5089,2025-10-26 12:12:06+00:00,Inactive,False
+CUST0247,"Padmi Prasetyo, S.Psi",astutitina@example.net,+62-0756-289-0028,2025-10-06 12:29:01+00:00,Active,False
+CUST0248,"Dr. Zulaikha Lailasari, S.E.",lestarimaras@example.org,+62 (408) 386 6317,2026-05-26 23:17:35+00:00,Active,False
+CUST0249,Wani Pertiwi,firawan@example.com,+62 (170) 166 0880,2026-08-28 05:46:48+00:00,Active,False
+CUST0250,"Puti Widya Suartini, M.Ak",ciaobella83@example.net,(0550) 375 8997,2026-01-21 12:40:03+00:00,Active,False
+CUST0251,"Sakura Utama, M.M.",kuswoyotiara@example.org,+62-55-488-5102,2025-06-28 10:43:03+00:00,Active,False
+CUST0252,Dina Wasita,rajasaoliva@example.org,+62-163-735-1609,2026-04-27 23:15:00+00:00,Active,False
+CUST0253,Prasetyo Hartati,lwahyuni@example.net,+62 (70) 808 6978,2026-06-13 13:03:31+00:00,Active,False
+CUST0254,"R.M. Mustofa Prastuti, S.E.",daniswarawibisono@example.net,+62 (866) 934 6547,2026-05-17 17:39:44+00:00,Active,True
+CUST0255,"R.M. Cahyo Zulkarnain, M.Ak",hana58@example.net,+62-339-452-2885,2025-10-11 02:30:22+00:00,Active,False
+CUST0256,"Calista Thamrin, M.Pd",kpadmasari@example.net,(084) 608-1062,2026-08-04 07:03:11+00:00,Active,False
+CUST0257,Mumpuni Hakim,kasusramarpaung@example.com,+62 (0204) 380 5719,2025-10-11 21:04:43+00:00,Active,False
+CUST0258,"Hj. Ulya Purwanti, S.H.",gprakasa@example.net,+62 (0066) 658-0043,2025-07-19 07:16:10+00:00,Inactive,False
+CUST0259,Dr. Yance Prasetyo,lintang89@example.org,+62-472-122-8160,2025-08-17 22:50:07+00:00,Active,False
+CUST0260,Indah Puspita,elon29@example.com,+62-57-202-5909,2025-02-28 04:40:54+00:00,Active,False
+CUST0261,"Hj. Ilsa Lestari, M.Farm",cakrabuana58@example.org,+62 (81) 826-8861,2026-07-17 05:22:40+00:00,Active,False
+CUST0262,Gawati Prabowo,mujur54@example.org,087 801 5739,2026-03-09 14:03:36+00:00,Active,True
+CUST0263,R.A. Azalea Zulaika,prabowo16@example.com,0840858877,2026-02-21 11:25:58+00:00,Active,False
+CUST0264,Ega Yulianti,marasmulyani@example.org,+62 (028) 801-3361,2025-07-23 08:02:34+00:00,Active,False
+CUST0265,Kawaya Fujiati,mangunsongasirwada@example.com,+62 (011) 024 8193,2025-03-25 20:43:03+00:00,Active,False
+CUST0266,Laila Wibisono,zusamah@example.com,+62 (061) 809 1901,2026-03-12 18:23:31+00:00,Active,False
+CUST0267,Olivia Kurniawan,yulia49@example.org,+62 (0766) 072-8326,2026-05-09 05:47:15+00:00,Active,False
+CUST0268,"KH. Samsul Palastri, S.Pd",lembahwastuti@example.net,+62 (088) 210-0996,2025-11-13 20:11:11+00:00,Active,True
+CUST0269,Dr. Warsita Hutasoit,imam53@example.com,082 223 9431,2026-01-18 08:11:18+00:00,Active,False
+CUST0270,Mumpuni Purnawati,pudjiastutivirman@example.net,0814141397,2025-10-29 13:53:00+00:00,Active,False
+CUST0271,Kani Mahendra,dalionosuryono@example.net,+62 (035) 775 9492,2026-02-24 06:55:04+00:00,Active,False
+CUST0272,Ir. Karimah Sihotang,anarpati@example.com,+62-0364-525-7775,2025-11-18 23:00:29+00:00,Active,False
+CUST0273,"T. Jinawi Puspasari, S.IP",safinasudiati@example.org,+62 (0283) 411 0809,2025-08-05 23:44:03+00:00,Active,False
+CUST0274,drg. Vivi Rahayu,bagyapuspasari@example.com,0887256394,2025-07-03 02:27:30+00:00,Inactive,False
+CUST0275,Jaiman Mardhiyah,widodoozy@example.net,+62-39-282-7229,2026-02-27 14:34:45+00:00,Inactive,False
+CUST0276,Hj. Dalima Laksmiwati,bajragin37@example.org,+62 (045) 303 8567,2025-08-02 23:48:10+00:00,Active,False
+CUST0277,Aurora Gunarto,danang84@example.net,+62 (0989) 266 5918,2025-12-19 21:32:46+00:00,Active,False
+CUST0278,Keisha Prasetyo,wthamrin@example.com,(0908) 272-3184,2025-01-17 07:07:54+00:00,Active,False
+CUST0279,Cakrawala Nashiruddin,nyomansuartini@example.net,+62 (036) 517-7739,2026-03-15 05:29:46+00:00,Active,False
+CUST0280,Marsudi Zulkarnain,prasastabakianto@example.org,+62 (28) 092-0242,2026-04-01 03:58:22+00:00,Active,False
+CUST0281,dr. Liman Pratiwi,wijayantikasim@example.org,+62-797-723-6929,2025-04-25 07:36:33+00:00,Active,False
+CUST0282,"R. Sarah Wahyuni, M.TI.",gandewa57@example.net,+62 (036) 621 0388,2025-04-23 02:10:45+00:00,Suspended,False
+CUST0283,"Hari Maryadi, M.Ak",nugrohowawan@example.net,+62-088-117-2980,2025-03-27 02:10:32+00:00,Active,True
+CUST0284,"Ir. Martaka Astuti, M.TI.",cuwais@example.net,086 376 5991,2025-07-04 12:21:59+00:00,Active,False
+CUST0285,Diana Rajasa,fpradipta@example.com,0864300981,2025-04-09 03:57:01+00:00,Active,False
+CUST0286,Dt. Harimurti Yolanda,yunisihotang@example.com,+62 (126) 944-8695,2026-01-05 14:52:05+00:00,Active,False
+CUST0287,Tgk. Sabrina Widodo,radenpuspasari@example.net,(0258) 874-4956,2025-12-17 18:59:30+00:00,Active,True
+CUST0288,"Dina Wahyuni, S.IP",tugimanmarpaung@example.org,+62-865-890-2601,2026-05-27 11:50:36+00:00,Active,False
+CUST0289,"R. Nadine Rahimah, S.Farm",haryantokarsa@example.org,+62 (190) 669-8490,2025-02-16 22:52:03+00:00,Suspended,False
+CUST0290,"R.M. Manah Lailasari, M.M.",pangestutami@example.net,+62 (0309) 883-9205,2025-03-25 13:33:15+00:00,Active,False
+CUST0291,Marwata Adriansyah,cawuksaefullah@example.com,+62 (669) 380-1184,2025-03-04 11:02:37+00:00,Active,False
+CUST0292,"Yance Purwanti, M.Farm",marsito43@example.net,+62-769-042-6818,2026-04-30 15:07:17+00:00,Active,False
+CUST0293,Jefri Sihombing,daruna84@example.net,+62 (0769) 735 7790,2026-04-09 17:11:28+00:00,Active,False
+CUST0294,Calista Rajata,wiboworahmi@example.org,+62-0565-880-4341,2025-03-18 17:49:13+00:00,Active,False
+CUST0295,Samiah Siregar,puspasarigarda@example.com,+62 (539) 423 7333,2026-08-20 23:30:15+00:00,Active,False
+CUST0296,"Tgk. Farhunnisa Pradana, S.Kom",pujitamba@example.org,+62 (011) 790-8075,2025-06-27 04:25:44+00:00,Active,False
+CUST0297,dr. Nilam Permata,ami28@example.com,(039) 208 6780,2026-07-21 09:57:46+00:00,Active,False
+CUST0298,Tgk. Hartana Natsir,slazuardi@example.net,(0500) 369 1559,2025-10-18 10:28:36+00:00,Suspended,False
+CUST0299,"Tgk. Fitria Pudjiastuti, S.T.",kawayahalimah@example.net,+62 (527) 636 5564,2025-03-12 13:33:11+00:00,Active,False
+CUST0300,Elvina Pertiwi,kasiyahpradana@example.org,+62 (0386) 632 2702,2026-07-28 13:09:20+00:00,Active,False

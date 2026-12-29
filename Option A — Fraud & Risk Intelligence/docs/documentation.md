@@ -9,4 +9,4 @@ AI yang digunakan adalah ChatGPT Free Tier
 2. Meminta chatgpt untuk membuat PRD terlebih dahulu sebelum melanjutkan ke proses teknis, kemudian melakukan pengecekan hasil prd yang dibuat oleh chatgpt.
 3. PRD selesai dibuat pukul 20.50
 4. Istirahat
-5. 
+5. Lanjut lagi pukul 11.00 (29-12-2026)

@@ -1,0 +1,46 @@
+review_id,customer_id,review_timestamp,outcome,analyst_note
+REV0001,CUST0152,2026-11-17 10:29:53+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0002,CUST0069,2026-11-16 06:10:14+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0003,CUST0020,2026-11-27 22:24:58+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0004,CUST0033,2026-11-06 15:15:08+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0005,CUST0282,2026-11-07 14:19:50+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0006,CUST0127,2026-11-14 17:04:26+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0007,CUST0079,2026-11-08 06:32:33+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0008,CUST0219,2026-11-11 14:05:03+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0009,CUST0260,2026-11-13 17:35:38+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0010,CUST0097,2026-11-01 19:44:52+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0011,CUST0190,2026-11-09 08:47:41+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0012,CUST0188,2026-11-05 10:27:13+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0013,CUST0175,2026-11-19 12:39:36+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0014,CUST0278,2026-11-09 03:35:43+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0015,CUST0124,2026-11-09 01:58:45+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0016,CUST0004,2026-11-13 11:22:36+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0017,CUST0221,2026-11-12 05:38:58+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0018,CUST0218,2026-11-01 22:40:29+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0019,CUST0212,2026-11-09 20:41:21+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0020,CUST0059,2026-11-07 15:21:55+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0021,CUST0210,2026-11-25 04:47:31+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0022,CUST0233,2026-11-10 14:07:54+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0023,CUST0180,2026-11-13 14:18:41+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0024,CUST0144,2026-11-25 07:10:54+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0025,CUST0134,2026-11-29 15:16:02+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0026,CUST0250,2026-11-01 23:38:40+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0027,CUST0257,2026-11-05 13:15:15+00:00,inconclusive,Synthetic investigation note: Additional investigation required.
+REV0028,CUST0063,2026-11-18 08:20:13+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0029,CUST0217,2026-11-10 03:54:56+00:00,inconclusive,Synthetic investigation note: Additional investigation required.
+REV0030,CUST0288,2026-11-27 10:01:39+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0031,CUST0034,2026-11-26 11:33:27+00:00,inconclusive,Synthetic investigation note: Additional investigation required.
+REV0032,CUST0106,2026-11-19 19:14:52+00:00,inconclusive,Synthetic investigation note: Additional investigation required.
+REV0033,CUST0267,2026-11-25 15:10:07+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0034,CUST0292,2026-11-07 05:18:52+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0035,CUST0104,2026-11-28 12:39:01+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0036,CUST0072,2026-11-08 12:50:51+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0037,CUST0095,2026-11-03 07:39:21+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0038,CUST0281,2026-11-13 05:36:32+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0039,CUST0194,2026-11-26 22:27:53+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0040,CUST0229,2026-11-11 12:28:11+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0041,CUST0251,2026-11-07 05:51:25+00:00,confirmed_legitimate,Synthetic investigation note: Activity appears consistent with legitimate use.
+REV0042,CUST0272,2026-11-07 04:57:09+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0043,CUST0139,2026-11-02 22:08:07+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0044,CUST0133,2026-11-12 03:08:15+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
+REV0045,CUST0200,2026-11-28 05:35:02+00:00,confirmed_fraud,Synthetic investigation note: Suspicious activity pattern confirmed.
