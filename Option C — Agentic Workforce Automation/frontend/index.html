@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="OpsFlow AI - Operations request workflow dashboard."
+    >
+    <title>Dashboard | OpsFlow AI</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark">O</div>
+                <div class="brand-text">
+                    <h1>OpsFlow AI</h1>
+                    <p>Operations Portal</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a href="./index.html" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="#requests" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">▤</span>
+                        <span>All Requests</span>
+                    </a>
+
+                    <a href="./pages/submit-request.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">＋</span>
+                        <span>Submit Request</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-indicator"></div>
+                <div>
+                    <p class="footer-status">System Status</p>
+                    <p class="footer-status-detail">Checking connection...</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Workspace</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <strong>Dashboard</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="environment-label">
+                        <span class="environment-dot"></span>
+                        Development
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h2>Operations Dashboard</h2>
+                        <p class="page-description">
+                            Monitor operational requests, approvals, and execution activities.
+                        </p>
+                    </div>
+
+                    <a href="./pages/submit-request.html" class="button button-primary">
+                        <span aria-hidden="true">＋</span>
+                        New Request
+                    </a>
+                </section>
+
+                <section class="stats-grid" aria-label="Request statistics">
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <p class="stat-label">Total Requests</p>
+                            <span class="stat-icon stat-icon-blue" aria-hidden="true">▤</span>
+                        </div>
+                        <p class="stat-value" id="totalRequests">--</p>
+                        <p class="stat-description">All submitted requests</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <p class="stat-label">Pending Approval</p>
+                            <span class="stat-icon stat-icon-orange" aria-hidden="true">◷</span>
+                        </div>
+                        <p class="stat-value" id="pendingRequests">--</p>
+                        <p class="stat-description">Waiting for approval decisions</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <p class="stat-label">Completed</p>
+                            <span class="stat-icon stat-icon-green" aria-hidden="true">✓</span>
+                        </div>
+                        <p class="stat-value" id="completedRequests">--</p>
+                        <p class="stat-description">Successfully executed requests</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <p class="stat-label">Failed</p>
+                            <span class="stat-icon stat-icon-red" aria-hidden="true">!</span>
+                        </div>
+                        <p class="stat-value" id="failedRequests">--</p>
+                        <p class="stat-description">Requests requiring attention</p>
+                    </article>
+                </section>
+
+                <section class="content-grid">
+                    <article class="panel category-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Request Categories</h3>
+                                <p>Distribution of submitted requests</p>
+                            </div>
+                        </div>
+
+                        <div class="category-list" id="categorySummary">
+                            <div class="loading-state">Loading categories...</div>
+                        </div>
+                    </article>
+
+                    <article class="panel attention-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Workflow Overview</h3>
+                                <p>Current request processing status</p>
+                            </div>
+                        </div>
+
+                        <div class="workflow-summary">
+                            <div class="workflow-item">
+                                <span class="workflow-marker marker-processing"></span>
+                                <span>Processing</span>
+                                <strong id="processingRequests">--</strong>
+                            </div>
+
+                            <div class="workflow-item">
+                                <span class="workflow-marker marker-clarification"></span>
+                                <span>Needs Clarification</span>
+                                <strong id="clarificationRequests">--</strong>
+                            </div>
+
+                            <div class="workflow-item">
+                                <span class="workflow-marker marker-executing"></span>
+                                <span>Executing</span>
+                                <strong id="executingRequests">--</strong>
+                            </div>
+
+                            <div class="workflow-item">
+                                <span class="workflow-marker marker-reconciliation"></span>
+                                <span>Reconciliation Required</span>
+                                <strong id="reconciliationRequests">--</strong>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="panel requests-panel" id="requests">
+                    <div class="panel-heading requests-heading">
+                        <div>
+                            <h3>Recent Requests</h3>
+                            <p>Latest operational requests submitted to the system</p>
+                        </div>
+
+                        <a href="#requests" class="text-link" id="viewAllRequests">
+                            View all requests
+                        </a>
+                    </div>
+
+                    <div class="table-toolbar">
+                        <div class="search-wrapper">
+                            <label class="sr-only" for="requestSearch">
+                                Search requests
+                            </label>
+                            <input
+                                type="search"
+                                id="requestSearch"
+                                class="search-input"
+                                placeholder="Search by request ID or employee..."
+                            >
+                        </div>
+
+                        <div class="filter-wrapper">
+                            <label class="sr-only" for="statusFilter">
+                                Filter by status
+                            </label>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="">All statuses</option>
+                                <option value="Submitted">Submitted</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Needs Clarification">Needs Clarification</option>
+                                <option value="Pending Approval">Pending Approval</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                                <option value="Executing">Executing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Failed">Failed</option>
+                                <option value="Cancelled">Cancelled</option>
+                                <option value="Reconciliation Required">Reconciliation Required</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Request ID</th>
+                                    <th scope="col">Employee</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Submitted</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentRequestsTableBody">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Loading requests...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <p id="requestCount">Loading request information...</p>
+                        <div class="pagination" id="requestPagination"></div>
+                    </div>
+                </section>
+
+                <div
+                    class="notification"
+                    id="notification"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+            </main>
+
+            <footer class="main-footer">
+                <p>OpsFlow AI <span id="currentYear">2026</span></p>
+                <p>AI-assisted operational workflow automation</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="./assets/js/api.js" defer></script>
+    <script src="./assets/js/requests.js" defer></script>
+    <script src="./assets/js/dashboard.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+</body>
+</html>

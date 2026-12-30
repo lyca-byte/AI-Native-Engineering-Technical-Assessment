@@ -35,6 +35,10 @@ from app.services.request_query_service import (
     RequestQueryNotFoundError,
     InvalidRequestDataError,
 )
+from app.services.request_list_service import (
+    list_requests,
+    InvalidRequestListParametersError,
+)
 from app.services.execution_service import (
     execute_request,
     ExecutionError,
@@ -44,6 +48,10 @@ from app.services.execution_service import (
     ExecutionConflictError,
 )
 
+from app.services.approval_history_service import (
+    get_approval_history,
+    ApprovalHistoryRequestNotFoundError,
+)
 
 router = APIRouter(
     prefix="/api/v1/requests",
@@ -78,6 +86,35 @@ def create_request(
     except SubmissionConflictError as error:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
+            detail=str(error),
+        ) from error
+
+
+@router.get(
+    "",
+    status_code=status.HTTP_200_OK,
+)
+def get_requests(
+    status_filter: str | None = Query(
+        default=None,
+        alias="status",
+    ),
+    employee_id: str | None = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> dict:
+    """Retrieve a filtered and paginated list of requests."""
+    try:
+        return list_requests(
+            limit=limit,
+            offset=offset,
+            status=status_filter,
+            employee_id=employee_id,
+        )
+
+    except InvalidRequestListParametersError as error:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(error),
         ) from error
 
@@ -119,6 +156,30 @@ def approve_request(
     ) as error:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
+            detail=str(error),
+        ) from error
+
+
+@router.get(
+    "/{request_id}/approvals",
+    status_code=status.HTTP_200_OK,
+)
+def get_request_approvals(
+    request_id: str,
+) -> dict:
+    """Retrieve approval history for an operational request."""
+    try:
+        approvals = get_approval_history(request_id)
+
+        return {
+            "request_id": request_id,
+            "count": len(approvals),
+            "items": approvals,
+        }
+
+    except ApprovalHistoryRequestNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
             detail=str(error),
         ) from error
 

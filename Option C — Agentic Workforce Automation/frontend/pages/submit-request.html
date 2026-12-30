@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Submit an operational request using OpsFlow AI."
+    >
+    <title>Submit Request | OpsFlow AI</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark">O</div>
+                <div class="brand-text">
+                    <h1>OpsFlow AI</h1>
+                    <p>Operations Portal</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a href="../index.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="../index.html#requests" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">▤</span>
+                        <span>All Requests</span>
+                    </a>
+
+                    <a href="./submit-request.html" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">＋</span>
+                        <span>Submit Request</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-indicator"></div>
+                <div>
+                    <p class="footer-status">System Status</p>
+                    <p class="footer-status-detail">Checking connection...</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <a href="../index.html">Workspace</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <strong>Submit Request</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="environment-label">
+                        <span class="environment-dot"></span>
+                        Development
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">REQUEST INTAKE</p>
+                        <h2>Submit a Request</h2>
+                        <p class="page-description">
+                            Describe your operational needs. OpsFlow AI will classify
+                            and validate your request.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="panel form-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Request Information</h3>
+                            <p>Provide the employee and request details below.</p>
+                        </div>
+                    </div>
+
+                    <form id="submitRequestForm" class="request-form">
+                        <div class="form-field">
+                            <label for="employeeId">
+                                Employee <span class="required-mark">*</span>
+                            </label>
+
+                            <select
+                                id="employeeId"
+                                name="employee_id"
+                                class="form-control"
+                                required
+                            >
+                                <option value="">Loading employees...</option>
+                            </select>
+
+                            <small>
+                                Select the employee submitting this request.
+                            </small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="description">
+                                Request Description <span class="required-mark">*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                class="form-control"
+                                rows="7"
+                                minlength="10"
+                                maxlength="5000"
+                                placeholder="Describe your operational request in detail. Include relevant names, amounts, dates, systems, or other information when applicable."
+                                required
+                            ></textarea>
+
+                            <div class="field-footer">
+                                <small>
+                                    Provide enough information for accurate classification.
+                                </small>
+                                <small id="characterCount">0 / 5000</small>
+                            </div>
+                        </div>
+
+                        <div class="form-information">
+                            <strong>What happens next?</strong>
+                            <p>
+                                Your request will be analyzed and validated.
+                                If approval is required, it will be routed to
+                                the appropriate approver based on system policy.
+                            </p>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="../index.html" class="button button-secondary">
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                id="submitRequestButton"
+                                class="button button-primary"
+                            >
+                                Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section
+                    class="panel submission-result"
+                    id="submissionResult"
+                    hidden
+                    aria-live="polite"
+                >
+                    <div class="result-heading">
+                        <h3>Request Submitted</h3>
+                        <p>Your request has been received by OpsFlow AI.</p>
+                    </div>
+
+                    <div class="result-details">
+                        <div>
+                            <span>Request ID</span>
+                            <strong id="resultRequestId">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Status</span>
+                            <strong id="resultRequestStatus">-</strong>
+                        </div>
+                    </div>
+
+                    <a
+                        href="../index.html"
+                        class="button button-primary"
+                    >
+                        Return to Dashboard
+                    </a>
+                </section>
+
+                <div
+                    class="notification"
+                    id="notification"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+            </main>
+
+            <footer class="main-footer">
+                <p>OpsFlow AI <span id="currentYear">2026</span></p>
+                <p>AI-assisted operational workflow automation</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/api.js" defer></script>
+    <script src="../assets/js/requests.js" defer></script>
+    <script src="../assets/js/app.js" defer></script>
+    <script src="../assets/js/submit-request.js" defer></script>
+</body>
+</html>

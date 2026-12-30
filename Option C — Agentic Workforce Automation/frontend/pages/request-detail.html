@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="View operational request details and workflow history in OpsFlow AI."
+    >
+    <title>Request Details | OpsFlow AI</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark">O</div>
+                <div class="brand-text">
+                    <h1>OpsFlow AI</h1>
+                    <p>Operations Portal</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a href="../index.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="../index.html#requests" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">▤</span>
+                        <span>All Requests</span>
+                    </a>
+
+                    <a href="./submit-request.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">＋</span>
+                        <span>Submit Request</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-indicator"></div>
+                <div>
+                    <p class="footer-status">System Status</p>
+                    <p class="footer-status-detail">Checking connection...</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <a href="../index.html">Workspace</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <a href="../index.html#requests">Requests</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <strong>Details</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="environment-label">
+                        <span class="environment-dot"></span>
+                        Development
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading detail-page-heading">
+                    <div>
+                        <p class="eyebrow">REQUEST MANAGEMENT</p>
+                        <h2>Request Details</h2>
+                        <p class="page-description" id="requestSubtitle">
+                            Loading request information...
+                        </p>
+                    </div>
+
+                    <a href="../index.html" class="button button-secondary">
+                        Back to Dashboard
+                    </a>
+                </section>
+
+                <section class="panel detail-panel" id="requestOverview">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Request Overview</h3>
+                            <p>Request information and current workflow status.</p>
+                        </div>
+
+                        <span
+                            class="status-badge"
+                            id="requestStatus"
+                        >
+                            Loading
+                        </span>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span>Request ID</span>
+                            <strong id="requestId">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Employee</span>
+                            <strong id="requestEmployee">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Category</span>
+                            <strong id="requestCategory">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Created At</span>
+                            <strong id="requestCreatedAt">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Last Updated</span>
+                            <strong id="requestUpdatedAt">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Required Approvers</span>
+                            <strong id="requestApprovers">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-description">
+                        <h4>Original Description</h4>
+                        <p id="requestDescription">-</p>
+                    </div>
+
+                    <div class="detail-description">
+                        <h4>Extracted Information</h4>
+                        <div id="extractedData" class="data-display">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <div class="detail-description">
+                        <h4>Validation Results</h4>
+                        <div id="validationResults" class="data-display">
+                            Loading...
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel" id="approvalPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Approval Workflow</h3>
+                            <p>Approval decisions recorded for this request.</p>
+                        </div>
+                    </div>
+
+                    <div id="approvalHistory" class="timeline">
+                        <p class="section-loading">Loading approval history...</p>
+                    </div>
+
+                    <div class="approval-form-section" id="approvalFormSection" hidden>
+                        <div class="section-divider"></div>
+
+                        <h4>Submit Approval Decision</h4>
+
+                        <form id="approvalForm" class="request-form">
+                            <div class="form-field">
+                                <label for="approverEmployeeId">
+                                    Approver <span class="required-mark">*</span>
+                                </label>
+
+                                <select
+                                    id="approverEmployeeId"
+                                    class="form-control"
+                                    required
+                                >
+                                    <option value="">Loading employees...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="approvalDecision">
+                                    Decision <span class="required-mark">*</span>
+                                </label>
+
+                                <select
+                                    id="approvalDecision"
+                                    class="form-control"
+                                    required
+                                >
+                                    <option value="approved">Approve</option>
+                                    <option value="rejected">Reject</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="approvalComments">Comments</label>
+
+                                <textarea
+                                    id="approvalComments"
+                                    class="form-control"
+                                    rows="3"
+                                    maxlength="1000"
+                                    placeholder="Optional approval comments..."
+                                ></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button
+                                    type="submit"
+                                    id="submitApprovalButton"
+                                    class="button button-primary"
+                                >
+                                    Submit Decision
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="panel" id="executionPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Execution Result</h3>
+                            <p>Integration execution status and response.</p>
+                        </div>
+                    </div>
+
+                    <div id="executionDetails" class="data-display">
+                        Loading execution information...
+                    </div>
+
+                    <div class="execution-actions" id="executionActions" hidden>
+                        <button
+                            type="button"
+                            id="executeRequestButton"
+                            class="button button-primary"
+                        >
+                            Execute Approved Request
+                        </button>
+                    </div>
+                </section>
+
+                <section class="panel" id="auditPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Audit Trail</h3>
+                            <p>Chronological record of workflow events.</p>
+                        </div>
+                    </div>
+
+                    <div id="auditHistory" class="timeline">
+                        <p class="section-loading">Loading audit history...</p>
+                    </div>
+                </section>
+
+                <div
+                    class="notification"
+                    id="notification"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+            </main>
+
+            <footer class="main-footer">
+                <p>OpsFlow AI <span id="currentYear">2026</span></p>
+                <p>AI-assisted operational workflow automation</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/api.js" defer></script>
+    <script src="../assets/js/requests.js" defer></script>
+    <script src="../assets/js/app.js" defer></script>
+    <script src="../assets/js/request-detail.js" defer></script>
+</body>
+</html>
