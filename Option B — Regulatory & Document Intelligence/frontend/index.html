@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Compliance Obligation Intelligence dashboard"
+    >
+    <title>Compliance Obligation Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-mark">COI</div>
+                <div>
+                    <h1>Compliance Obligation Intelligence</h1>
+                    <p>Regulatory document intelligence workspace</p>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <span>Compliance Workspace</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="page-intro">
+            <div>
+                <p class="eyebrow">COMPLIANCE MANAGEMENT</p>
+                <h2>Obligation Overview</h2>
+                <p class="intro-description">
+                    Review extracted obligations and ask questions
+                    using approved compliance documents.
+                </p>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Overview summary">
+            <article class="summary-card">
+                <p class="summary-label">Total Documents</p>
+                <p class="summary-value" id="total-documents">—</p>
+                <p class="summary-note">Available documents</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="summary-label">Total Obligations</p>
+                <p class="summary-value" id="total-obligations">—</p>
+                <p class="summary-note">Extracted requirements</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="summary-label">Access Role</p>
+                <p class="summary-value" id="current-role">Viewer</p>
+                <p class="summary-note">Current demonstration role</p>
+            </article>
+        </section>
+
+        <section class="content-section" id="obligation-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DOCUMENT KNOWLEDGE BASE</p>
+                    <h2>Obligation Registry</h2>
+                    <p>
+                        Browse obligations extracted from approved documents.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="refresh-obligations"
+                >
+                    Refresh
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-field">
+                    <label for="document-filter">Document</label>
+                    <select id="document-filter">
+                        <option value="">All accessible documents</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="type-filter">Obligation Type</label>
+                    <select id="type-filter">
+                        <option value="">All types</option>
+                        <option value="requirement">Requirement</option>
+                        <option value="prohibition">Prohibition</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="obligation-table">
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Section</th>
+                            <th>Obligation</th>
+                            <th>Type</th>
+                            <th>Deadline</th>
+                        </tr>
+                    </thead>
+                    <tbody id="obligation-table-body">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Obligations will appear here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="section-footnote" id="obligation-status">
+                Waiting for document data.
+            </p>
+        </section>
+
+        <section class="content-section assistant-section" id="assistant-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GROUNDED QUESTION ANSWERING</p>
+                    <h2>AI Compliance Assistant</h2>
+                    <p>
+                        Ask questions based on documents available to
+                        your selected role.
+                    </p>
+                </div>
+            </div>
+
+            <div class="assistant-layout">
+                <div class="assistant-form">
+                    <div class="form-field">
+                        <label for="role-select">Access Role</label>
+                        <select id="role-select">
+                            <option value="viewer">Viewer</option>
+                            <option value="analyst">Analyst</option>
+                            <option value="compliance_officer">
+                                Compliance Officer
+                            </option>
+                        </select>
+                        <p class="field-help">
+                            The selected role determines which documents
+                            the backend allows you to access.
+                        </p>
+                    </div>
+
+                    <form id="qa-form">
+                        <div class="form-field">
+                            <label for="question-input">
+                                Your Question
+                            </label>
+                            <textarea
+                                id="question-input"
+                                rows="5"
+                                maxlength="1000"
+                                placeholder="Example: What must employees include in their monthly compliance activity report?"
+                                required
+                            ></textarea>
+                            <p class="field-help">
+                                Maximum 1,000 characters.
+                            </p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="ask-button"
+                        >
+                            Ask Compliance Assistant
+                        </button>
+                    </form>
+                </div>
+
+                <div class="answer-panel" aria-live="polite">
+                    <div class="answer-heading">
+                        <h3>Answer</h3>
+                        <span class="answer-label">AI RESPONSE</span>
+                    </div>
+
+                    <div id="answer-content" class="answer-content">
+                        <p class="placeholder-text">
+                            Your answer will appear here after you
+                            submit a question.
+                        </p>
+                    </div>
+
+                    <div class="sources-container">
+                        <h3>Source References</h3>
+                        <div id="sources-content">
+                            <p class="placeholder-text">
+                                Document references will appear here.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="section-footnote" id="qa-status">
+                Ready to answer questions.
+            </p>
+        </section>
+
+        <footer class="app-footer">
+            <p>
+                Compliance Obligation Intelligence
+                <span>·</span>
+                Demonstration application using synthetic documents
+            </p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
