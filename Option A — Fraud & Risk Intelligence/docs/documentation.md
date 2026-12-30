@@ -12,4 +12,5 @@ AI yang digunakan adalah ChatGPT Free Tier
 5. Lanjut lagi pukul 11.00 (29-12-2026)
 6. Istirahat di pukul 16.00, lanjut lagi di pukul 16.30
 7. Istirahat di pukul 18.35, lanjut lagi di pukul 22.00
-8. Istirahat di pukul 23.30 lanjut lagi di pukul 03.5o (30-12-2026)
+8. Istirahat di pukul 23.30 lanjut lagi di pukul 03.50 (30-12-2026)
+9. Istirahat di pukul 5.50 lanjut lagi d ipukul 08.30 

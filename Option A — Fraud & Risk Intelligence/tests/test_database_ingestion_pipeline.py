@@ -17,6 +17,8 @@ from app.models import (
     Transaction,
     ReviewedOutcome,
     IngestionBatch,
+    CustomerFeature,
+    InvestigationReview,
 )
 import app.services.data_ingestion_service as ingestion_service
 
@@ -144,18 +146,19 @@ def test_database_ingestion_pipeline():
             )
 
             expected_tables = {
-                "customer_profiles",
-                "devices",
-                "login_events",
-                "transactions",
-                "reviewed_outcomes",
-                "ingestion_batches",
-            }
+            "customer_profiles",
+            "devices",
+            "login_events",
+            "transactions",
+            "reviewed_outcomes",
+            "ingestion_batches",
+            "customer_features",
+            "investigation_reviews",}
 
             assert table_names == expected_tables
 
             print("Tables created:", len(table_names))
-            print("All six expected tables exist.")
+            print("All eight expected tables exist.")
 
             # --------------------------------------------------
             # TEST 2: FOREIGN KEY ENFORCEMENT
