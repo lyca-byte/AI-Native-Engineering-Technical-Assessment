@@ -1,5 +1,5 @@
 # Waktu Pengerjaan
-Option A mulai dikerjakan `Senin (28-12-2026) pukul 19.35-[]`
+Option A mulai dikerjakan `Senin (28-12-2026) pukul 19.35-Rabu (30-12-2026) pukul 17.35`
 
 > **Note:**  
 AI yang digunakan adalah ChatGPT Free Tier
@@ -15,3 +15,4 @@ AI yang digunakan adalah ChatGPT Free Tier
 8. Istirahat di pukul 23.30 lanjut lagi di pukul 03.50 (30-12-2026)
 9. Istirahat di pukul 5.50 lanjut lagi d ipukul 08.30 
 10. Istirahat di pukul 12.40, lanjut lagi pukul 14.00
+11. Istirahat di pukul 16.00, lanjut lagi pukul 17.00 dan option a selesai di jam 17.35.

@@ -143,30 +143,21 @@ Jumlah tersebut merupakan target awal untuk kebutuhan demonstrasi dan pengujian.
 
 ## 3.4 Empat Tabel Utama
 
-Dataset harus terdiri dari tepat empat tabel utama.
+Dataset aktivitas utama terdiri dari empat file CSV. Struktur kolom aktual yang digunakan dalam implementasi adalah sebagai berikut.
 
 ### A. customer_profiles.csv
 
-Menyimpan informasi dasar pelanggan.
+Menyimpan profil sintetis pelanggan.
 
 | Kolom | Tipe Data | Deskripsi |
 |---|---|---|
-| customer_id | String | Identifier pelanggan |
-| full_name | String | Nama sintetis pelanggan |
-| registration_date | Date | Tanggal registrasi akun |
-| account_status | String | Status akun |
-| legacy_blocked | Boolean | Indikator pemblokiran historis |
-
-Ketentuan:
-
-- Setiap pelanggan memiliki identifier yang dapat digunakan sebagai referensi.
-- Jumlah pelanggan berada pada kisaran beberapa ratus.
-- `legacy_blocked` harus memiliki variasi nilai True dan False.
-- Nilai `legacy_blocked` tidak boleh dianggap sebagai label fraud yang benar.
-- Pelanggan dengan `legacy_blocked = True` tidak otomatis merupakan pelaku fraud.
-- Pelanggan dengan `legacy_blocked = False` tidak otomatis merupakan pelanggan yang aman.
-
-Kolom `legacy_blocked` hanya merepresentasikan informasi historis yang belum tentu mencerminkan hasil investigasi sebenarnya.
+| `customer_id` | String | Identifier unik pelanggan |
+| `full_name` | String | Nama sintetis pelanggan |
+| `email` | String | Email sintetis |
+| `phone_number` | String | Nomor telepon sintetis |
+| `registration_date` | Timestamp | Waktu registrasi pelanggan |
+| `account_status` | String | Status akun: Active, Inactive, atau Suspended |
+| `legacy_blocked` | Boolean | Flag pemblokiran historis, bukan ground truth fraud |
 
 ### B. devices.csv
 
@@ -174,19 +165,13 @@ Menyimpan informasi perangkat yang digunakan pelanggan.
 
 | Kolom | Tipe Data | Deskripsi |
 |---|---|---|
-| device_id | String | Identifier perangkat |
-| device_type | String | Jenis perangkat |
-| operating_system | String | Sistem operasi |
-| first_seen_at | Timestamp | Waktu pertama perangkat tercatat |
-| device_fingerprint | String | Fingerprint perangkat sintetis |
+| `device_id` | String | Identifier unik perangkat |
+| `device_type` | String | Jenis perangkat |
+| `operating_system` | String | Sistem operasi perangkat |
+| `browser` | String | Browser yang digunakan |
+| `first_seen_at` | Timestamp | Waktu pertama perangkat tercatat |
 
-Ketentuan:
-
-- Setiap perangkat memiliki identifier.
-- Perangkat dapat digunakan oleh satu atau beberapa pelanggan.
-- Sebagian perangkat harus digunakan bersama oleh beberapa pelanggan.
-- Tidak semua penggunaan perangkat bersama merupakan aktivitas mencurigakan.
-- Waktu pertama perangkat tercatat harus konsisten dengan aktivitas yang menggunakannya.
+Implementasi menggunakan kolom `browser`, bukan `device_fingerprint`.
 
 ### C. login_events.csv
 
@@ -194,23 +179,15 @@ Menyimpan aktivitas login pelanggan.
 
 | Kolom | Tipe Data | Deskripsi |
 |---|---|---|
-| login_id | String | Identifier aktivitas login |
-| customer_id | String | Identifier pelanggan |
-| device_id | String | Identifier perangkat |
-| login_timestamp | Timestamp | Waktu aktivitas login |
-| ip_address | String | Alamat IP sintetis |
-| location | String | Lokasi sintetis |
-| login_status | String | Success atau Failed |
-| failure_reason | String | Alasan kegagalan login |
+| `event_id` | String | Identifier unik aktivitas login |
+| `customer_id` | String | Referensi pelanggan |
+| `device_id` | String | Referensi perangkat |
+| `event_timestamp` | Timestamp | Waktu aktivitas login |
+| `ip_address` | String | Alamat IP sintetis |
+| `location` | String | Lokasi sintetis |
+| `login_status` | String | Status login |
 
-Ketentuan:
-
-- Setiap aktivitas login seharusnya memiliki referensi pelanggan.
-- Perangkat yang digunakan seharusnya dapat ditelusuri melalui tabel devices.
-- Aktivitas login dapat berstatus berhasil atau gagal.
-- Sebagian pelanggan memiliki percobaan login gagal berulang.
-- Sebagian aktivitas login menggunakan perangkat baru.
-- Sebagian aktivitas login memiliki identifier atau informasi yang tidak lengkap.
+Implementasi menggunakan `event_id` dan `event_timestamp`. Kolom `failure_reason` tidak tersedia pada dataset aktual.
 
 ### D. transactions.csv
 
@@ -218,23 +195,18 @@ Menyimpan riwayat transaksi digital wallet.
 
 | Kolom | Tipe Data | Deskripsi |
 |---|---|---|
-| transaction_id | String | Identifier transaksi |
-| customer_id | String | Identifier pelanggan |
-| device_id | String | Identifier perangkat |
-| transaction_timestamp | Timestamp | Waktu transaksi |
-| transaction_type | String | Transfer, Payment, atau Top-up |
-| amount | Numeric | Nominal transaksi |
-| recipient_id | String | Identifier penerima |
-| transaction_status | String | Success, Failed, atau Pending |
+| `transaction_id` | String | Identifier unik transaksi |
+| `customer_id` | String | Referensi pelanggan |
+| `device_id` | String | Referensi perangkat |
+| `transaction_timestamp` | Timestamp | Waktu transaksi |
+| `amount` | Numeric | Nominal transaksi |
+| `transaction_type` | String | Jenis transaksi |
+| `transaction_status` | String | Status transaksi |
+| `merchant_id` | String | Identifier merchant sintetis |
 
-Ketentuan:
+Implementasi menggunakan `merchant_id`, bukan `recipient_id`.
 
-- Setiap transaksi seharusnya memiliki referensi pelanggan.
-- Perangkat yang digunakan seharusnya dapat ditelusuri.
-- Nominal transaksi harus memiliki variasi yang realistis.
-- Sebagian pelanggan memiliki aktivitas transaksi normal.
-- Sebagian pelanggan memiliki pola transaksi yang tidak biasa.
-- Dataset harus memiliki beberapa transaksi dengan nominal yang tidak valid untuk menguji proses validasi.
+Keempat file tersebut merupakan tabel aktivitas utama. `reviewed_outcomes.csv` merupakan file tambahan yang digunakan khusus untuk evaluasi.
 
 ## 3.5 Hubungan Antar Tabel
 
@@ -369,51 +341,55 @@ Ketentuan:
 
 ## 3.7 Reviewed Outcomes
 
-Selain empat tabel utama, dataset harus memiliki satu file tambahan bernama `reviewed_outcomes.csv`.
+Selain empat tabel aktivitas utama, dataset memiliki satu file tambahan bernama `reviewed_outcomes.csv`. File ini berisi label evaluasi sintetis untuk sebagian pelanggan setelah periode aktivitas selesai.
 
-File ini menyimpan hasil investigasi terhadap sebagian pelanggan setelah periode aktivitas selesai.
-
-File ini bukan tabel aktivitas kelima dan tidak menggantikan salah satu dari empat tabel utama.
-
-Struktur:
+Struktur aktual:
 
 | Kolom | Tipe Data | Deskripsi |
 |---|---|---|
-| review_id | String | Identifier hasil review |
-| customer_id | String | Pelanggan yang diperiksa |
-| review_timestamp | Timestamp | Waktu hasil review |
-| review_outcome | String | Hasil investigasi |
-| analyst_notes | String | Catatan investigasi |
+| `review_id` | String | Identifier unik hasil review |
+| `customer_id` | String | Referensi pelanggan |
+| `review_timestamp` | Timestamp | Waktu review |
+| `outcome` | String | `confirmed_fraud`, `confirmed_legitimate`, atau `inconclusive` |
+| `analyst_note` | String | Catatan sintetis terkait review |
 
-Kategori `review_outcome` harus terdiri dari:
-
-1. `confirmed_fraud`
-2. `confirmed_legitimate`
-3. `inconclusive`
-
-Ketentuan waktu:
+Ketentuan:
 
 - Periode aktivitas berakhir pada 31 Oktober 2026.
-- Seluruh `review_timestamp` harus berada setelah periode aktivitas.
-- Contoh tanggal review: 2–30 November 2026.
-- Tidak boleh ada tanggal review sebelum atau selama periode aktivitas.
-
-Target awal adalah 30–60 hasil review untuk sebagian pelanggan.
-
-Reviewed outcomes harus memiliki hubungan dengan customer_profiles melalui customer_id.
+- Reviewed outcomes berada setelah periode aktivitas.
+- Reviewed outcomes tidak digunakan sebagai fitur, input training, atau dasar perhitungan Rule-Based risk score.
+- Outcome `inconclusive` dilaporkan terpisah dan tidak dipaksakan menjadi kelas fraud atau legitimate.
+- Customer tanpa reviewed outcome tidak boleh otomatis dianggap legitimate.
 
 ### Penggunaan Reviewed Outcomes
 
-Reviewed outcomes dapat digunakan untuk:
+Reviewed outcomes hanya digunakan untuk evaluasi Rule-Based dan Isolation Forest, termasuk classification metrics, false-positive analysis, dan false-negative analysis.
 
-- Membandingkan hasil deteksi dengan hasil investigasi.
-- Menghitung metrik evaluasi jika jumlah label mencukupi.
-- Menganalisis false positives dan false negatives.
-- Memahami keterbatasan metode deteksi.
+Data ini berbeda dari catatan investigasi yang dibuat analyst melalui dashboard.
 
-Reviewed outcomes tidak boleh digunakan sebagai fitur untuk menghasilkan risk score pada waktu sebelum review dilakukan.
+## 3.8 Realisasi Dataset pada Implementasi
 
-Hasil review hanya dapat digunakan untuk evaluasi terhadap prediksi yang dibuat sebelum hasil investigasi tersedia.
+Generator menggunakan random seed `42` dan menghasilkan jumlah data berikut:
+
+| Dataset | Jumlah Record |
+|---|---:|
+| `customer_profiles.csv` | 300 |
+| `devices.csv` | 50 |
+| `login_events.csv` | 2.001 |
+| `transactions.csv` | 3.001 |
+| `reviewed_outcomes.csv` | 45 |
+
+Rincian reviewed outcomes:
+
+| Outcome | Jumlah |
+|---|---:|
+| `confirmed_fraud` | 20 |
+| `confirmed_legitimate` | 21 |
+| `inconclusive` | 4 |
+
+Dataset juga memuat realistic imperfections, seperti missing identifier, duplicate identifier, duplicate row, referensi customer/device yang tidak dikenal, dan timestamp tidak valid.
+
+Angka di atas merupakan baseline dataset saat implementasi. Jika generator dijalankan ulang atau dataset diubah, laporan kualitas data perlu diperbarui berdasarkan hasil aktual.
 
 ---
 
@@ -710,18 +686,41 @@ Batas kategori dapat disesuaikan berdasarkan hasil pengujian dengan perubahan ya
 
 ## FR-06 — Anomaly Detection
 
-Sistem harus menggunakan Isolation Forest sebagai pendekatan alternatif untuk mengidentifikasi pola aktivitas yang tidak biasa.
+Sistem menggunakan Isolation Forest sebagai metode alternatif untuk mengidentifikasi pola aktivitas yang tidak biasa.
 
-Proses mencakup:
+Implementasi menggunakan tujuh fitur sebagai input model:
 
-1. Pemilihan fitur.
-2. Penanganan missing values.
-3. Persiapan data.
-4. Pelatihan model.
-5. Perhitungan anomaly score.
-6. Pengurutan pelanggan berdasarkan hasil deteksi.
+1. `transaction_count_7d`
+2. `transaction_count_30d`
+3. `average_transaction_amount_30d`
+4. `max_transaction_amount_30d`
+5. `failed_login_count_7d`
+6. `distinct_devices_30d`
+7. `distinct_ip_count_30d`
 
-Anomaly score tidak boleh dianggap sebagai probabilitas fraud.
+Fitur `new_device_count_7d` tetap dipertahankan dalam feature engineering dan Rule-Based scoring. Namun, fitur tersebut tidak digunakan sebagai input Isolation Forest pada baseline ini karena seluruh 300 snapshot memiliki status `insufficient_history` untuk fitur tersebut.
+
+Pipeline model menggunakan median imputation dan missing indicator melalui `SimpleImputer`.
+
+Scaling tidak digunakan karena Isolation Forest merupakan metode berbasis tree.
+
+Konfigurasi baseline model:
+
+| Parameter | Nilai |
+|---|---|
+| Model | Isolation Forest |
+| `n_estimators` | 200 |
+| `max_samples` | `auto` |
+| `contamination` | `auto` |
+| `random_state` | 42 |
+| `n_jobs` | -1 |
+| Model version | `iforest_v1.0` |
+
+Model yang telah dilatih disimpan menggunakan joblib bersama konfigurasi model.
+
+Proses scoring normal menggunakan model tersimpan dan tidak melakukan training ulang setiap kali API dipanggil.
+
+Anomaly score dan prediksi anomaly tidak boleh dianggap sebagai probabilitas fraud.
 
 ## FR-07 — Method Comparison
 
@@ -775,13 +774,33 @@ Jika `customer_id` tidak ditemukan, service/API harus mengembalikan respons not 
 
 ## FR-10 — Investigation Outcome
 
-Analyst dapat mencatat hasil investigasi:
+Analyst yang telah terautentikasi dapat mencatat hasil investigasi customer melalui dashboard/API.
 
-- Confirmed fraud.
-- Confirmed legitimate.
-- Inconclusive.
+Hasil investigasi disimpan pada tabel `investigation_reviews`, terpisah dari tabel `reviewed_outcomes`.
 
-Hasil investigasi harus tersimpan dan dapat ditampilkan kembali.
+Pilihan outcome yang diterima:
+
+- `confirmed_fraud`
+- `confirmed_legitimate`
+- `inconclusive`
+
+Setiap catatan investigasi menyimpan informasi:
+
+- `review_id`
+- `customer_id`
+- `outcome`
+- `analyst_note`
+- `review_timestamp`
+
+Catatan analyst bersifat opsional dan memiliki batas maksimum 1.000 karakter setelah normalisasi whitespace.
+
+Sistem dapat mengambil dan menampilkan kembali riwayat investigasi customer.
+
+### Pemisahan Data Review
+
+- `reviewed_outcomes` merupakan label sintetis yang sudah disediakan dan digunakan hanya untuk evaluasi metode.
+- `investigation_reviews` merupakan catatan operasional yang dibuat analyst saat menggunakan aplikasi.
+- Catatan investigasi dashboard tidak otomatis mengubah reviewed outcomes yang digunakan dalam eksperimen evaluasi.
 
 ---
 
@@ -849,7 +868,13 @@ Ketentuan evaluasi dan interpretasi:
 - Jika label terlalu sedikit atau tidak seimbang, tampilkan jumlah kasus dan keterbatasan; jangan menyimpulkan performa umum dari metrik yang tidak stabil.
 - Risk score 0–100 adalah skor prioritas investigasi yang ditentukan oleh aturan, bukan probabilitas bahwa pelanggan melakukan fraud.
 - Anomaly score Isolation Forest menunjukkan tingkat ketidaknormalan relatif terhadap data yang digunakan model, bukan probabilitas fraud atau bukti fraud.
-- Karena dataset sintetis dan reviewed outcomes terbatas, hasil evaluasi tidak boleh diklaim mewakili performa pada pelanggan atau transaksi digital wallet di dunia nyata.
+- Karena dataset sintetis dan reviewed outcomes terbatas, hasil evaluasi tidak boleh diklaim mewakili performa pada pelanggan atau transaksi digital wallet di dunia nyata. 
+
+### Cara Menjalankan Evaluasi
+Dari root repository dengan virtual environment aktif, jalankan:
+```powershell
+python -m pytest tests/test_evaluation_metrics_service.py -v -s
+```
 
 ---
 
