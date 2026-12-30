@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/dashboard.css"
+    >
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <a href="/dashboard">{{ app_name }}</a>
+                <p>Fraud Risk Intelligence</p>
+            </div>
+
+            <nav class="sidebar-navigation" aria-label="Main navigation">
+                <a href="/dashboard" class="nav-link">
+                    Investigation Dashboard
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>Investigation System</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="topbar-label">
+                        Fraud &amp; Risk Intelligence
+                    </span>
+                </div>
+            </header>
+
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

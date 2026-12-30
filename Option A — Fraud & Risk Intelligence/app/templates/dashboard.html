@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block title %}Investigation Dashboard | {{ app_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Investigation Dashboard</h1>
+        <p class="page-description">
+            Monitor and prioritize customers requiring investigation.
+        </p>
+    </div>
+
+    <button
+        type="button"
+        id="refresh-queue-button"
+        class="button button-primary"
+    >
+        Refresh Queue
+    </button>
+</section>
+
+<section class="summary-grid" aria-label="Dashboard summary">
+
+    <article class="summary-card">
+        <p>Total Customers</p>
+        <h2 id="total-customers">--</h2>
+        <span>Registered customers</span>
+    </article>
+
+    <article class="summary-card">
+        <p>Customers in Queue</p>
+        <h2 id="queue-total">--</h2>
+        <span>Customers available for review</span>
+    </article>
+
+    <article class="summary-card">
+        <p>Excluded Customers</p>
+        <h2 id="excluded-total">--</h2>
+        <span>Insufficient model features</span>
+    </article>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Investigation Queue</h2>
+            <p>
+                Select a ranking method to prioritize customer reviews.
+            </p>
+        </div>
+
+        <div class="filter-group">
+            <label for="ranking-method">
+                Ranking Method
+            </label>
+
+            <select id="ranking-method">
+                <option value="rule_based">Rule-Based</option>
+                <option value="isolation_forest">Isolation Forest</option>
+            </select>
+        </div>
+    </div>
+
+    <div
+        id="queue-status"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+    >
+        Investigation queue has not been loaded.
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Priority</th>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Risk / Anomaly</th>
+                    <th>Category / Status</th>
+                    <th>Investigation Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="queue-table-body">
+                <tr>
+                    <td colspan="7">
+                        Queue data will appear here.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Method Comparison</h2>
+            <p>
+                Compare customer ranking overlap between both methods.
+            </p>
+        </div>
+    </div>
+
+    <div id="method-comparison-status" class="status-message">
+        Comparison data has not been loaded.
+    </div>
+
+    <div class="comparison-grid">
+
+        <article class="comparison-card">
+            <p>Customers Compared</p>
+            <h3 id="comparison-total">--</h3>
+        </article>
+
+        <article class="comparison-card">
+            <p>Ranking Overlap</p>
+            <h3 id="comparison-overlap">--</h3>
+        </article>
+
+        <article class="comparison-card">
+            <p>Jaccard Similarity</p>
+            <h3 id="comparison-similarity">--</h3>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Data Quality</h2>
+            <p>
+                Overview of dataset validation and ingestion results.
+            </p>
+        </div>
+    </div>
+
+    <div id="data-quality-status" class="status-message">
+        Data quality information has not been loaded.
+    </div>
+
+    <div class="comparison-grid">
+
+        <article class="comparison-card">
+            <p>Records Read</p>
+            <h3 id="records-read">--</h3>
+        </article>
+
+        <article class="comparison-card">
+            <p>Valid Records</p>
+            <h3 id="valid-records">--</h3>
+        </article>
+
+        <article class="comparison-card">
+            <p>Rejected Records</p>
+            <h3 id="rejected-records">--</h3>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js" defer></script>
+{% endblock %}

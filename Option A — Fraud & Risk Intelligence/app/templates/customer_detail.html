@@ -1,0 +1,280 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Investigation | {{ app_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">CUSTOMER INVESTIGATION</p>
+        <h1>Customer Detail</h1>
+        <p class="page-description">
+            Review customer activity, risk assessment, and investigation evidence.
+        </p>
+    </div>
+
+    <a href="/dashboard" class="button button-secondary">
+        Back to Dashboard
+    </a>
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Customer Profile</h2>
+            <p>Customer identification and account information.</p>
+        </div>
+    </div>
+
+    <div id="customer-status" class="status-message">
+        Customer information has not been loaded.
+    </div>
+
+    <div class="detail-grid">
+
+        <div class="detail-item">
+            <span>Customer ID</span>
+            <strong id="customer-id">{{ customer_id }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Full Name</span>
+            <strong id="customer-name">--</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Email</span>
+            <strong id="customer-email">--</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Phone Number</span>
+            <strong id="customer-phone">--</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Account Status</span>
+            <strong id="account-status">--</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Registration Date</span>
+            <strong id="registration-date">--</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Risk Assessment</h2>
+            <p>
+                Results from Rule-Based Risk Scoring and Isolation Forest.
+            </p>
+        </div>
+    </div>
+
+    <div id="risk-status" class="status-message">
+        Risk assessment has not been loaded.
+    </div>
+
+    <div class="comparison-grid">
+
+        <article class="comparison-card">
+            <p>Rule-Based Risk Score</p>
+            <h3 id="risk-score">--</h3>
+            <span id="risk-category">--</span>
+        </article>
+
+        <article class="comparison-card">
+            <p>Anomaly Score</p>
+            <h3 id="anomaly-score">--</h3>
+            <span id="anomaly-rank">--</span>
+        </article>
+
+    </div>
+
+    <div class="evidence-section">
+        <h3>Triggered Rules and Evidence</h3>
+
+        <div id="risk-evidence">
+            Evidence will appear here.
+        </div>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Login History</h2>
+            <p>Recorded customer login activity.</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Device ID</th>
+                    <th>IP Address</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="login-history-body">
+                <tr>
+                    <td colspan="5">No login history loaded.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Transaction History</h2>
+            <p>Recorded customer transaction activity.</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Transaction ID</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Device ID</th>
+                </tr>
+            </thead>
+
+            <tbody id="transaction-history-body">
+                <tr>
+                    <td colspan="6">No transaction history loaded.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Device History</h2>
+            <p>Devices associated with customer activity.</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Device ID</th>
+                    <th>Device Type</th>
+                    <th>Operating System</th>
+                    <th>Browser</th>
+                    <th>First Seen</th>
+                </tr>
+            </thead>
+
+            <tbody id="device-history-body">
+                <tr>
+                    <td colspan="5">No device history loaded.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Investigation Review</h2>
+            <p>Record the analyst's investigation conclusion.</p>
+        </div>
+    </div>
+
+    <form id="investigation-review-form">
+
+        <div class="form-group">
+            <label for="review-outcome">
+                Investigation Outcome
+            </label>
+
+            <select id="review-outcome" required>
+                <option value="">Select an outcome</option>
+                <option value="confirmed_fraud">Confirmed Fraud</option>
+                <option value="confirmed_legitimate">
+                    Confirmed Legitimate
+                </option>
+                <option value="inconclusive">Inconclusive</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="analyst-note">Analyst Note</label>
+
+            <textarea
+                id="analyst-note"
+                rows="4"
+                placeholder="Enter investigation findings..."
+            ></textarea>
+        </div>
+
+        <button
+            type="submit"
+            id="submit-review-button"
+            class="button button-primary"
+        >
+            Submit Investigation Review
+        </button>
+
+    </form>
+
+    <div
+        id="review-submit-status"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Previous Investigation Reviews</h2>
+            <p>Previously recorded analyst conclusions.</p>
+        </div>
+    </div>
+
+    <div id="review-history">
+        No previous investigation reviews loaded.
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/customer-detail.js" defer></script>
+{% endblock %}
