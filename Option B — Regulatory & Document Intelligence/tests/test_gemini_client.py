@@ -70,5 +70,54 @@ def test_generate_answer_rejects_empty_response(monkeypatch):
         FakeClient,
     )
 
-    with pytest.raises(ValueError, match="empty response"):
+    with pytest.raises(RuntimeError, match="empty or invalid response"):
         gemini_client.generate_answer("Test prompt")
+
+
+def test_generate_answer_rejects_response_without_text_attribute(monkeypatch):
+    class FakeModels:
+        def generate_content(self, **kwargs):
+            return SimpleNamespace()
+
+    class FakeClient:
+        def __init__(self, api_key):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(
+        gemini_client.settings,
+        "gemini_api_key",
+        "test-api-key",
+    )
+    monkeypatch.setattr(
+        gemini_client.genai,
+        "Client",
+        FakeClient,
+    )
+
+    with pytest.raises(RuntimeError, match="empty or invalid response"):
+        gemini_client.generate_answer("Test prompt")
+
+
+def test_generate_answer_rejects_non_string_response(monkeypatch):
+    class FakeModels:
+        def generate_content(self, **kwargs):
+            return SimpleNamespace(text=12345)
+
+    class FakeClient:
+        def __init__(self, api_key):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(
+        gemini_client.settings,
+        "gemini_api_key",
+        "test-api-key",
+    )
+    monkeypatch.setattr(
+        gemini_client.genai,
+        "Client",
+        FakeClient,
+    )
+
+    with pytest.raises(RuntimeError, match="empty or invalid response"):
+        gemini_client.generate_answer("Test prompt")
+

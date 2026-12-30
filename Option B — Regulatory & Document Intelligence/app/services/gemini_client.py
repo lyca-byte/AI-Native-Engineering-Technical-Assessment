@@ -15,7 +15,7 @@ def generate_answer(prompt: str) -> str:
         The generated answer as plain text.
 
     Raises:
-        ValueError: If the prompt is empty or Gemini returns no text.
+        ValueError: If the prompt is empty or Gemini returns invalid text.
         RuntimeError: If the Gemini API key is not configured.
     """
     if not isinstance(prompt, str) or not prompt.strip():
@@ -33,9 +33,9 @@ def generate_answer(prompt: str) -> str:
         contents=prompt,
     )
 
-    answer = response.text
+    answer = getattr(response, "text", None)
 
-    if not answer or not answer.strip():
-        raise ValueError("Gemini returned an empty response.")
+    if not isinstance(answer, str) or not answer.strip():
+        raise RuntimeError("Gemini returned an empty or invalid response.")
 
     return answer.strip()
