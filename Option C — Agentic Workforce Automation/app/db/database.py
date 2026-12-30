@@ -29,7 +29,9 @@ def get_database_path() -> Path:
     database_path = database_url[len(prefix):]
 
     if not database_path:
-        raise ValueError("DATABASE_URL does not contain a database path.")
+        raise ValueError(
+            "DATABASE_URL does not contain a database path."
+        )
 
     path = Path(database_path)
 
@@ -74,6 +76,27 @@ def initialize_database() -> None:
     Create all application tables if they do not already exist.
     """
     schema = """
+    CREATE TABLE IF NOT EXISTS employees (
+        employee_id TEXT PRIMARY KEY,
+        full_name TEXT NOT NULL,
+
+        role TEXT NOT NULL CHECK (
+            role IN (
+                'Staff',
+                'Manager',
+                'Finance Approver',
+                'IT Admin'
+            )
+        ),
+
+        is_active INTEGER NOT NULL DEFAULT 1 CHECK (
+            is_active IN (0, 1)
+        ),
+
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS requests (
         request_id TEXT PRIMARY KEY,
         submission_key TEXT UNIQUE,
@@ -196,6 +219,12 @@ def initialize_database() -> None:
 
     CREATE INDEX IF NOT EXISTS idx_audit_created_at
         ON audit_logs(created_at);
+
+    CREATE INDEX IF NOT EXISTS idx_employees_role
+        ON employees(role);
+
+    CREATE INDEX IF NOT EXISTS idx_employees_active
+        ON employees(is_active);
     """
 
     with get_connection() as connection:
