@@ -105,7 +105,7 @@ Unknown values must not be silently mapped to another category.
 |---|---|
 | customer_id | Required, normalized, unique |
 | full_name | Required, non-empty |
-| email | Required, valid email format |
+| email | Required, non-empty |
 | phone_number | Required, non-empty |
 | registration_date | Required, valid timestamp |
 | account_status | Active, Inactive, Suspended |
@@ -235,3 +235,36 @@ Counts must be reconcilable without silently dropping records.
 6. `legacy_blocked` must not be used as fraud ground truth.
 7. Missing historical evidence must not automatically be interpreted as zero.
 8. Ingestion must be idempotent.
+
+
+## 11. Baseline Validation and Cleaning Results
+
+The baseline source files contain 5,397 records. The completed validation and cleaning process produced:
+
+| Dataset | Records Read | Accepted/Cleaned | Rejected | Exact Duplicates Skipped |
+|---|---:|---:|---:|---:|
+| `customer_profiles` | 300 | 300 | 0 | 0 |
+| `devices` | 50 | 50 | 0 | 0 |
+| `login_events` | 2,001 | 1,995 | 5 | 1 |
+| `transactions` | 3,001 | 2,994 | 6 | 1 |
+| `reviewed_outcomes` | 45 | 45 | 0 | 0 |
+| **Total** | **5,397** | **5,384** | **11** | **2** |
+
+The 11 rejected records are preserved in quarantine. They include missing source identifiers, unknown customer/device references, invalid categories, invalid timestamps, and one non-positive transaction amount. A single record may have more than one rejection reason.
+
+The baseline raw data contains one `login_status = Unknown`, one `transaction_status = Reversed`, and one transaction amount of `-50000`. These values fail the implemented category/amount rules and are not included in the cleaned datasets.
+
+Timestamp validation in the baseline found 2,000 valid and 1 invalid login timestamps, 3,000 valid and 1 invalid transaction timestamps, and 45 valid reviewed-outcome timestamps. No activity timestamp was outside the configured activity period.
+
+## 12. Database Ingestion Semantics
+
+Data ingestion runs after cleaning and reads the five processed CSV files in foreign-key dependency order.
+
+Current behavior:
+- New primary key: insert.
+- Existing primary key with identical mapped values: skip as duplicate.
+- Existing primary key with conflicting values: quarantine as `conflicting_existing_record`.
+- Existing database records are not overwritten or updated.
+- `ingestion_batches.records_updated` is currently set to `0`.
+
+Therefore, the implemented behavior is idempotent insert/skip/conflict handling, not an update-based upsert.

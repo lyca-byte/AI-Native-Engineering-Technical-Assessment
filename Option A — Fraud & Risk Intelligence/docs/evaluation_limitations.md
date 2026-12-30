@@ -217,7 +217,33 @@ It does not measure fraud detection accuracy or prove that both methods identify
 
 The top-20 selection is an analytical ranking cutoff, not a fraud classification threshold.
 
-## 8. Interpretation and Practical Considerations
+## 8. Reproducing Evaluation Results
+
+The executable evaluation integration test can be run from the project root with the virtual environment active:
+
+```powershell
+python -m pytest tests/test_evaluation_metrics_service.py -v -s
+```
+
+The `-s` option displays the integration-test output in the terminal, including the baseline evaluation summary. In the run reported for this project, **15 tests passed in 5.19 seconds**.
+
+The evaluation flow processes 300 customers using Rule-Based and Isolation Forest outputs, compares the methods, joins the evaluation-only reviewed outcomes, and calculates binary classification metrics for the 41 customers with confirmed binary outcomes.
+
+To run the full regression suite:
+
+```powershell
+python -m pytest -v
+```
+
+The final Phase 12 regression run collected 300 tests: **300 passed, 0 failed, 0 skipped**, with one non-blocking Starlette TestClient/AnyIO deprecation warning, in 37.83 seconds.
+
+### Ranking Comparison API Is Not Classification Metrics
+
+`GET /api/method-comparison` returns a top-N comparison of Rule-Based and Isolation Forest customer rankings. Its overlap and Jaccard similarity describe ranking agreement only.
+
+It does not return the classification metrics in this document. Classification metrics are calculated by the evaluation service and exercised by `tests/test_evaluation_metrics_service.py`.
+
+## 9. Interpretation and Practical Considerations
 
 The observed evaluation results indicate different trade-offs:
 
@@ -230,7 +256,7 @@ Neither method should independently determine whether a customer is fraudulent.
 
 The methods are intended to support human investigation and prioritization. Final decisions should remain with authorized analysts who can examine the available evidence and relevant context.
 
-## 9. Overall Limitations
+## 10. Overall Limitations
 
 The main limitations of the current evaluation are:
 
@@ -245,7 +271,7 @@ The main limitations of the current evaluation are:
 9. Current metrics are exploratory and cannot establish production fraud detection performance.
 10. The results do not prove that one method is universally better than the other.
 
-## 10. Conclusion
+## 11. Conclusion
 
 The evaluation provides an initial comparison of Rule-Based Risk Scoring and Isolation Forest within the RiskLens synthetic environment.
 

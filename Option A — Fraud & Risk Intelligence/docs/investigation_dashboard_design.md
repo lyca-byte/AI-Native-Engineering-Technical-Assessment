@@ -44,7 +44,7 @@ Responsibilities:
 - Mount static files using the `/static` URL prefix.
 - Preserve the existing root (`/`) and health (`/health`) endpoints.
 
-The dashboard is accessible through `/dashboard`, while the existing API endpoints remain under `/api`.
+The dashboard is accessible through `/dashboard`, the login page through `/login`, and existing business API endpoints remain under `/api`. Dashboard and customer detail pages require an authenticated analyst session.
 
 ### 2.3 HTML Templates
 
@@ -216,7 +216,7 @@ Command:
 
 Result:
 
-**230 passed, 1 warning in 46.57s.**
+**300 passed, 0 failed, 0 skipped, 1 warning in 37.83s** pada final Phase 12 regression run.
 
 There were no failing tests.
 
@@ -246,3 +246,29 @@ The implementation reuses the existing backend services and preserves the separa
 
 The dashboard does not establish that a customer is definitively fraudulent. Risk assessments and anomaly rankings are intended to support analyst investigation and prioritization.
 
+
+
+## 10. Authentication and Request Protection
+
+Phase 11 added the analyst login workflow to the web application:
+
+- `GET /login` renders the login form.
+- `POST /login` verifies the configured analyst credentials and establishes a signed session.
+- `POST /logout` ends the analyst session and requires CSRF validation.
+- Unauthenticated browser requests to protected dashboard/customer pages are redirected to `/login`.
+- Unauthenticated business API requests receive HTTP 401.
+- Investigation review submission requires the session CSRF token in `X-CSRF-Token`.
+
+The frontend handles HTTP 401 responses by redirecting the analyst to `/login`. The browser does not store credentials in localStorage or sessionStorage.
+
+## 11. Final Regression Evidence
+
+The initial Phase 10 regression baseline was 230 passed with one warning. After Phase 11 security and Phase 12 testing were completed, the final project regression was rerun:
+
+```powershell
+python -m pytest -v
+```
+
+Result: **300 passed, 0 failed, 0 skipped, 1 non-blocking deprecation warning in 37.83 seconds**.
+
+The warning is from Starlette TestClient/AnyIO concerning the `anyio.abc.BlockingPortal` alias. It did not affect the test result.

@@ -58,7 +58,7 @@ The application stores the analyst username and CSRF token in the session.
 
 ## 4. CSRF Protection
 
-RiskLens implements Cross-Site Request Forgery (CSRF) protection for state-changing review requests.
+RiskLens implements Cross-Site Request Forgery (CSRF) protection for state-changing POST actions, including logout and investigation review submission.
 
 The application:
 
@@ -68,7 +68,7 @@ The application:
 4. Sends the token through the `X-CSRF-Token` request header.
 5. Validates the submitted token against the session token.
 
-Invalid or missing CSRF tokens are rejected with HTTP 403.
+Invalid or missing CSRF tokens are rejected with HTTP 403. Login is the unauthenticated entry point; authenticated state-changing actions use the session CSRF token.
 
 SameSite=Lax provides an additional browser-level protection but is not treated as a replacement for CSRF token validation.
 
@@ -216,3 +216,14 @@ Phase 11 introduces basic analyst authentication, session management, CSRF prote
 These controls reduce common application-level security risks within the project's intended scope.
 
 Risk scores remain decision-support indicators for human investigation and must not be interpreted as proof of fraud.
+
+
+## 12. Verification Evidence
+
+Security-related tests cover password hashing/verification, authentication dependencies, session middleware, CSRF validation, protected API routes, review schema validation, and safe error handling.
+
+The focused Phase 11 security suite reported 70 passed after test fixtures were updated to include the session middleware where required.
+
+The final full regression run after Phase 12 reported **300 passed, 0 failed, 0 skipped**, with one non-blocking Starlette TestClient/AnyIO deprecation warning. The warning concerns the `anyio.abc.BlockingPortal` alias and did not cause test failures.
+
+The controls described here are implementation evidence for the assessment prototype. They do not replace an independent security audit or production threat model.

@@ -184,3 +184,30 @@ Current method version:
 `rules_v1.0`
 
 Any future changes to rule definitions, thresholds, or weights should be tracked through a new method version.
+
+## 10. Baseline Execution Evidence
+
+The baseline Rule-Based batch evaluation processed 300 customers and evaluated five rules per customer, producing 1,500 rule evaluations.
+
+Observed rule evaluation statuses:
+
+| Status | Evaluations |
+|---|---:|
+| `insufficient_evidence` | 785 |
+| `not_triggered` | 653 |
+| `triggered` | 62 |
+| **Total** | **1,500** |
+
+Observed customer risk categories:
+
+| Category | Customers |
+|---|---:|
+| Low | 273 |
+| Medium | 27 |
+| High | 0 |
+| Critical | 0 |
+| **Total** | **300** |
+
+A score of zero was produced for 265 customers; 35 customers received a non-zero score. These are baseline observations for the supplied synthetic dataset, not performance guarantees.
+
+The Phase 6 unit and integration tests verified rule conditions, rule status, evidence, deterministic aggregation, score range, reason codes, and method version. The Phase 8 Rule-Based batch integration also exercised the real database snapshot.

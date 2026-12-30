@@ -1,184 +1,193 @@
+# RiskLens — Feature Engineering Design
 
-## Feature Engineering Service Foundation
+## 1. Overview
 
-### Implementation
+Feature Engineering mengubah aktivitas login dan transaksi menjadi snapshot behavioral features pada waktu evaluasi tertentu (`as_of`).
 
-Implemented the shared feature engineering service in:
+Implementasi berjalan secara batch menggunakan SQLite dan SQLAlchemy ORM. Setiap feature snapshot memiliki metadata customer, timestamp `as_of`, versi pipeline, nilai feature, dan status ketersediaan feature.
 
-`app/feature_engineering/feature_engineering_service.py`
+**Feature pipeline version:** `feature_pipeline_v1.0`
 
-The service provides:
+Semua time windows menggunakan interval setengah terbuka:
 
-1. UTC normalization for all `as_of` timestamps.
-2. Rejection of timezone-naive datetime values.
-3. Creation of half-open time windows `[as_of - N days, as_of)`.
-4. Activity dataset coverage validation.
-5. Shared feature calculation context for 7-day and 30-day windows.
-6. Feature pipeline versioning using `feature_pipeline_v1.0`.
+`[as_of - N days, as_of)`
 
-### Activity Data Coverage
+Dengan demikian, aktivitas yang terjadi tepat pada `as_of` tidak ikut dihitung ke dalam snapshot tersebut.
 
-The synthetic activity dataset covers:
+## 2. Shared Feature Engineering Foundation
 
-- Start: 2026-09-01 00:00 WIB.
-- End: before 2026-11-01 00:00 WIB.
+**File:** `app/feature_engineering/feature_engineering_service.py`
 
-UTC boundaries:
+Tanggung jawab:
 
-- Start: 2026-08-31 17:00:00 UTC.
-- End: 2026-10-31 17:00:00 UTC (exclusive).
+1. Memvalidasi dan menormalisasi `as_of` menjadi timezone-aware UTC.
+2. Menolak datetime `as_of` tanpa timezone.
+3. Membuat window 7 hari dan 30 hari.
+4. Memastikan cakupan dataset mencukupi untuk window yang diminta.
+5. Menyediakan context yang sama kepada seluruh feature services.
+6. Menetapkan versi pipeline `feature_pipeline_v1.0`.
 
-### Technical Decisions and Rationale
+Periode aktivitas baseline:
 
-- UTC is used as the internal timezone to avoid inconsistent timestamp comparisons.
-- Timezone-naive `as_of` values are rejected to prevent ambiguous time interpretation.
-- Half-open intervals are used to avoid double-counting events at adjacent window boundaries.
-- History coverage is checked before calculating features.
-- Incomplete history is represented as `insufficient_history`, not zero.
-- A shared service centralizes time handling so all features use consistent calculation rules.
+- Awal: 1 September 2026 pukul 00.00 WIB.
+- Akhir: sebelum 1 November 2026 pukul 00.00 WIB.
+- UTC: `[2026-08-31 17:00:00, 2026-10-31 17:00:00)`.
 
-### Testing
+History yang tidak lengkap menghasilkan status `insufficient_history`, bukan nilai nol.
 
-Test file:
+## 3. Feature Definitions
 
-`test_feature_engineering_service.py`
+Feature aggregation menghasilkan delapan fitur.
 
-Test coverage:
+| Feature | Window | Definition |
+|---|---|---|
+| `transaction_count_7d` | 7 hari | Jumlah transaksi valid pelanggan dalam window |
+| `transaction_count_30d` | 30 hari | Jumlah transaksi valid pelanggan dalam window |
+| `average_transaction_amount_30d` | 30 hari | Rata-rata amount positif dalam window |
+| `max_transaction_amount_30d` | 30 hari | Amount positif maksimum dalam window |
+| `failed_login_count_7d` | 7 hari | Jumlah login dengan `login_status = Failed` |
+| `distinct_devices_30d` | 30 hari | Jumlah device unik dari login dan transaksi |
+| `new_device_count_7d` | 7 hari | Jumlah device yang baru digunakan customer dalam window 7 hari |
+| `distinct_ip_count_30d` | 30 hari | Jumlah IP unik dari login events |
 
-- UTC normalization.
-- Naive datetime rejection.
-- Time window creation.
-- Invalid window rejection.
-- Complete history coverage.
-- Insufficient history detection.
-- Future data window detection.
-- Feature context generation.
+### 3.1 Transaction Features
 
-## Feature Engineering Service Foundation
+**File:** `app/feature_engineering/transaction_feature_service.py`
 
-### Implementation
+- Mengambil transaksi melalui SQLAlchemy.
+- Status `Success`, `Failed`, dan `Pending` tetap dihitung sebagai aktivitas.
+- Statistik amount hanya menggunakan nilai positif.
+- Customer registration date dan dataset coverage diperiksa sebelum nilai dianggap lengkap.
+- Tidak ada transaksi pada history lengkap menghasilkan count `0`.
+- Jika tidak ada transaksi untuk statistik amount, average dan maximum bernilai `null` dengan status `no_transactions`.
+- History yang tidak cukup menghasilkan `null` dengan status `insufficient_history`.
 
-Implemented the shared feature engineering service in:
+### 3.2 Login Feature
 
-`app/feature_engineering/feature_engineering_service.py`
+**File:** `app/feature_engineering/login_feature_service.py`
 
-The service provides:
+Menghitung `failed_login_count_7d` dengan menghitung event yang memiliki `login_status = Failed` dalam window 7 hari.
 
-1. UTC normalization for all `as_of` timestamps.
-2. Rejection of timezone-naive datetime values.
-3. Creation of half-open time windows `[as_of - N days, as_of)`.
-4. Activity dataset coverage validation.
-5. Shared feature calculation context for 7-day and 30-day windows.
-6. Feature pipeline versioning using `feature_pipeline_v1.0`.
+- Jika customer memiliki history lengkap tetapi tidak memiliki login event, nilai count adalah `0` dengan status `no_login_events`.
+- Jika history tidak lengkap, nilai feature adalah `null` dengan status `insufficient_history`.
 
-### Activity Data Coverage
+### 3.3 Device and IP Features
 
-The synthetic activity dataset covers:
+**File:** `app/feature_engineering/device_ip_feature_service.py`
 
-- Start: 2026-09-01 00:00 WIB.
-- End: before 2026-11-01 00:00 WIB.
+- `distinct_devices_30d` menghitung gabungan device unik yang muncul pada login events dan transactions.
+- `distinct_ip_count_30d` menghitung IP unik dari login events.
+- Customer history harus mencakup seluruh window.
+- Tidak adanya aktivitas menghasilkan status yang sesuai (`no_activity` atau `no_login_events`), bukan dianggap sebagai history yang tidak lengkap.
 
-UTC boundaries:
+### 3.4 New Device Feature
 
-- Start: 2026-08-31 17:00:00 UTC.
-- End: 2026-10-31 17:00:00 UTC (exclusive).
+**File:** `app/feature_engineering/new_device_feature_service.py`
 
-### Technical Decisions and Rationale
+`new_device_count_7d` menghitung device yang muncul pada window 7 hari dan belum pernah digunakan customer pada aktivitas sebelumnya yang tersedia sejak tanggal registrasi customer.
 
-- UTC is used as the internal timezone to avoid inconsistent timestamp comparisons.
-- Timezone-naive `as_of` values are rejected to prevent ambiguous time interpretation.
-- Half-open intervals are used to avoid double-counting events at adjacent window boundaries.
-- History coverage is checked before calculating features.
-- Incomplete history is represented as `insufficient_history`, not zero.
-- A shared service centralizes time handling so all features use consistent calculation rules.
+Perhitungan ini membandingkan riwayat penggunaan device oleh customer, bukan hanya nilai global `devices.first_seen_at`.
 
-### Testing
+Customer yang terdaftar sebelum awal periode aktivitas sintetis tidak memiliki riwayat device sebelum periode tersebut. Untuk customer tersebut, novelty device tidak dapat dipastikan dan status feature menjadi `insufficient_history`.
 
-Test file:
+Feature tetap dipertahankan pada feature layer dan Rule-Based scoring. Feature ini tidak digunakan oleh Isolation Forest baseline.
 
-`test_feature_engineering_service.py`
+## 4. Feature Aggregation
 
-Test coverage:
+**File:** `app/feature_engineering/feature_aggregation_service.py`
 
-- UTC normalization.
-- Naive datetime rejection.
-- Time window creation.
-- Invalid window rejection.
-- Complete history coverage.
-- Insufficient history detection.
-- Future data window detection.
-- Feature context generation.
+`FeatureAggregationService` memanggil empat layanan feature:
 
+- `TransactionFeatureService`
+- `LoginFeatureService`
+- `DeviceIPFeatureService`
+- `NewDeviceFeatureService`
 
-## Transaction Feature Engineering
+Service menggabungkan delapan feature dan delapan status dalam urutan deterministik. Proses akan gagal jika salah satu feature atau status yang diwajibkan tidak tersedia.
 
-### Implementation
+## 5. Feature Status Semantics
 
-Implemented transaction feature calculation in:
+Status feature membedakan nilai nol yang valid dari data yang tidak tersedia.
 
-`app/feature_engineering/transaction_feature_service.py`
+Status yang digunakan meliputi:
 
-The service calculates four transaction features:
+- `complete`: feature berhasil dihitung dari history yang mencukupi.
+- `insufficient_history`: cakupan history tidak mencukupi.
+- `no_activity`: tidak ada aktivitas relevan dalam window.
+- `no_login_events`: tidak ada login events untuk perhitungan IP atau login.
+- `no_transactions`: tidak ada transaksi untuk statistik amount.
 
-| Feature | Calculation |
-|---|---|
-| transaction_count_7d | Count of valid transactions within 7 days |
-| transaction_count_30d | Count of valid transactions within 30 days |
-| average_transaction_amount_30d | Average of positive transaction amounts within 30 days |
-| max_transaction_amount_30d | Maximum positive transaction amount within 30 days |
+Status tidak boleh dihapus atau dipaksa menjadi angka nol ketika maknanya menunjukkan history tidak mencukupi.
 
-### Data Source
+## 6. Feature Persistence
 
-Source table: `transactions`
+**Model:** `app/models/customer_feature.py`  
+**Service:** `app/feature_engineering/feature_persistence_service.py`
 
-The service uses SQLAlchemy queries to retrieve and aggregate transaction records from SQLite.
+Snapshot disimpan pada tabel `customer_features`.
 
-### Transaction Status Handling
+Identitas snapshot:
 
-All valid transaction statuses are included in transaction counts:
+- `customer_id`
+- `as_of`
+- `feature_pipeline_version`
 
-- Success
-- Failed
-- Pending
+Kombinasi tersebut memiliki unique constraint.
 
-Transaction status is not used as a filter because failed and pending transactions are still valid behavioral activity.
+`FeaturePersistenceService`:
 
-### Customer History Validation
+1. Memvalidasi `customer_id`, pipeline version, dan `as_of`.
+2. Memastikan `as_of` timezone-aware dan menormalisasikannya ke UTC.
+3. Memastikan tepat delapan feature dan delapan status tersedia.
+4. Mengonversi nilai Decimal/datetime dan struktur bersarang menjadi nilai JSON-compatible.
+5. Memasukkan snapshot baru jika belum tersedia.
+6. Memperbarui feature/status dan `updated_at` jika snapshot dengan identitas yang sama sudah ada.
 
-Feature calculation checks two conditions:
+Pada baseline, 300 customer menghasilkan 300 feature snapshots. Menjalankan persistence kembali untuk identitas snapshot yang sama memperbarui snapshot yang sudah ada, bukan membuat baris baru.
 
-1. The requested window is fully covered by the available activity dataset.
-2. The customer's registration date is on or before the beginning of the requested window.
+## 7. Baseline Feature Snapshot
 
-If either condition is not satisfied, the affected feature is marked as `insufficient_history`.
+Pada baseline 300 customer, delapan feature menghasilkan total 2.400 status feature.
 
-### Missing Transaction Handling
+Distribusi status:
 
-- Complete history with no transactions: transaction count = 0.
-- No transactions available for amount statistics: average and maximum = null, status = `no_transactions`.
-- Incomplete history: affected feature values = null, status = `insufficient_history`.
+| Status | Count |
+|---|---:|
+| `complete` | 1,000 |
+| `insufficient_history` | 300 |
+| `no_activity` | 220 |
+| `no_login_events` | 440 |
+| `no_transactions` | 440 |
+| **Total** | **2,400** |
 
-### Technical Decisions and Rationale
+Seluruh 300 snapshot memiliki `new_device_count_7d` berstatus `insufficient_history`. Ini menjadi alasan teknis fitur tersebut dikeluarkan dari input Isolation Forest, tetapi tetap tersedia untuk Rule-Based pipeline.
 
-- SQLAlchemy is used for database-level filtering and aggregation.
-- Transaction counts include Success, Failed, and Pending statuses.
-- Only positive transaction amounts are included in amount statistics.
-- Customer registration date is used to validate customer-specific history coverage.
-- Missing history is not interpreted as zero activity.
-- Reviewed outcomes and legacy_blocked are excluded from feature calculation.
+## 8. Testing
 
-### Testing
+Test coverage mencakup:
 
-Test file:
+- UTC normalization dan penolakan timezone-naive `as_of`.
+- Pembentukan window 7 hari dan 30 hari.
+- Batas window dan pencegahan temporal leakage.
+- Complete/insufficient history.
+- Perhitungan transaction count dan amount.
+- Status transaksi yang dihitung.
+- Failed login count.
+- Distinct devices dan IP.
+- New device berdasarkan histori customer.
+- Aggregation delapan fitur.
+- Persistence, update snapshot, unique identity, dan JSON normalization.
 
-`test_transaction_feature_service.py`
+File test berada pada `tests/`, termasuk `test_feature_engineering_pipeline.py`, `test_transaction_feature_service.py`, `test_login_feature_service.py`, `test_device_ip_feature_service.py`, `test_new_device_feature_service.py`, `test_feature_aggregation_service.py`, dan `test_feature_persistence_service.py`.
 
-Test coverage:
+Pada Phase 12.4, 13 pytest-compatible feature engineering tests dijalankan dan lulus. Beberapa test manual dari Phase 5 juga telah dijalankan pada saat implementasi.
 
-- Complete transaction history.
-- Transaction counts across different statuses.
-- Average and maximum transaction amount.
-- Customer with complete history but no transactions.
-- Customer with incomplete history.
-- Unknown customer handling.
-- Feature metadata validation.
+## 9. Technical Principles
+
+1. Seluruh feature memakai `as_of` yang eksplisit dan UTC.
+2. Window memakai `[start, end)` untuk mencegah double counting.
+3. Data setelah `as_of` tidak boleh memengaruhi feature snapshot.
+4. Missing history tidak disamakan dengan tidak adanya aktivitas.
+5. `reviewed_outcomes` dan `legacy_blocked` tidak digunakan sebagai feature.
+6. Versi feature pipeline dicatat pada setiap snapshot.
+7. Feature snapshot dapat ditelusuri dan dihitung ulang secara deterministik untuk input dan versi yang sama.

@@ -174,3 +174,22 @@ Rule-based risk scores and anomaly scores remain separate outputs. Their compari
 - Synthetic data evaluation does not establish real-world fraud detection performance.
 - Anomaly scores are not fraud probabilities.
 - Model outputs should support investigation prioritization rather than automatic fraud decisions.
+
+## 13. Baseline Training and Verification
+
+The saved baseline configuration in `models/anomaly_detector/model_config.json` records:
+
+- Training snapshot: `2026-10-31T17:00:00+00:00`.
+- Training records: 300.
+- Excluded records: 0.
+- Source feature count: 8.
+- Model input feature count: 7.
+- Excluded source feature: `new_device_count_7d`.
+- Model version: `iforest_v1.0`.
+- Feature pipeline version: `feature_pipeline_v1.0`.
+
+The fitted preprocessing pipeline uses `SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True)` and is persisted together with the Isolation Forest model in `models/anomaly_detector/isolation_forest.joblib`.
+
+The model integration test covers training, saving to a temporary path, loading, scoring, ranking, and verifying that the loaded model is not retrained during inference. The Phase 7 integration test reported 1 passed. The broader Phase 7 pytest-compatible anomaly test groups also passed during implementation.
+
+The model is a local batch artifact. The binary `.joblib` artifact may be present in a local project archive even if a Git repository intentionally does not track it; README/setup instructions must explain how to regenerate it when absent.

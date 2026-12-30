@@ -1,7 +1,8 @@
 # RiskLens — Sistem Investigasi Risiko Fraud Digital Wallet
 
 **Versi Dokumen:** 3.1  
-**Tanggal:** 28 Desember 2026  
+**Tanggal awal:** 28 Desember 2026  
+**Penyelarasan implementasi:** 30 Desember 2026  
 **Jenis Pemrosesan:** Batch Processing (bukan Real-Time Streaming)
 
 ---
@@ -233,111 +234,56 @@ Hubungan pelanggan dengan perangkat dapat ditelusuri melalui tabel login_events 
 
 ## 3.6 Realistic Data Imperfections
 
-Dataset mentah wajib mengandung masalah kualitas data yang sengaja dibuat.
-
-Masalah tersebut bukan kesalahan generator, melainkan bagian dari skenario pengujian data cleaning dan data validation.
+Dataset mentah mempertahankan beberapa masalah kualitas data yang sengaja dibuat untuk menguji validation, normalization, duplicate handling, referential integrity, dan quarantine.
 
 ### A. Duplicate Records
 
-Dataset harus mengandung beberapa record duplikat.
+- Satu duplicate row ditambahkan pada `login_events.csv`.
+- Satu duplicate row ditambahkan pada `transactions.csv`.
+- Duplicate exact dikenali dan dilewati; duplicate tidak dihitung sebagai record baru.
+- Duplicate identifier dengan konten berbeda harus dikarantina sebagai konflik.
 
-Contoh:
+### B. Missing Identifiers
 
-- Login event yang sama muncul lebih dari satu kali.
-- Transaksi yang sama muncul lebih dari satu kali.
-
-Duplikasi harus dapat diidentifikasi berdasarkan identifier sumber atau aturan pemeriksaan yang sesuai.
-
-Sistem tidak boleh menghapus dua aktivitas berbeda hanya karena memiliki nominal, waktu, dan pelanggan yang sama.
-
-### B. Missing Values
-
-Sebagian record harus memiliki nilai kosong.
-
-Contoh:
-
-- `customer_id` kosong.
-- `device_id` kosong.
-- `ip_address` kosong.
-- `recipient_id` kosong.
-- `failure_reason` kosong pada aktivitas tertentu.
-
-Missing values harus ditangani sesuai karakteristik kolomnya.
-
-Identifier yang tidak dapat dipulihkan tidak boleh dipasangkan secara sembarangan dengan pelanggan atau perangkat lain.
+- Satu `event_id` pada login event dibuat kosong.
+- Satu `transaction_id` pada transaksi dibuat kosong.
+- Identifier yang hilang tidak diberi identifier acak pengganti; record dikarantina.
 
 ### C. Inconsistently Formatted Identifiers
 
-Identifier harus memiliki beberapa variasi format yang tidak konsisten.
+Satu `customer_id` pada login events dan satu pada transactions dibuat lowercase dengan leading whitespace. Normalisasi melakukan trim dan uppercase agar referensi kembali cocok dengan customer yang benar.
 
-Contoh:
+Normalisasi tidak boleh mengubah identifier yang berbeda menjadi satu entitas secara keliru.
 
-| Format Normal | Format Tidak Konsisten |
-|---|---|
-| CUST-001 | cust-001 |
-| CUST-002 | CUST-002 dengan spasi di akhir |
-| DEV-001 | dev-001 |
-| DEV-002 | DEV 002 |
+### D. Timestamp Formats and Invalid Timestamps
 
-Sistem harus dapat mengidentifikasi dan menormalisasi variasi format yang memang merujuk pada entitas yang sama.
+Dataset menggunakan timestamp UTC dengan suffix `Z` dan timestamp WIB dengan offset `+07:00`. Selain itu, satu login timestamp dan satu transaction timestamp berisi `invalid_timestamp` untuk menguji penolakan parsing.
 
-Identifier yang benar-benar hilang atau ambigu harus ditandai sebagai invalid atau masuk ke proses karantina.
+Timestamp valid dinormalisasi ke UTC. Timestamp yang tidak dapat diparse dikarantina.
 
-Normalisasi tidak boleh menyebabkan dua entitas berbeda dianggap sebagai entitas yang sama.
+### E. Unknown References and Categories
 
-### D. Multiple Timestamp Formats
+Dataset mengandung referensi customer `CUST9999` dan device `DEV9999` yang tidak tersedia pada tabel referensi.
 
-Dataset wajib memiliki minimal dua format timestamp yang berbeda.
+Dataset juga mengandung:
+- `login_status = Unknown` pada satu login event.
+- `transaction_status = Reversed` pada satu transaksi.
 
-Contoh format pertama:
+Kedua nilai status tersebut sengaja berada di luar kategori valid dan dikarantina; kategori valid tetap `Success`/`Failed` untuk login serta `Success`/`Failed`/`Pending` untuk transaksi.
 
-`2026-09-15T10:30:00Z`
+### F. Invalid Transaction Amount
 
-Contoh format kedua:
+Satu transaksi memiliki amount `-50000`. Validasi mensyaratkan amount numerik dan lebih besar dari nol sehingga record tersebut dikarantina.
 
-`15/09/2026 17:30:00`
+### G. Shared Devices
 
-Kedua contoh merepresentasikan waktu yang sama, dengan format pertama menggunakan UTC dan format kedua menggunakan waktu lokal WIB.
+Terdapat perangkat yang digunakan bersama oleh customer dengan aktivitas normal maupun mencurigakan. Pada baseline terdapat 50 devices, 41 digunakan, 13 shared, dan 10 digunakan oleh minimal tiga customer.
 
-Ketentuan:
+Shared device tidak otomatis menunjukkan fraud. Rule shared-device memerlukan indikator perilaku tambahan.
 
-- Data mentah harus mempertahankan variasi format tersebut.
-- Sistem harus dapat membaca kedua format.
-- Seluruh timestamp harus dinormalisasi menjadi format yang konsisten sebelum analisis.
-- Zona waktu harus ditentukan secara eksplisit.
-- Timestamp yang tidak dapat diinterpretasikan harus ditandai sebagai invalid.
+### H. `legacy_blocked` Bukan Ground Truth
 
-### E. Shared Devices
-
-Dataset wajib memiliki dua jenis skenario penggunaan perangkat bersama.
-
-**Skenario normal:**
-
-- Beberapa anggota keluarga menggunakan perangkat yang sama.
-- Perangkat digunakan oleh beberapa pelanggan yang memiliki aktivitas wajar.
-- Tidak terdapat pola transaksi atau login yang mencurigakan.
-
-**Skenario mencurigakan:**
-
-- Beberapa akun menggunakan perangkat yang sama dengan pola aktivitas tidak biasa.
-- Terdapat aktivitas login gagal berulang.
-- Terdapat peningkatan transaksi yang tidak biasa.
-- Terdapat penggunaan perangkat dalam pola yang berbeda dari kebiasaan pelanggan.
-
-Sistem tidak boleh menyimpulkan fraud hanya berdasarkan jumlah pelanggan yang menggunakan perangkat sama.
-
-### F. legacy_blocked Bukan Ground Truth
-
-Kolom `legacy_blocked` harus tersedia pada customer_profiles.csv.
-
-Kolom ini merepresentasikan status pemblokiran historis dan bukan hasil investigasi yang telah diverifikasi.
-
-Ketentuan:
-
-- Nilainya tidak boleh digunakan sebagai label target fraud.
-- Nilainya tidak boleh menjadi satu-satunya dasar penentuan risk score.
-- Nilainya tidak boleh digunakan sebagai pengganti reviewed outcomes.
-- Sistem harus dapat menghasilkan hasil risiko yang berbeda dari status legacy_blocked.
+`legacy_blocked` merupakan flag historis. Nilainya tidak digunakan sebagai fraud label, feature model, atau satu-satunya dasar risk score.
 
 ## 3.7 Reviewed Outcomes
 
@@ -369,15 +315,16 @@ Data ini berbeda dari catatan investigasi yang dibuat analyst melalui dashboard.
 
 ## 3.8 Realisasi Dataset pada Implementasi
 
-Generator menggunakan random seed `42` dan menghasilkan jumlah data berikut:
+Generator menggunakan random seed `42` dan menghasilkan baseline berikut:
 
-| Dataset | Jumlah Record |
+| Dataset | Raw Records |
 |---|---:|
 | `customer_profiles.csv` | 300 |
 | `devices.csv` | 50 |
 | `login_events.csv` | 2.001 |
 | `transactions.csv` | 3.001 |
 | `reviewed_outcomes.csv` | 45 |
+| **Total** | **5.397** |
 
 Rincian reviewed outcomes:
 
@@ -387,11 +334,20 @@ Rincian reviewed outcomes:
 | `confirmed_legitimate` | 21 |
 | `inconclusive` | 4 |
 
-Dataset juga memuat realistic imperfections, seperti missing identifier, duplicate identifier, duplicate row, referensi customer/device yang tidak dikenal, dan timestamp tidak valid.
+Hasil validasi dan cleaning baseline:
 
-Angka di atas merupakan baseline dataset saat implementasi. Jika generator dijalankan ulang atau dataset diubah, laporan kualitas data perlu diperbarui berdasarkan hasil aktual.
+| Dataset | Raw | Cleaned | Rejected | Exact Duplicate Skipped |
+|---|---:|---:|---:|---:|
+| `customer_profiles` | 300 | 300 | 0 | 0 |
+| `devices` | 50 | 50 | 0 | 0 |
+| `login_events` | 2.001 | 1.995 | 5 | 1 |
+| `transactions` | 3.001 | 2.994 | 6 | 1 |
+| `reviewed_outcomes` | 45 | 45 | 0 | 0 |
+| **Total** | **5.397** | **5.384** | **11** | **2** |
 
----
+Imperfect records meliputi missing source identifiers, identifier customer dengan lowercase/leading whitespace, duplicate rows, unknown customer/device references, invalid category, negative transaction amount, dan malformed timestamp. Invalid records dikarantina; exact duplicates dilewati.
+
+Angka di atas merupakan baseline dataset yang disertakan dalam project archive. Jika generator dijalankan ulang atau dataset diubah, laporan kualitas data harus diperbarui berdasarkan hasil aktual.
 
 # 4. Teknologi dan Pendekatan Implementasi
 
@@ -469,14 +425,14 @@ Sistem harus melakukan pemeriksaan berikut:
 
 Proses pembersihan meliputi:
 
-1. Normalisasi nama kolom.
-2. Normalisasi identifier.
-3. Normalisasi kategori.
-4. Konversi timestamp.
-5. Penanganan missing values.
-6. Identifikasi duplikasi.
-7. Pemeriksaan hubungan antar tabel.
-8. Pemisahan record valid dan invalid.
+1. Mempertahankan source columns dan memvalidasi required columns.
+2. Normalisasi identifier dengan trim dan uppercase.
+3. Konversi timestamp ke UTC.
+4. Validasi required fields, kategori, numeric amount, dan IPv4.
+5. Identifikasi duplicate source IDs dan exact duplicate records.
+6. Pemeriksaan referensi customer/device dan temporal consistency.
+7. Pemisahan record valid, skipped duplicates, dan invalid records.
+8. Penyimpanan cleaned CSV dan quarantine records beserta rejection reasons.
 
 Data mentah harus tetap tersedia agar proses pembersihan dapat ditelusuri.
 
@@ -496,16 +452,18 @@ Sistem harus memastikan:
 
 ### 5.3.1 Idempotensi dan Rekonsiliasi Ingestion
 
-Agar proses ingestion dapat dijalankan berulang tanpa double counting, implementasi wajib menggunakan identitas sumber yang stabil dan aturan upsert/idempotency yang terdokumentasi.
+Agar proses ingestion dapat dijalankan berulang tanpa double counting, implementasi wajib menggunakan identitas sumber yang stabil dan aturan insert/skip/conflict yang terdokumentasi.
 
 Ketentuan minimum:
 
-- Record dengan identifier sumber yang valid harus menggunakan identifier tersebut sebagai kunci deduplikasi.
+- Record dengan identifier sumber yang valid menggunakan identifier tersebut sebagai primary key dan kunci deduplikasi.
 - Untuk record yang identifier sumbernya kosong, sistem tidak boleh membuat identifier acak baru setiap kali ingestion. Record tersebut harus masuk karantina kecuali tersedia aturan pemulihan yang deterministik dan dapat dibuktikan.
-- Jika sumber tidak menyediakan identifier yang dapat dipercaya, gunakan fingerprint deterministik dari kombinasi atribut yang relevan dan dokumentasikan atribut pembentuknya. Fingerprint tidak boleh menggabungkan dua aktivitas berbeda hanya karena beberapa atribut kebetulan sama.
+- Implementasi saat ini tidak membuat fingerprint pengganti untuk missing source identifier. Record tanpa identifier wajib dikarantina agar tidak diberi identitas buatan yang tidak dapat ditelusuri.
 - Setiap batch ingestion harus memiliki ringkasan jumlah record dibaca, diterima, ditolak, diperbarui, dan dilewati sebagai duplikat.
-- Menjalankan ingestion dua kali terhadap file dan konfigurasi yang sama harus menghasilkan jumlah record valid tersimpan yang sama seperti setelah proses pertama.
+- Jika primary key sudah ada dan seluruh nilai mapped sama, record dilewati sebagai duplicate. Jika primary key sama tetapi konten berbeda, incoming record dikarantina sebagai konflik; record lama tidak ditimpa.
+- Menjalankan ingestion dua kali terhadap file dan konfigurasi yang sama harus menghasilkan jumlah record tersimpan yang sama seperti setelah proses pertama.
 - Record yang telah tersimpan tidak boleh dihitung ulang sebagai record baru pada proses kedua.
+- Implementasi saat ini tidak melakukan update/upsert untuk dataset ingestion; `records_updated` pada `ingestion_batches` dicatat `0`.
 
 ### 5.3.2 Karantina Record Invalid
 
@@ -535,7 +493,12 @@ SQLAlchemy ORM digunakan untuk:
 - Menyimpan perangkat.
 - Menyimpan aktivitas login.
 - Menyimpan transaksi.
-- Menyimpan hasil investigasi.
+- Menyimpan point-in-time feature snapshots pada `customer_features`.
+- Menyimpan catatan investigasi analyst pada `investigation_reviews`.
+- Menyimpan synthetic evaluation labels pada `reviewed_outcomes`.
+- Menyimpan feature snapshots pada `customer_features`.
+- Menyimpan catatan investigasi operasional pada `investigation_reviews`.
+- Menyimpan reviewed outcomes sintetis evaluation-only pada `reviewed_outcomes`.
 - Mengambil data untuk kebutuhan backend.
 
 Developer tidak diwajibkan menulis query SQL secara manual.
@@ -876,84 +839,102 @@ Dari root repository dengan virtual environment aktif, jalankan:
 python -m pytest tests/test_evaluation_metrics_service.py -v -s
 ```
 
+Run evaluasi yang dikonfirmasi menghasilkan **15 passed dalam 5.19 detik**. Integration test memproses 300 customer dan menghitung metrik pada 41 label biner (20 confirmed fraud dan 21 confirmed legitimate); 4 inconclusive dan 255 unreviewed dikecualikan.
+
+| Metric | Rule-Based | Isolation Forest |
+|---|---:|---:|
+| TP | 8 | 19 |
+| TN | 18 | 8 |
+| FP | 3 | 13 |
+| FN | 12 | 1 |
+| Precision | 0.7273 | 0.5938 |
+| Recall | 0.4000 | 0.9500 |
+| F1-score | 0.5161 | 0.7308 |
+| Accuracy | 0.6341 | 0.6585 |
+| Specificity | 0.8571 | 0.3810 |
+
+Rule-Based menggunakan `risk_score >= 30`; Isolation Forest menggunakan `predict() == -1`. Hasil ini bersifat eksploratif dan in-sample, bukan bukti performa pada data nyata. Detail interpretasi dan keterbatasan terdapat pada `docs/evaluation_limitations.md`.
+
+`GET /api/method-comparison` menampilkan perbandingan top-N ranking, bukan classification metrics.
+
+---
+
 ---
 
 # 8. Application Architecture
 
-Struktur folder yang disarankan:
+Struktur aktual project setelah implementasi Phase 1–12:
 
 ```text
 RiskLens/
-│
+├── app/
+│   ├── anomaly_detection/
+│   ├── api/
+│   │   └── routes/ dan API services
+│   ├── core/
+│   ├── database/
+│   ├── evaluation/
+│   ├── feature_engineering/
+│   ├── models/
+│   ├── risk_scoring/
+│   ├── schemas/
+│   ├── services/
+│   ├── static/
+│   │   ├── css/
+│   │   └── js/
+│   ├── templates/
+│   ├── web/
+│   └── main.py
 ├── data/
 │   ├── raw/
-│   │   ├── customer_profiles.csv
-│   │   ├── devices.csv
-│   │   ├── login_events.csv
-│   │   ├── transactions.csv
-│   │   └── reviewed_outcomes.csv
-│   │
 │   ├── processed/
-│   │
-│   └── quarantine/
-│
-├── scripts/
-│   ├── generate_data.py
-│   └── run_ingestion.py
-│
-├── app/
-│   ├── main.py
-│   │
-│   ├── database/
-│   │   ├── connection.py
-│   │   └── models.py
-│   │
-│   ├── schemas/
-│   │
-│   ├── services/
-│   │   ├── data_validation.py
-│   │   ├── data_cleaning.py
-│   │   ├── data_ingestion.py
-│   │   ├── feature_engineering.py
-│   │   ├── risk_scoring.py
-│   │   ├── anomaly_detection.py
-│   │   └── investigation.py
-│   │
-│   ├── api/
-│   │   └── routes.py
-│   │
-│   ├── templates/
-│   │
-│   └── static/
-│       ├── css/
-│       └── js/
-│
+│   ├── quarantine/
+│   └── risklens.db
+├── docs/
 ├── models/
 │   └── anomaly_detector/
-│
 ├── reports/
-│   ├── data_quality_report/
-│   └── evaluation_report/
-│
+├── scripts/
 ├── tests/
-│   ├── test_data_generation.py
-│   ├── test_data_validation.py
-│   ├── test_data_cleaning.py
-│   ├── test_data_ingestion.py
-│   ├── test_feature_engineering.py
-│   ├── test_risk_scoring.py
-│   ├── test_anomaly_detection.py
-│   ├── test_temporal_consistency.py
-│   └── test_api.py
-│
+├── .env.example
 ├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
-Struktur tersebut dapat disesuaikan selama implementasi, tetapi tanggung jawab setiap komponen harus tetap jelas.
+Tanggung jawab utama:
 
----
+| Komponen | Tanggung Jawab |
+|---|---|
+| `app/services/` | CSV loading, validation, normalization, quarantine, cleaning, dan ingestion |
+| `app/database/` | Engine, session, declarative base, dan inisialisasi database |
+| `app/models/` | SQLAlchemy ORM models |
+| `app/feature_engineering/` | Perhitungan, agregasi, dan persistence point-in-time feature snapshots |
+| `app/risk_scoring/` | Evaluasi lima rule dan agregasi risk score |
+| `app/anomaly_detection/` | Training, preprocessing, persistence, loading, scoring, dan ranking Isolation Forest |
+| `app/evaluation/` | Batch evaluation, ranking comparison, classification metrics, serta FP/FN analysis |
+| `app/api/` | API routes dan API services |
+| `app/schemas/` | Pydantic request/response schemas |
+| `app/web/` | Login, dashboard, dan customer detail routes |
+| `app/core/` | Settings, authentication, password hashing, dan security helpers |
+| `app/templates/` dan `app/static/` | HTML templates, CSS, dan JavaScript |
+| `scripts/` | Dataset generator, model training, password hash generator, dan diagnostic scripts |
+| `tests/` | Automated tests |
+
+Database menggunakan delapan tabel ORM: `customer_profiles`, `devices`, `login_events`, `transactions`, `reviewed_outcomes`, `ingestion_batches`, `customer_features`, dan `investigation_reviews`.
+
+`reviewed_outcomes` merupakan evaluation-only labels, sedangkan `investigation_reviews` menyimpan catatan operasional analyst.
+
+### Logical Data Flow
+
+1. Synthetic CSV generation.
+2. Validation, normalization, duplicate detection, dan referential checks.
+3. Quarantine invalid records dan penyimpanan cleaned CSV.
+4. Idempotent insert/skip/conflict ingestion ke SQLite.
+5. Point-in-time feature calculation dan persistence.
+6. Rule-Based scoring dan Isolation Forest scoring/ranking.
+7. Evaluation dan method comparison.
+8. FastAPI API dan investigation dashboard.
+9. Penyimpanan serta pembacaan kembali investigation reviews.
 
 # 9. Technical Implementation Plan
 
@@ -1193,6 +1174,18 @@ Langkah:
 4. Memisahkan konfigurasi dan secret dari source code.
 5. Mendokumentasikan keterbatasan keamanan.
 
+### Implementasi Aktual
+
+- Satu akun analyst dikonfigurasi melalui environment variables.
+- Password menggunakan PBKDF2-HMAC-SHA256 dengan 600.000 iterations dan random salt.
+- Starlette SessionMiddleware menggunakan signed cookie `risklens_session`, default max age 3.600 detik, HttpOnly, SameSite=Lax, dan Secure yang dapat dikonfigurasi.
+- CSRF token divalidasi pada POST yang mengubah state, termasuk logout dan investigation review submission.
+- Dashboard, customer detail, dan business API routes dilindungi autentikasi; health check dan static assets tetap public.
+- Validation error tidak mengembalikan raw input atau internal context. Unexpected server error mengembalikan pesan generik dan detail dicatat secara internal.
+- `.env` menyimpan konfigurasi lokal/secret dan tidak boleh dimasukkan ke repository; `.env.example` berisi placeholder.
+
+**Batasan:** hanya satu akun analyst, tanpa role hierarchy/multi-role authorization, MFA, login rate limiting, atau production-grade audit trail. Signed session cookie tidak dienkripsi.
+
 Hasil yang diharapkan:
 
 - Autentikasi dasar.
@@ -1201,37 +1194,43 @@ Hasil yang diharapkan:
 
 ## Phase 12 — Testing
 
-Pengujian harus mencakup:
+Pengujian mencakup:
 
-1. Pembuatan dataset.
-2. Konsistensi random seed.
-3. Jumlah pelanggan.
-4. Periode aktivitas dua bulan.
-5. Hubungan antar empat tabel.
-6. Duplicate records.
-7. Missing identifiers.
-8. Inconsistent identifier formats.
-9. Minimal dua format timestamp.
-10. Shared device normal dan mencurigakan.
-11. Variasi legacy_blocked.
-12. Tanggal reviewed outcomes setelah periode aktivitas.
-13. Data validation.
-14. Data cleaning.
-15. Database persistence.
-16. Feature engineering.
-17. Risk scoring.
-18. Anomaly detection.
-19. API endpoints.
-20. Investigation workflow.
-21. Ingestion idempotency: menjalankan ingestion dua kali terhadap input yang sama tidak menambah jumlah record tersimpan.
-22. Quarantine traceability: setiap record invalid memiliki alasan penolakan yang dapat ditelusuri.
-23. Point-in-time boundary: aktivitas pada atau setelah `as_of` tidak memengaruhi fitur untuk waktu tersebut.
-24. Temporal leakage: reviewed outcome dengan `review_timestamp` setelah `as_of` tidak dapat memengaruhi fitur atau skor pada `as_of` tersebut.
-25. Deterministic scoring: input, `as_of`, konfigurasi, dan method version yang sama menghasilkan skor, reason codes, dan evidence yang sama.
-26. Risk score selalu berada pada rentang 0–100 dan menyertakan method version.
-27. Unknown customer: permintaan detail pelanggan dengan ID yang tidak terdaftar menghasilkan HTTP 404.
-28. Investigation queue: urutan skor sama menggunakan tie-breaker yang deterministik.
-29. Evidence consistency: reason code yang aktif memiliki evidence dan bobot yang sesuai.
+1. Pembuatan dataset dan konsistensi random seed.
+2. Jumlah pelanggan dan periode aktivitas dua bulan.
+3. Hubungan antar empat tabel aktivitas.
+4. Duplicate records, missing identifiers, dan inconsistent identifier formats.
+5. Minimal dua format timestamp dan invalid timestamps.
+6. Shared device normal dan mencurigakan.
+7. `legacy_blocked` tidak digunakan sebagai ground truth.
+8. Reviewed outcomes setelah periode aktivitas.
+9. Data validation, cleaning, quarantine, dan ingestion idempotency.
+10. Point-in-time feature windows dan temporal leakage.
+11. Rule-Based scoring, reason codes, evidence, dan deterministic output.
+12. Isolation Forest training, persistence, loading, scoring, dan ranking.
+13. API authentication, input validation, safe error response, dan unknown customer handling.
+14. Dashboard dan investigation review workflow.
+
+### Baseline Regression Aktual
+
+Pada 30 Desember 2026, perintah:
+
+```powershell
+python -m pytest -v
+```
+
+mengumpulkan 300 tests dan menghasilkan:
+
+| Status | Jumlah |
+|---|---:|
+| Passed | 300 |
+| Failed | 0 |
+| Skipped | 0 |
+| Warning | 1 |
+
+Durasi run: **37.83 detik**. Satu warning merupakan deprecation warning non-blocking dari Starlette TestClient/AnyIO terkait alias `anyio.abc.BlockingPortal`.
+
+Beberapa test manual berbasis `run_tests()` tidak otomatis dikumpulkan oleh pytest dan telah dijalankan secara eksplisit pada phase implementasi terkait.
 
 Hasil yang diharapkan:
 
@@ -1319,34 +1318,32 @@ Laporan eksekusi minimal mencantumkan:
 
 # 11. Non-Functional Requirements
 
-## 10.1 Reproducibility
+## 11.1 Reproducibility
 
 - Dataset dapat dibuat ulang menggunakan random seed yang sama.
 - Proses pengolahan data memiliki langkah yang terdokumentasi.
 - Hasil pengujian dapat diulang.
 
-## 10.2 Maintainability
+## 11.2 Maintainability
 
 - Setiap komponen memiliki tanggung jawab yang jelas.
 - Logika data processing dipisahkan dari API.
 - Logika risk scoring dipisahkan dari anomaly detection.
 - Kode memiliki struktur yang mudah dipahami dan dikembangkan.
 
-## 10.3 Reliability
+## 11.3 Reliability
 
 - Kesalahan data dapat diidentifikasi.
 - Invalid records tidak boleh diproses seolah-olah valid.
 - Kesalahan aplikasi ditangani dengan error handling.
 - Data investigasi dapat disimpan dan diambil kembali.
 
-## 10.4 Usability
+## 11.4 Usability
 
 - Dashboard mudah dipahami.
 - Risk score disertai alasan.
 - Informasi pelanggan disajikan secara terstruktur.
 - Analyst dapat menelusuri aktivitas yang menjadi dasar penilaian.
-
----
 
 # 12. Acceptance Criteria
 
@@ -1459,7 +1456,7 @@ RiskLens dianggap selesai apabila:
 
 # 15. Technical Decision Note (TDN)
 
-## 14.1 Tujuan
+## 15.1 Tujuan
 
 Technical Decision Note (TDN) merupakan dokumentasi yang menjelaskan keputusan teknis dan pertimbangan bisnis selama pengembangan RiskLens.
 
@@ -1467,7 +1464,7 @@ Dokumen ini harus menjelaskan alasan pemilihan pendekatan, arsitektur, alur data
 
 Dokumen ini harus dibuat berdasarkan implementasi yang benar-benar dikerjakan, bukan hanya berdasarkan rencana awal dalam PRD.
 
-## 14.2 Business Problem
+## 15.2 Business Problem
 
 Menjelaskan permasalahan bisnis yang ingin diselesaikan oleh RiskLens.
 
@@ -1482,7 +1479,7 @@ Hal yang harus dijelaskan:
 
 Penjelasan harus menghubungkan kebutuhan bisnis dengan solusi teknis yang dikembangkan.
 
-## 14.3 Key Assumptions
+## 15.3 Key Assumptions
 
 Menjelaskan asumsi yang digunakan selama pengembangan.
 
@@ -1502,7 +1499,7 @@ Setiap asumsi harus disertai penjelasan singkat mengenai pengaruhnya terhadap im
 
 Asumsi tambahan yang muncul selama pengembangan juga harus dicatat.
 
-## 14.4 Selected Approach
+## 15.4 Selected Approach
 
 Menjelaskan pendekatan yang dipilih untuk menyelesaikan setiap permasalahan.
 
@@ -1519,7 +1516,7 @@ Pendekatan harus sesuai dengan implementasi yang benar-benar selesai.
 
 Apabila pendekatan berubah selama pengembangan, dokumentasikan pendekatan awal, pendekatan akhir, dan alasan perubahan.
 
-## 14.5 Architecture and Data Flow
+## 15.5 Architecture and Data Flow
 
 Menjelaskan arsitektur sistem dan aliran data dari awal hingga menghasilkan output.
 
@@ -1550,7 +1547,7 @@ Untuk RiskLens, alur utama yang perlu dijelaskan adalah:
 
 Sertakan diagram arsitektur atau data flow agar hubungan antar komponen mudah dipahami.
 
-## 14.6 Major Decisions
+## 15.6 Major Decisions
 
 Mencatat keputusan teknis penting selama pengembangan.
 
@@ -1579,7 +1576,7 @@ Contoh keputusan yang dapat didokumentasikan:
 
 Tabel tersebut merupakan keputusan awal yang direncanakan. Perbarui jika implementasi akhir berbeda.
 
-## 14.7 Security Considerations
+## 15.7 Security Considerations
 
 Menjelaskan pertimbangan keamanan selama pengembangan.
 
@@ -1596,7 +1593,7 @@ Hal yang perlu dibahas:
 
 Jelaskan juga fitur keamanan yang benar-benar diimplementasikan dan fitur yang masih berupa rekomendasi.
 
-## 14.8 Evaluation Strategy
+## 15.8 Evaluation Strategy
 
 Menjelaskan cara mengevaluasi keberhasilan sistem.
 
@@ -1632,7 +1629,7 @@ Untuk seluruh opsi assignment, jelaskan metode evaluasi yang digunakan, hasil ya
 
 Jangan mengklaim model memiliki akurasi tinggi tanpa hasil pengujian yang mendukung.
 
-## 14.9 Cost and Deployment Considerations
+## 15.9 Cost and Deployment Considerations
 
 Menjelaskan kebutuhan biaya dan strategi deployment.
 
@@ -1651,7 +1648,7 @@ Untuk implementasi awal, prioritaskan penggunaan library open-source dan lingkun
 
 Jelaskan perbedaan kebutuhan deployment untuk prototipe dan lingkungan produksi.
 
-## 14.10 Limitations
+## 15.10 Limitations
 
 Menjelaskan keterbatasan sistem yang ditemukan selama pengembangan.
 
@@ -1669,7 +1666,7 @@ Contoh:
 
 Dokumentasikan juga keterbatasan khusus yang ditemukan pada setiap opsi assignment.
 
-## 14.11 What You Would Improve for Production
+## 15.11 What You Would Improve for Production
 
 Menjelaskan peningkatan yang diperlukan apabila RiskLens akan dikembangkan menjadi sistem produksi.
 
@@ -1718,7 +1715,7 @@ Untuk masing-masing opsi assignment, jelaskan peningkatan yang paling relevan ap
 
 # 16. AI Assistance & Ownership Note
 
-## 15.1 Tujuan
+## 16.1 Tujuan
 
 AI Assistance & Ownership Note merupakan dokumentasi transparansi mengenai penggunaan AI selama pengembangan RiskLens.
 
@@ -1728,7 +1725,7 @@ Tujuannya adalah menunjukkan bahwa developer memahami solusi yang dibangun dan b
 
 Dokumen harus mencerminkan aktivitas pengembangan yang benar-benar terjadi, bukan klaim yang dibuat untuk melengkapi dokumentasi.
 
-## 15.2 Tools Used
+## 16.2 Tools Used
 
 Mencatat seluruh tools yang digunakan selama pengembangan.
 
@@ -1750,7 +1747,7 @@ Contoh:
 
 Daftar tersebut harus diperbarui sesuai tools yang benar-benar digunakan.
 
-## 15.3 What AI Generated
+## 16.3 What AI Generated
 
 Menjelaskan bagian pekerjaan yang mendapatkan bantuan AI.
 
@@ -1769,7 +1766,7 @@ Jelaskan bagian yang dihasilkan AI secara langsung dan bagian yang hanya mendapa
 
 Jangan mengklaim seluruh kode ditulis sendiri jika sebagian dihasilkan melalui bantuan AI.
 
-## 15.4 What You Designed Yourself
+## 16.4 What You Designed Yourself
 
 Menjelaskan keputusan dan pekerjaan yang dirancang atau ditentukan sendiri oleh developer.
 
@@ -1788,7 +1785,7 @@ Contoh:
 
 Bagian ini harus menggambarkan kontribusi developer yang benar-benar dilakukan.
 
-## 15.5 How You Reviewed Generated Code
+## 16.5 How You Reviewed Generated Code
 
 Menjelaskan bagaimana kode atau solusi yang dihasilkan AI diperiksa sebelum digunakan.
 
@@ -1806,7 +1803,7 @@ Contoh proses:
 
 Jelaskan metode review yang benar-benar dilakukan pada setiap opsi.
 
-## 15.6 One AI Suggestion You Rejected or Corrected
+## 16.6 One AI Suggestion You Rejected or Corrected
 
 Mencatat minimal satu saran AI yang ditolak atau dikoreksi.
 
@@ -1827,7 +1824,7 @@ Contoh format:
 
 Contoh harus berasal dari pengalaman pengembangan yang benar-benar terjadi.
 
-## 15.7 One Issue You Resolved
+## 16.7 One Issue You Resolved
 
 Mencatat minimal satu masalah teknis atau implementasi yang berhasil diselesaikan selama pengembangan.
 
@@ -1853,7 +1850,7 @@ Masalah yang dicatat dapat berupa:
 
 Gunakan masalah yang benar-benar ditemukan dan diselesaikan selama pengembangan.
 
-## 15.8 Remaining Uncertainties
+## 16.8 Remaining Uncertainties
 
 Menjelaskan hal-hal yang belum sepenuhnya dipahami, belum diuji, atau masih membutuhkan validasi.
 
@@ -1870,29 +1867,21 @@ Untuk setiap ketidakpastian, jelaskan apakah hal tersebut memengaruhi hasil akhi
 
 Jangan menyembunyikan ketidakpastian yang masih ada.
 
-## 15.9 Actual Time Spent per Option
+## 16.9 Actual Time Spent per Option
 
-Mencatat waktu aktual yang digunakan untuk menyelesaikan setiap opsi assignment.
-
-Gunakan tabel berikut:
+Waktu pengerjaan Option A dicatat pada `docs/documentation.md`.
 
 | Option | Aktivitas Utama | Waktu Aktual |
-|---|---|---|
-| Option A | [Aktivitas yang dikerjakan] | [Jam aktual] |
-| Option B | [Aktivitas yang dikerjakan] | [Jam aktual] |
-| Option C | [Aktivitas yang dikerjakan] | [Jam aktual] |
-| Option D | [Aktivitas yang dikerjakan] | [Jam aktual] |
-| Total | Seluruh aktivitas | [Total jam aktual] |
+|---|---|---:|
+| Option A | Fraud & Risk Intelligence (RiskLens) | 18 jam 35 menit |
+| Option B | Tidak dikerjakan | 0 jam |
+| Option C | Tidak dikerjakan | 0 jam |
+| Option D | Tidak dikerjakan | 0 jam |
+| **Total** | | **18 jam 35 menit** |
 
-Ketentuan:
+Rentang kalender pengerjaan adalah Senin, 28 Desember 2026 pukul 19.35 sampai Rabu, 30 Desember 2026 pukul 17.35, yaitu 46 jam. Rentang kalender tersebut mencakup jeda istirahat; total waktu kerja aktif dihitung dari interval mulai/berhenti yang dicatat.
 
-- Waktu harus mencerminkan durasi pengerjaan sebenarnya.
-- Jangan mengisi berdasarkan perkiraan jika catatan waktu tersedia.
-- Pisahkan waktu implementasi, debugging, testing, dan dokumentasi jika memungkinkan.
-- Waktu diskusi dan bantuan AI dapat dicatat sebagai bagian dari aktivitas pengerjaan.
-- Jika suatu opsi belum selesai, tetap catat waktu aktual yang sudah digunakan dan jelaskan statusnya.
-
-## 15.10 Ownership and Accountability
+## 16.10 Ownership and Accountability
 
 Developer bertanggung jawab terhadap seluruh hasil akhir proyek, termasuk kode yang mendapatkan bantuan AI.
 
@@ -1958,7 +1947,7 @@ docs/
 - [ ] Cost and deployment considerations dijelaskan.
 - [ ] Limitations dicatat.
 - [ ] Production improvements dijelaskan.
-- [ ] Pembahasan TDN mencakup Option A, B, C, dan D.
+- [ ] TDN menjelaskan Option A yang dipilih; opsi lain dicatat tidak dikerjakan.
 - [ ] AI Assistance & Ownership Note tersedia.
 - [ ] Tools used dicatat.
 - [ ] Kontribusi AI dijelaskan.
