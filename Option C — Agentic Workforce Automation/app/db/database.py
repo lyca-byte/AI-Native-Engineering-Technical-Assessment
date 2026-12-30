@@ -186,6 +186,26 @@ def initialize_database() -> None:
         UNIQUE (request_id, action_type)
     );
 
+    CREATE TABLE IF NOT EXISTS mock_erp_payments (
+        payment_id TEXT PRIMARY KEY,
+        request_id TEXT NOT NULL UNIQUE,
+        invoice_number TEXT NOT NULL,
+        vendor TEXT NOT NULL,
+        amount INTEGER NOT NULL CHECK (amount > 0),
+        currency TEXT NOT NULL CHECK (currency = 'IDR'),
+        idempotency_key TEXT NOT NULL UNIQUE,
+
+        status TEXT NOT NULL DEFAULT 'paid' CHECK (
+            status IN ('paid')
+        ),
+
+        created_at TEXT NOT NULL,
+
+        FOREIGN KEY (request_id)
+            REFERENCES requests(request_id)
+            ON DELETE RESTRICT
+    );
+
     CREATE TABLE IF NOT EXISTS audit_logs (
         audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
         event_id TEXT NOT NULL UNIQUE,
@@ -225,6 +245,9 @@ def initialize_database() -> None:
 
     CREATE INDEX IF NOT EXISTS idx_employees_active
         ON employees(is_active);
+
+    CREATE INDEX IF NOT EXISTS idx_mock_erp_invoice
+        ON mock_erp_payments(invoice_number);
     """
 
     with get_connection() as connection:
