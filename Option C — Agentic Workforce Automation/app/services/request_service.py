@@ -13,31 +13,29 @@ from app.services.classification_service import (
     ClassificationServiceError,
 )
 from app.services.employee_service import get_active_employee
+from app.services.policy_service import (
+    determine_required_approvers,
+    PolicyEvaluationError,
+)
 from app.services.validation_service import validate_request
 
 
 class SubmissionConflictError(Exception):
-    """
-    Raised when a submission key is reused for different request data.
-    """
+    """Raised when a submission key is reused for different request data."""
 
 
 def get_current_timestamp() -> str:
-    """
-    Return the current UTC timestamp in ISO 8601 format.
-    """
+    """Return the current UTC timestamp in ISO 8601 format."""
     return datetime.now(timezone.utc).isoformat()
 
 
 def record_audit_log(
-    request_id: str,
-    actor_employee_id: str,
+    request_id: str | None,
+    actor_employee_id: str | None,
     action: str,
     details: dict | None = None,
 ) -> None:
-    """
-    Record an event in the audit_logs table.
-    """
+    """Record an event in the audit_logs table."""
     with get_connection() as connection:
         connection.execute(
             """
@@ -68,9 +66,7 @@ def create_request_record(
     description: str,
     submission_key: str,
 ) -> None:
-    """
-    Save a new request before starting AI classification.
-    """
+    """Save a new request before starting AI classification."""
     timestamp = get_current_timestamp()
 
     with get_connection() as connection:
@@ -129,12 +125,7 @@ def find_existing_submission(
     employee_id: str,
     description: str,
 ) -> RequestSubmissionResponse | None:
-    """
-    Find an existing request using its submission key.
-
-    Return the existing response if the request data matches.
-    Raise SubmissionConflictError if the key belongs to different data.
-    """
+    """Find an existing request using its submission key."""
     with get_connection() as connection:
         row = connection.execute(
             """
@@ -167,13 +158,11 @@ def find_existing_submission(
 def update_request_status(
     request_id: str,
     status: str,
-    actor_employee_id: str,
+    actor_employee_id: str | None,
     action: str,
     details: dict | None = None,
 ) -> None:
-    """
-    Update a request status and record the corresponding audit event.
-    """
+    """Update request status and record the corresponding audit event."""
     timestamp = get_current_timestamp()
 
     with get_connection() as connection:
@@ -215,12 +204,11 @@ def save_classification_result(
     category: str,
     extracted_data: dict,
     validation_errors: dict,
+    required_approvers: list[str],
     status: str,
     actor_employee_id: str,
 ) -> None:
-    """
-    Save classification and validation results to the request record.
-    """
+    """Persist classification, validation, and policy results."""
     timestamp = get_current_timestamp()
 
     with get_connection() as connection:
@@ -230,6 +218,7 @@ def save_classification_result(
             SET category = ?,
                 extracted_data_json = ?,
                 validation_errors_json = ?,
+                required_approvers_json = ?,
                 status = ?,
                 updated_at = ?
             WHERE request_id = ?
@@ -238,6 +227,7 @@ def save_classification_result(
                 category,
                 serialize_json(extracted_data),
                 serialize_json(validation_errors),
+                serialize_json(required_approvers),
                 status,
                 timestamp,
                 request_id,
@@ -265,6 +255,7 @@ def save_classification_result(
                     "category": category,
                     "status": status,
                     "validation": validation_errors,
+                    "required_approvers": required_approvers,
                 }),
                 timestamp,
             ),
@@ -284,16 +275,14 @@ def submit_request(
     4. Update the status to Processing.
     5. Classify the request using Gemini.
     6. Validate extracted data deterministically.
-    7. Persist classification and validation results.
+    7. Evaluate the deterministic approval policy.
+    8. Persist classification, validation, and approver requirements.
     """
     employee = get_active_employee(submission.employee_id)
     employee_id = employee["employee_id"]
 
-    submission_key = (
-        submission.submission_key or str(uuid4())
-    )
+    submission_key = submission.submission_key or str(uuid4())
 
-    # Check whether this submission has already been processed.
     existing_request = find_existing_submission(
         submission_key=submission_key,
         employee_id=employee_id,
@@ -305,7 +294,6 @@ def submit_request(
 
     request_id = str(uuid4())
 
-    # Persist the request before calling the external AI service.
     try:
         create_request_record(
             request_id=request_id,
@@ -315,7 +303,6 @@ def submit_request(
         )
 
     except sqlite3.IntegrityError:
-        # Another request may have used this key concurrently.
         existing_request = find_existing_submission(
             submission_key=submission_key,
             employee_id=employee_id,
@@ -334,11 +321,8 @@ def submit_request(
         action="request_processing_started",
     )
 
-    # Call Gemini outside any database transaction.
     try:
-        classification = classify_request(
-            submission.description
-        )
+        classification = classify_request(submission.description)
 
     except ClassificationServiceError:
         update_request_status(
@@ -361,7 +345,6 @@ def submit_request(
             ),
         )
 
-    # Validate the AI extraction using deterministic Python rules.
     validation = validate_request(classification)
 
     validation_data = {
@@ -373,22 +356,40 @@ def submit_request(
 
     extracted_data = classification.extracted_data.model_dump()
 
-    if validation.is_valid:
-        # Policy routing will be implemented in the next phase.
-        final_status = "Processing"
-        response_message = (
-            "Request classified and validated successfully. "
-            "It is ready for policy routing."
-        )
-    else:
+    if not validation.is_valid:
         final_status = "Needs Clarification"
+        required_approvers = []
         response_message = validation.message
+
+    else:
+        try:
+            required_approvers = determine_required_approvers(
+                category=classification.category,
+                extracted_data=extracted_data,
+            )
+
+            final_status = "Pending Approval"
+            response_message = (
+                "Request classified, validated, and routed successfully. "
+                "It is waiting for the required approvals."
+            )
+
+        except PolicyEvaluationError as error:
+            final_status = "Failed"
+            required_approvers = []
+            response_message = (
+                "Request could not be evaluated by the approval policy."
+            )
+
+            validation_data["errors"].append(str(error))
+            validation_data["message"] = response_message
 
     save_classification_result(
         request_id=request_id,
         category=classification.category,
         extracted_data=extracted_data,
         validation_errors=validation_data,
+        required_approvers=required_approvers,
         status=final_status,
         actor_employee_id=employee_id,
     )

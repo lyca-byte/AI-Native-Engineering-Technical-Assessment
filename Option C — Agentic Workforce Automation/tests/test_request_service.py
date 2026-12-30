@@ -1,4 +1,6 @@
 
+import json
+
 import pytest
 
 from app.db import database
@@ -102,7 +104,7 @@ def test_submit_valid_request(
     valid_classification,
 ):
     """
-    A valid request should be saved and remain ready for policy routing.
+    A valid request should be routed to the required approver.
     """
     monkeypatch.setattr(
         request_service,
@@ -121,15 +123,21 @@ def test_submit_valid_request(
 
     result = request_service.submit_request(submission)
 
-    assert result.status == "Processing"
+    assert result.status == "Pending Approval"
     assert result.employee_id == "EMP001"
 
     record = get_request_record(result.request_id)
 
     assert record is not None
     assert record["category"] == "invoice_payment"
-    assert record["status"] == "Processing"
+    assert record["status"] == "Pending Approval"
     assert record["extracted_data_json"] is not None
+
+    required_approvers = json.loads(
+        record["required_approvers_json"]
+    )
+
+    assert required_approvers == ["Finance Approver"]
     assert count_requests() == 1
 
 
@@ -171,6 +179,7 @@ def test_submit_request_needs_clarification(
 
     assert record is not None
     assert record["status"] == "Needs Clarification"
+    assert record["required_approvers_json"] == "[]"
     assert count_requests() == 1
 
 
