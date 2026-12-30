@@ -1,0 +1,60 @@
+RISK LENS - ANOMALY BATCH AND MODEL PERSISTENCE TEST
+Started at (UTC): 2026-12-30T13:28:03.069026+00:00
+Completed at (UTC): 2026-12-30T13:28:09.686114+00:00
+Exit code: 0
+
+COMMAND
+D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_anomaly_based_batch_service.py tests/test_model_persistence_service.py -v -s
+
+STANDARD OUTPUT
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 10 items
+
+tests/test_anomaly_based_batch_service.py::test_anomaly_based_batch_evaluation_with_saved_model 
+ANOMALY-BASED BATCH EVALUATION
+Training records: 300
+Records read: 300
+Scored records: 300
+Excluded records: 0
+Ranked records: 300
+Model version: iforest_v1.0
+Feature count: 7
+Batch status: completed
+
+TOP 10 ANOMALY RANKING
+ anomaly_rank customer_id                     as_of  decision_function_score  anomaly_score  is_anomaly model_version feature_pipeline_version
+            1    CUST0134 2026-10-31 17:00:00+00:00                -0.174969       0.174969        True  iforest_v1.0    feature_pipeline_v1.0
+            2    CUST0031 2026-10-31 17:00:00+00:00                -0.170367       0.170367        True  iforest_v1.0    feature_pipeline_v1.0
+            3    CUST0139 2026-10-31 17:00:00+00:00                -0.160886       0.160886        True  iforest_v1.0    feature_pipeline_v1.0
+            4    CUST0150 2026-10-31 17:00:00+00:00                -0.149378       0.149378        True  iforest_v1.0    feature_pipeline_v1.0
+            5    CUST0079 2026-10-31 17:00:00+00:00                -0.147160       0.147160        True  iforest_v1.0    feature_pipeline_v1.0
+            6    CUST0133 2026-10-31 17:00:00+00:00                -0.145380       0.145380        True  iforest_v1.0    feature_pipeline_v1.0
+            7    CUST0219 2026-10-31 17:00:00+00:00                -0.141690       0.141690        True  iforest_v1.0    feature_pipeline_v1.0
+            8    CUST0041 2026-10-31 17:00:00+00:00                -0.139907       0.139907        True  iforest_v1.0    feature_pipeline_v1.0
+            9    CUST0059 2026-10-31 17:00:00+00:00                -0.130728       0.130728        True  iforest_v1.0    feature_pipeline_v1.0
+           10    CUST0282 2026-10-31 17:00:00+00:00                -0.128130       0.128130        True  iforest_v1.0    feature_pipeline_v1.0
+PASSED
+tests/test_anomaly_based_batch_service.py::test_batch_rejects_different_training_as_of PASSED
+tests/test_anomaly_based_batch_service.py::test_batch_rejects_different_feature_pipeline_version PASSED
+tests/test_anomaly_based_batch_service.py::test_batch_preserves_excluded_customer_details PASSED
+tests/test_model_persistence_service.py::test_save_and_load_model_successfully 
+MODEL PERSISTENCE RESULT
+Model saved: True
+Configuration saved: True
+Model loaded: True
+PASSED
+tests/test_model_persistence_service.py::test_loaded_model_produces_same_predictions PASSED
+tests/test_model_persistence_service.py::test_save_rejects_unfitted_pipeline PASSED
+tests/test_model_persistence_service.py::test_save_rejects_incompatible_model_version PASSED
+tests/test_model_persistence_service.py::test_load_rejects_missing_model_file PASSED
+tests/test_model_persistence_service.py::test_load_rejects_incompatible_model_configuration PASSED
+
+============================= 10 passed in 5.27s ==============================
+
+
+STANDARD ERROR

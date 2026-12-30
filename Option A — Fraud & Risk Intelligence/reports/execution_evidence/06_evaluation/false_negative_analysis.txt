@@ -1,0 +1,92 @@
+RISK LENS - FALSE NEGATIVE ANALYSIS REAL DATA
+Started at (UTC): 2026-12-30T13:31:18.285285+00:00
+Completed at (UTC): 2026-12-30T13:31:22.781832+00:00
+Exit code: 0
+
+COMMAND
+D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_false_negative_analysis_real_data.py -v -s
+
+STANDARD OUTPUT
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 1 item
+
+tests/test_false_negative_analysis_real_data.py::test_false_negative_analysis_with_real_data 
+======================================================================
+RISK LENS - FALSE NEGATIVE ANALYSIS
+======================================================================
+
+STEP 1: RULE-BASED BATCH EVALUATION
+Processed customers : 300
+
+STEP 2: ISOLATION FOREST BATCH EVALUATION
+Scored customers    : 300
+
+STEP 3: METHOD COMPARISON
+Compared customers  : 300
+
+STEP 4: REVIEWED OUTCOME EVALUATION
+Confirmed fraud      : 20
+Confirmed legitimate : 21
+Inconclusive          : 4
+Unreviewed            : 255
+
+STEP 5: FALSE NEGATIVE ANALYSIS
+
+----------------------------------------------------------------------
+FALSE NEGATIVE SUMMARY
+----------------------------------------------------------------------
+Confirmed fraud customers : 20
+Rule-Based false negatives : 12
+Rule-Based true positives  : 8
+Rule-Based false negative rate : 0.6000 (60.00%)
+
+Isolation Forest false negatives : 1
+Isolation Forest true positives  : 19
+Isolation Forest false negative rate : 0.0500 (5.00%)
+
+Overlap customers     : 1
+Rule-Based only       : 11
+Isolation Forest only : 0
+
+----------------------------------------------------------------------
+RULE-BASED FALSE NEGATIVE CUSTOMERS
+----------------------------------------------------------------------
+customer_id  rule_rank  risk_score risk_category triggered_rules reason_codes
+   CUST0033         64         0.0           Low              []           []
+   CUST0124        144         0.0           Low              []           []
+   CUST0152        167         0.0           Low              []           []
+   CUST0175        187         0.0           Low              []           []
+   CUST0188        200         0.0           Low              []           []
+   CUST0190        202         0.0           Low              []           []
+   CUST0194        206         0.0           Low              []           []
+   CUST0200        212         0.0           Low              []           []
+   CUST0210        220         0.0           Low              []           []
+   CUST0250        255         0.0           Low              []           []
+   CUST0260        263         0.0           Low              []           []
+   CUST0282        283         0.0           Low              []           []
+
+----------------------------------------------------------------------
+ISOLATION FOREST FALSE NEGATIVE CUSTOMERS
+----------------------------------------------------------------------
+customer_id  anomaly_rank  anomaly_score  is_anomaly
+   CUST0194            65      -0.005506       False
+
+----------------------------------------------------------------------
+FALSE NEGATIVE OVERLAP
+----------------------------------------------------------------------
+customer_id  rule_rank  anomaly_rank  risk_score  anomaly_score
+   CUST0194        206            65         0.0      -0.005506
+
+FALSE NEGATIVE ANALYSIS INTEGRATION PASSED
+PASSED
+
+============================== 1 passed in 3.58s ==============================
+
+
+STANDARD ERROR
+

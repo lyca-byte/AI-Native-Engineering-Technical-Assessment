@@ -1,0 +1,53 @@
+RISKLENS DATA PERSISTENCE EVIDENCE
+Test: Feature Persistence Service
+Captured at (UTC): 2026-12-30T13:18:02.980381+00:00
+Command: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m tests.test_feature_persistence_service
+Exit code: 0
+
+======================================================================
+TEST EXECUTION OUTPUT
+======================================================================
+
+STARTING FEATURE PERSISTENCE SERVICE TEST
+============================================================
+
+TEST DATA SETUP
+One customer created.
+Feature database tables created.
+
+TEST 1: INSERT NEW FEATURE SNAPSHOT
+New feature snapshot inserted.
+Snapshot ID: 1
+
+TEST 2: VERIFY PERSISTED FEATURE VALUES
+All eight feature values persisted.
+All eight feature statuses persisted.
+Decimal values converted to JSON-compatible numbers.
+
+TEST 3: IDEMPOTENT PERSISTENCE
+Repeated snapshot updated instead of duplicated.
+Snapshot count: 1
+
+TEST 4: UPDATE EXISTING FEATURE VALUES
+Existing feature values updated correctly.
+
+TEST 5: DIFFERENT AS_OF CREATES NEW SNAPSHOT
+New as_of created a separate snapshot.
+Snapshot count: 2
+
+TEST 6: UNKNOWN CUSTOMER
+Unknown customer correctly rejected.
+
+TEST 7: NAIVE DATETIME REJECTION
+Naive as_of correctly rejected.
+
+TEST 8: INCOMPLETE FEATURE VALIDATION
+Incomplete feature set correctly rejected.
+
+TEST 9: FEATURE METADATA
+Customer ID verified.
+Pipeline version verified.
+Creation and update timestamps verified.
+
+ALL FEATURE PERSISTENCE TESTS PASSED
+

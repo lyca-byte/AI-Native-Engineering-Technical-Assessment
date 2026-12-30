@@ -1,0 +1,47 @@
+RISKLENS DATASET GENERATION — ARTIFACT INVENTORY
+Evidence captured at (UTC): 2026-12-30T13:09:40.907961+00:00
+Source: existing project files; generator was NOT rerun.
+
+Raw dataset files:
+- File: data\raw\customer_profiles.csv
+  Records: 300
+  Columns (7): customer_id, full_name, email, phone_number, registration_date, account_status, legacy_blocked
+  SHA-256: c1908cec62a7e227b199f99c07b2cff8f6011010a1758492d78c0aa6489289e6
+- File: data\raw\devices.csv
+  Records: 50
+  Columns (5): device_id, device_type, operating_system, browser, first_seen_at
+  SHA-256: 225f7bef924eb2373c2e7fa28ca52941d741e7a343c128ce213ddbe4e68a5dad
+- File: data\raw\login_events.csv
+  Records: 2001
+  Columns (7): event_id, customer_id, device_id, event_timestamp, ip_address, location, login_status
+  SHA-256: d18f47cbb04caa51d5e79a60d4b73423898e3599bbeb69f63c14b9e4e7dfdb24
+- File: data\raw\reviewed_outcomes.csv
+  Records: 45
+  Columns (5): review_id, customer_id, review_timestamp, outcome, analyst_note
+  SHA-256: 8c98bcbd95f22244ba6b04c97221e15d6488f210867889933c16550a290bced3
+- File: data\raw\transactions.csv
+  Records: 3001
+  Columns (8): transaction_id, customer_id, device_id, transaction_timestamp, amount, transaction_type, transaction_status, merchant_id
+  SHA-256: cf7fe99d04151c40262bbe3038bd37fc077186cfe105a1fda2251c543ef0f25d
+
+Processed dataset files:
+- File: data\processed\customer_profiles_cleaned.csv
+  Records: 300
+  Columns (7): customer_id, full_name, email, phone_number, registration_date, account_status, legacy_blocked
+  SHA-256: cd5e5cfe33e803a78ce2dfa61f8a562728aff468403650723a623398ac035344
+- File: data\processed\devices_cleaned.csv
+  Records: 50
+  Columns (5): device_id, device_type, operating_system, browser, first_seen_at
+  SHA-256: 3145a7e4c3bded9a96590d50de4831322c3a037bf1fa2055158fbeee20ff9158
+- File: data\processed\login_events_cleaned.csv
+  Records: 1995
+  Columns (7): event_id, customer_id, device_id, event_timestamp, ip_address, location, login_status
+  SHA-256: 55df9247831a7f7505e625771ad897425323f09c9be5b0ea2a91b8c320101c43
+- File: data\processed\reviewed_outcomes_cleaned.csv
+  Records: 45
+  Columns (5): review_id, customer_id, review_timestamp, outcome, analyst_note
+  SHA-256: d2c204b77969990d0285119750ddc9fbe5b1dc11396f5e88a245598d4ea598db
+- File: data\processed\transactions_cleaned.csv
+  Records: 2994
+  Columns (8): transaction_id, customer_id, device_id, transaction_timestamp, amount, transaction_type, transaction_status, merchant_id
+  SHA-256: 381fc66b3243148a4715a6c4c5d3f819278e97212e65546d705cbf0e9a2fe5da

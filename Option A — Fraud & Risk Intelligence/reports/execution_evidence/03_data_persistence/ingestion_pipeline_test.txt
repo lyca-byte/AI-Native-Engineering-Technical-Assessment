@@ -1,0 +1,65 @@
+RISKLENS DATA PERSISTENCE EVIDENCE
+Test: Database Ingestion Pipeline
+Captured at (UTC): 2026-12-30T13:18:01.575381+00:00
+Command: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_database_ingestion_pipeline.py -v -s
+Exit code: 0
+
+======================================================================
+TEST EXECUTION OUTPUT
+======================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 1 item
+
+tests/test_database_ingestion_pipeline.py::test_database_ingestion_pipeline 
+STARTING DATABASE & INGESTION PIPELINE TEST
+============================================================
+
+TEST 1: DATABASE TABLE CREATION
+Tables created: 8
+All eight expected tables exist.
+
+TEST 2: FOREIGN KEY ENFORCEMENT
+Invalid foreign key references were rejected.
+
+TEST 3: CREATE TEST DATA
+Five test CSV files created.
+Each dataset contains one record.
+
+TEST 4: FIRST INGESTION
+customer_profiles: accepted=1, duplicates=0, status=completed
+devices: accepted=1, duplicates=0, status=completed
+login_events: accepted=1, duplicates=0, status=completed
+transactions: accepted=1, duplicates=0, status=completed
+reviewed_outcomes: accepted=1, duplicates=0, status=completed
+Five records successfully inserted.
+
+TEST 5: SECOND INGESTION / IDEMPOTENCY
+customer_profiles: accepted=0, duplicates=1, status=completed
+devices: accepted=0, duplicates=1, status=completed
+login_events: accepted=0, duplicates=1, status=completed
+transactions: accepted=0, duplicates=1, status=completed
+reviewed_outcomes: accepted=0, duplicates=1, status=completed
+No additional operational records were inserted.
+
+TEST 6: CONFLICT DETECTION AND QUARANTINE
+Conflicts quarantined: 1
+Batch status: completed
+Conflicting record was quarantined.
+Original database record remained unchanged.
+
+TEST 7: BATCH HISTORY
+Total batches: 11
+Completed batches: 11
+Failed batches: 0
+
+ALL DATABASE & INGESTION PIPELINE TESTS PASSED
+PASSED
+
+============================== 1 passed in 1.97s ==============================
+

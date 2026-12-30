@@ -1,0 +1,26 @@
+RISK LENS - ANOMALY RANKING VALIDATION TEST
+Started at (UTC): 2026-12-30T13:28:09.688115+00:00
+Completed at (UTC): 2026-12-30T13:28:13.087116+00:00
+Exit code: 0
+
+COMMAND
+D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_anomaly_ranking_service.py -k tie_breaker or duplicate_customer_ids or non_finite_anomaly_scores or missing_required_columns -v -s
+
+STANDARD OUTPUT
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 5 items / 1 deselected / 4 selected
+
+tests/test_anomaly_ranking_service.py::test_ranking_uses_customer_id_as_tie_breaker PASSED
+tests/test_anomaly_ranking_service.py::test_ranking_rejects_duplicate_customer_ids PASSED
+tests/test_anomaly_ranking_service.py::test_ranking_rejects_non_finite_anomaly_scores PASSED
+tests/test_anomaly_ranking_service.py::test_ranking_rejects_missing_required_columns PASSED
+
+======================= 4 passed, 1 deselected in 2.16s =======================
+
+
+STANDARD ERROR

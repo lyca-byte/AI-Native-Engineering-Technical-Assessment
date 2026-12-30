@@ -1,0 +1,137 @@
+RISK LENS - METHOD COMPARISON REAL DATA
+Started at (UTC): 2026-12-30T13:31:08.524287+00:00
+Completed at (UTC): 2026-12-30T13:31:13.641286+00:00
+Exit code: 0
+
+COMMAND
+D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_method_comparison_real_data.py -v -s
+
+STANDARD OUTPUT
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 1 item
+
+tests/test_method_comparison_real_data.py::test_method_comparison_with_real_data 
+======================================================================
+RISK LENS - REAL DATA METHOD COMPARISON
+======================================================================
+
+STEP 1: RULE-BASED BATCH EVALUATION
+Processed customers : 300
+Method version      : rules_v1.0
+
+STEP 2: ISOLATION FOREST BATCH EVALUATION
+Scored customers    : 300
+Model version       : iforest_v1.0
+
+STEP 3: METHOD COMPARISON
+Customers compared : 300
+Top-N               : 20
+Overlap             : 11
+Rule-Based only     : 9
+Anomaly-Based only  : 9
+Jaccard similarity  : 0.3793
+
+STEP 4: TOP RULE-BASED CUSTOMERS
+----------------------------------------------------------------------
+ rule_rank customer_id  risk_score risk_category
+         1    CUST0059        40.0        Medium
+         2    CUST0257        40.0        Medium
+         3    CUST0020        35.0        Medium
+         4    CUST0023        35.0        Medium
+         5    CUST0030        35.0        Medium
+         6    CUST0031        35.0        Medium
+         7    CUST0041        35.0        Medium
+         8    CUST0063        35.0        Medium
+         9    CUST0068        35.0        Medium
+        10    CUST0072        35.0        Medium
+        11    CUST0077        35.0        Medium
+        12    CUST0090        35.0        Medium
+        13    CUST0104        35.0        Medium
+        14    CUST0105        35.0        Medium
+        15    CUST0106        35.0        Medium
+        16    CUST0133        35.0        Medium
+        17    CUST0134        35.0        Medium
+        18    CUST0139        35.0        Medium
+        19    CUST0150        35.0        Medium
+        20    CUST0155        35.0        Medium
+
+STEP 5: TOP ISOLATION FOREST CUSTOMERS
+----------------------------------------------------------------------
+ anomaly_rank customer_id  anomaly_score  is_anomaly
+            1    CUST0134       0.174969        True
+            2    CUST0031       0.170367        True
+            3    CUST0139       0.160886        True
+            4    CUST0150       0.149378        True
+            5    CUST0079       0.147160        True
+            6    CUST0133       0.145380        True
+            7    CUST0219       0.141690        True
+            8    CUST0041       0.139907        True
+            9    CUST0059       0.130728        True
+           10    CUST0282       0.128130        True
+           11    CUST0090       0.125305        True
+           12    CUST0251       0.109647        True
+           13    CUST0205       0.101013        True
+           14    CUST0260       0.100225        True
+           15    CUST0104       0.099099        True
+           16    CUST0188       0.093668        True
+           17    CUST0015       0.088428        True
+           18    CUST0227       0.087132        True
+           19    CUST0020       0.082234        True
+           20    CUST0030       0.080632        True
+
+STEP 6: TOP-N OVERLAP
+----------------------------------------------------------------------
+customer_id  rule_rank  anomaly_rank  risk_score  anomaly_score  rank_difference
+   CUST0059          1             9        40.0       0.130728               -8
+   CUST0020          3            19        35.0       0.082234              -16
+   CUST0030          5            20        35.0       0.080632              -15
+   CUST0031          6             2        35.0       0.170367                4
+   CUST0041          7             8        35.0       0.139907               -1
+   CUST0090         12            11        35.0       0.125305                1
+   CUST0104         13            15        35.0       0.099099               -2
+   CUST0133         16             6        35.0       0.145380               10
+   CUST0134         17             1        35.0       0.174969               16
+   CUST0139         18             3        35.0       0.160886               15
+   CUST0150         19             4        35.0       0.149378               15
+
+STEP 7: RULE-BASED ONLY
+----------------------------------------------------------------------
+customer_id  rule_rank  anomaly_rank
+   CUST0257          2            56
+   CUST0023          4            43
+   CUST0063          8            55
+   CUST0068          9            37
+   CUST0072         10            34
+   CUST0077         11            48
+   CUST0105         14            25
+   CUST0106         15            28
+   CUST0155         20            36
+
+STEP 8: ISOLATION FOREST ONLY
+----------------------------------------------------------------------
+customer_id  rule_rank  anomaly_rank
+   CUST0205         22            13
+   CUST0219         24             7
+   CUST0227         25            18
+   CUST0251         26            12
+   CUST0015         50            17
+   CUST0079        103             5
+   CUST0188        200            16
+   CUST0260        263            14
+   CUST0282        283            10
+
+======================================================================
+ALL REAL DATA METHOD COMPARISON TESTS PASSED
+======================================================================
+PASSED
+
+============================== 1 passed in 4.13s ==============================
+
+
+STANDARD ERROR
+

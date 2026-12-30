@@ -1,0 +1,49 @@
+RISK LENS - AUTHENTICATION AND AUTHORIZATION TEST
+Started at (UTC): 2026-12-30T13:33:52.521374+00:00
+Completed at (UTC): 2026-12-30T13:33:57.904386+00:00
+Exit code: 0
+
+COMMAND
+D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_auth_routes.py tests/test_customer_api_auth.py tests/test_review_api_auth.py -v -s
+
+STANDARD OUTPUT
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 20 items
+
+tests/test_auth_routes.py::test_login_page_returns_successful_response PASSED
+tests/test_auth_routes.py::test_successful_login_establishes_session PASSED
+tests/test_auth_routes.py::test_login_rejects_invalid_credentials PASSED
+tests/test_auth_routes.py::test_login_rejects_invalid_csrf_token PASSED
+tests/test_auth_routes.py::test_login_rejects_missing_csrf_token PASSED
+tests/test_auth_routes.py::test_logout_rejects_unauthenticated_request PASSED
+tests/test_auth_routes.py::test_successful_logout_clears_session PASSED
+tests/test_auth_routes.py::test_dashboard_redirects_unauthenticated_user PASSED
+tests/test_auth_routes.py::test_customer_detail_redirects_unauthenticated_user PASSED
+tests/test_customer_api_auth.py::test_customer_list_rejects_unauthenticated_request PASSED
+tests/test_customer_api_auth.py::test_customer_detail_rejects_unauthenticated_request PASSED
+tests/test_customer_api_auth.py::test_customer_detail_allows_authenticated_analyst PASSED
+tests/test_review_api_auth.py::test_review_api_rejects_unauthenticated_request PASSED
+tests/test_review_api_auth.py::test_review_api_rejects_missing_csrf_token PASSED
+tests/test_review_api_auth.py::test_review_api_rejects_invalid_csrf_token PASSED
+tests/test_review_api_auth.py::test_review_api_allows_authenticated_request_with_valid_csrf PASSED
+tests/test_review_api_auth.py::test_review_api_returns_404_when_customer_does_not_exist PASSED
+tests/test_review_api_auth.py::test_review_api_rejects_invalid_outcome PASSED
+tests/test_review_api_auth.py::test_review_api_rejects_analyst_note_exceeding_maximum_length PASSED
+tests/test_review_api_auth.py::test_review_api_normalizes_analyst_note_before_service_call PASSED
+
+============================== warnings summary ===============================
+.venv\lib\site-packages\starlette\testclient.py:40
+  D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 1 warning in 4.12s ========================
+
+
+STANDARD ERROR
+

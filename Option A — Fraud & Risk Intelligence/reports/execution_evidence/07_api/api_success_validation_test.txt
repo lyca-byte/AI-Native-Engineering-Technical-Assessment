@@ -1,0 +1,49 @@
+RISK LENS - API SUCCESS AND VALIDATION TEST
+Started at (UTC): 2026-12-30T13:33:45.539371+00:00
+Completed at (UTC): 2026-12-30T13:33:52.520379+00:00
+Exit code: 0
+
+COMMAND
+D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A — Fraud & Risk Intelligence\.venv\Scripts\python.exe -m pytest tests/test_customer_routes.py tests/test_risk_routes.py tests/test_review_routes.py -v -s
+
+STANDARD OUTPUT
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-8.3.4, pluggy-1.7.0 -- D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, Faker-33.1.0
+collecting ... collected 20 items
+
+tests/test_customer_routes.py::test_list_customers_success PASSED
+tests/test_customer_routes.py::test_list_customers_pagination PASSED
+tests/test_customer_routes.py::test_list_customers_invalid_pagination[params0] PASSED
+tests/test_customer_routes.py::test_list_customers_invalid_pagination[params1] PASSED
+tests/test_customer_routes.py::test_get_customer_detail_success PASSED
+tests/test_customer_routes.py::test_get_customer_detail_not_found PASSED
+tests/test_risk_routes.py::test_get_customer_risk_success PASSED
+tests/test_risk_routes.py::test_get_customer_risk_not_found PASSED
+tests/test_risk_routes.py::test_get_review_queue_success[rule_based] PASSED
+tests/test_risk_routes.py::test_get_review_queue_success[isolation_forest] PASSED
+tests/test_risk_routes.py::test_get_review_queue_default_method PASSED
+tests/test_risk_routes.py::test_get_review_queue_invalid_method PASSED
+tests/test_risk_routes.py::test_get_review_queue_without_feature_snapshot PASSED
+tests/test_review_routes.py::test_create_customer_review_success PASSED
+tests/test_review_routes.py::test_create_customer_review_supported_outcomes[confirmed_fraud] PASSED
+tests/test_review_routes.py::test_create_customer_review_supported_outcomes[confirmed_legitimate] PASSED
+tests/test_review_routes.py::test_create_customer_review_supported_outcomes[inconclusive] PASSED
+tests/test_review_routes.py::test_create_customer_review_customer_not_found PASSED
+tests/test_review_routes.py::test_create_customer_review_invalid_outcome PASSED
+tests/test_review_routes.py::test_create_customer_review_missing_outcome PASSED
+
+============================== warnings summary ===============================
+.venv\lib\site-packages\starlette\testclient.py:40
+  D:\Mini_Project\AI Solution Engineer Assessment 2027\Option A � Fraud & Risk Intelligence\.venv\lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 1 warning in 5.30s ========================
+
+
+STANDARD ERROR
+

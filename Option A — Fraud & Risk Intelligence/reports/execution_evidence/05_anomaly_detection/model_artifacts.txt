@@ -1,0 +1,29 @@
+RISK LENS - ANOMALY DETECTION MODEL ARTIFACT EVIDENCE
+Captured at (UTC): 2026-12-30T13:28:03.064027+00:00
+
+MODEL ARTIFACT
+Filename: isolation_forest.joblib
+Size (bytes): 1416134
+SHA-256: dc00ae92e7bfeb64edf9358e86cae67b507e696b2b657a72135ef733f54278c2
+
+MODEL CONFIGURATION
+Algorithm: IsolationForest
+Model version: iforest_v1.0
+Feature pipeline version: feature_pipeline_v1.0
+Source feature count: 8
+Model feature count: 7
+Feature columns: ['transaction_count_7d', 'transaction_count_30d', 'average_transaction_amount_30d', 'max_transaction_amount_30d', 'failed_login_count_7d', 'distinct_devices_30d', 'distinct_ip_count_30d']
+Excluded features: ['new_device_count_7d']
+Preprocessing: {'add_indicator': True, 'imputer': 'SimpleImputer', 'keep_empty_features': True, 'strategy': 'median'}
+Model parameters: {'contamination': 'auto', 'max_samples': 'auto', 'n_estimators': 200, 'n_jobs': -1, 'random_state': 42}
+
+TRAINING METADATA
+Training status: completed
+Training as_of: 2026-10-31T17:00:00+00:00
+Training records: 300
+Excluded records: 0
+Training model version: iforest_v1.0
+Training feature pipeline version: feature_pipeline_v1.0
+
+NOTE
+This evidence records the existing saved artifact and its configuration. It does not retrain or modify the model.

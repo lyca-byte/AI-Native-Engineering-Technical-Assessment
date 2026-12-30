@@ -1,0 +1,12 @@
+quarantine_file,source_file,source_row_number,occurrences_in_file,duplicate_entry,source_record_id,rejection_reasons
+login_events_quarantine.csv,login_events.csv,2,1,false,,"[""missing_required_field:event_id"", ""missing_identifier:event_id"", ""missing_source_id""]"
+login_events_quarantine.csv,login_events.csv,4,2,true,LOGIN000003,"[""unknown_customer_reference""]"
+login_events_quarantine.csv,login_events.csv,5,2,true,LOGIN000004,"[""unknown_device_reference""]"
+login_events_quarantine.csv,login_events.csv,6,1,false,LOGIN000005,"[""invalid_category:login_status""]"
+login_events_quarantine.csv,login_events.csv,7,1,false,LOGIN000006,"[""invalid_timestamp:event_timestamp""]"
+transactions_quarantine.csv,transactions.csv,2,1,false,,"[""missing_required_field:transaction_id"", ""missing_identifier:transaction_id"", ""missing_source_id""]"
+transactions_quarantine.csv,transactions.csv,4,2,true,TXN000003,"[""unknown_customer_reference""]"
+transactions_quarantine.csv,transactions.csv,5,2,true,TXN000004,"[""unknown_device_reference""]"
+transactions_quarantine.csv,transactions.csv,6,1,false,TXN000005,"[""non_positive_transaction_amount""]"
+transactions_quarantine.csv,transactions.csv,7,1,false,TXN000006,"[""invalid_category:transaction_status""]"
+transactions_quarantine.csv,transactions.csv,8,1,false,TXN000007,"[""invalid_timestamp:transaction_timestamp""]"
