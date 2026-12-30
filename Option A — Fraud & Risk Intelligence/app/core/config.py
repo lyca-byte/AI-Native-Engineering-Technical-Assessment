@@ -2,8 +2,15 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parents[2]
+
+# Load local environment variables from the project root.
+# Existing operating-system environment variables take precedence.
+load_dotenv(BASE_DIR / ".env")
 
 
 class Settings:
@@ -23,6 +30,25 @@ class Settings:
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL",
         f"sqlite:///{BASE_DIR / 'data' / 'risklens.db'}"
+    )
+
+    # Security configuration
+    SECRET_KEY: str = os.getenv("RISK_LENS_SECRET_KEY", "")
+    ANALYST_USERNAME: str = os.getenv(
+        "RISK_LENS_ANALYST_USERNAME", ""
+    )
+    ANALYST_PASSWORD_HASH: str = os.getenv(
+        "RISK_LENS_ANALYST_PASSWORD_HASH", ""
+    )
+
+    # Session configuration
+    SESSION_COOKIE_NAME: str = "risklens_session"
+    SESSION_MAX_AGE_SECONDS: int = int(
+        os.getenv("RISK_LENS_SESSION_MAX_AGE", "3600")
+    )
+    SESSION_COOKIE_SECURE: bool = (
+        os.getenv("RISK_LENS_COOKIE_SECURE", "false").lower()
+        in {"true", "1", "yes"}
     )
 
     # Data directories

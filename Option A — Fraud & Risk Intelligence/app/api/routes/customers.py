@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.api.customer_api_service import CustomerAPIService
+from app.core.auth import require_analyst
 from app.database.connection import get_db
 from app.schemas.customer import (
     CustomerDetailResponse,
@@ -24,8 +25,9 @@ def list_customers(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1),
     db: Session = Depends(get_db),
+    _: str = Depends(require_analyst),
 ):
-    """Retrieve customers with pagination."""
+    """Retrieve customers with pagination for authenticated analysts."""
 
     return CustomerAPIService.list_customers(
         db=db,
@@ -41,8 +43,9 @@ def list_customers(
 def get_customer_detail(
     customer_id: str,
     db: Session = Depends(get_db),
+    _: str = Depends(require_analyst),
 ):
-    """Retrieve complete investigation details for one customer."""
+    """Retrieve customer investigation details for authenticated analysts."""
 
     result = CustomerAPIService.get_customer_detail(
         db=db,

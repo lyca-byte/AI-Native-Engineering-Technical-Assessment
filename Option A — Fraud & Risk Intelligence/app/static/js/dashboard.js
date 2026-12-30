@@ -120,6 +120,7 @@ function getNestedValue(object, keys) {
  * ke bagian yang memanggil fungsi ini.
  */
 
+
 async function fetchJson(url, options = {}) {
     const response = await fetch(url, {
         headers: {
@@ -128,6 +129,11 @@ async function fetchJson(url, options = {}) {
         },
         ...options
     });
+
+    if (response.status === 401) {
+        window.location.assign("/login");
+        throw new Error("Authentication required. Redirecting to login.");
+    }
 
     let data;
 
@@ -152,6 +158,7 @@ async function fetchJson(url, options = {}) {
 
     return data;
 }
+
 
 
 /*

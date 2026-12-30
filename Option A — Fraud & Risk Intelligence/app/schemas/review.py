@@ -2,7 +2,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 ReviewOutcome = Literal[
@@ -16,7 +16,18 @@ class ReviewCreateRequest(BaseModel):
     """Request body for submitting an analyst investigation review."""
 
     outcome: ReviewOutcome
-    analyst_note: str | None = None
+    analyst_note: str | None = Field(default=None, max_length=1000)
+
+    @field_validator("analyst_note", mode="before")
+    @classmethod
+    def normalize_analyst_note(cls, value):
+        """Trim whitespace and convert empty notes to None."""
+
+        if isinstance(value, str):
+            normalized_value = value.strip()
+            return normalized_value or None
+
+        return value
 
 
 class ReviewResponse(BaseModel):

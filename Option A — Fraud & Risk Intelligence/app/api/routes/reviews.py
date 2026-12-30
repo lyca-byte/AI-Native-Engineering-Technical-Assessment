@@ -1,7 +1,9 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.review_api_service import ReviewAPIService
+from app.core.auth import require_analyst, require_csrf_token
 from app.database.connection import get_db
 from app.schemas.review import (
     ReviewCreateRequest,
@@ -24,8 +26,10 @@ def create_customer_review(
     customer_id: str,
     request: ReviewCreateRequest,
     db: Session = Depends(get_db),
+    _: str = Depends(require_analyst),
+    __: None = Depends(require_csrf_token),
 ):
-    """Create an analyst investigation review for a customer."""
+    """Create an investigation review for an authenticated analyst."""
 
     result = ReviewAPIService.create_review(
         db=db,

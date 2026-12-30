@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta
+        name="csrf-token"
+        content="{{ csrf_token }}"
+    >
+
     <title>{% block title %}{{ app_name }}{% endblock %}</title>
 
     <link
@@ -18,6 +23,7 @@
     <div class="app-layout">
 
         <aside class="sidebar">
+
             <div class="sidebar-brand">
                 <a href="/dashboard">{{ app_name }}</a>
                 <p>Fraud Risk Intelligence</p>
@@ -30,11 +36,30 @@
             </nav>
 
             <div class="sidebar-footer">
+                <span>Signed in as {{ analyst_username }}</span>
+
+                <form method="POST" action="/logout">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="secondary-button"
+                    >
+                        Sign Out
+                    </button>
+                </form>
+
                 <span>Investigation System</span>
             </div>
+
         </aside>
 
         <main class="main-content">
+
             <header class="topbar">
                 <div>
                     <span class="topbar-label">
@@ -46,6 +71,7 @@
             <div class="page-content">
                 {% block content %}{% endblock %}
             </div>
+
         </main>
 
     </div>

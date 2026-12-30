@@ -2,13 +2,15 @@
 from datetime import datetime, timezone
 
 import pytest
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+from starlette.middleware.sessions import SessionMiddleware
 
 from app.api.routes.customers import router
+from app.core import auth
 from app.database.base import Base
 from app.database.connection import get_db
 from app.models import CustomerProfile
@@ -78,10 +80,26 @@ def sample_customers(db_session):
 
 
 @pytest.fixture
-def client(db_session):
-    """Create a test client using the isolated database."""
+def client(db_session, monkeypatch):
+    """Create an authenticated test client using an isolated database."""
+
+    monkeypatch.setattr(
+        auth.settings,
+        "ANALYST_USERNAME",
+        "test_analyst",
+    )
 
     app = FastAPI()
+
+    app.add_middleware(
+        SessionMiddleware,
+        secret_key="test-session-secret-key-for-route-tests",
+        session_cookie=auth.settings.SESSION_COOKIE_NAME,
+        max_age=auth.settings.SESSION_MAX_AGE_SECONDS,
+        same_site="lax",
+        https_only=False,
+    )
+
     app.include_router(router)
 
     def override_get_db():
@@ -89,7 +107,21 @@ def client(db_session):
 
     app.dependency_overrides[get_db] = override_get_db
 
-    return TestClient(app)
+    @app.get("/test-session")
+    def create_test_session(request: Request):
+        """Create an authenticated analyst session for testing."""
+
+        request.session["analyst_username"] = "test_analyst"
+        request.session["csrf_token"] = "test-csrf-token"
+
+        return {"status": "authenticated"}
+
+    test_client = TestClient(app)
+
+    session_response = test_client.get("/test-session")
+    assert session_response.status_code == 200
+
+    return test_client
 
 
 def test_list_customers_success(client, sample_customers):

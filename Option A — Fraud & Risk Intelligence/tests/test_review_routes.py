@@ -1,19 +1,38 @@
+
 import pytest
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
+from starlette.middleware.sessions import SessionMiddleware
 
 from app.api.routes.reviews import router
 from app.api.review_api_service import ReviewAPIService
+from app.core import auth
 from app.database.connection import get_db
 from app.schemas.review import ReviewResponse
 
 
 @pytest.fixture
-def client():
-    """Create an isolated FastAPI application for route testing."""
+def client(monkeypatch):
+    """Create an isolated authenticated FastAPI application."""
+
+    monkeypatch.setattr(
+        auth.settings,
+        "ANALYST_USERNAME",
+        "test_analyst",
+    )
 
     app = FastAPI()
+
+    app.add_middleware(
+        SessionMiddleware,
+        secret_key="test-session-secret-key-for-route-tests",
+        session_cookie=auth.settings.SESSION_COOKIE_NAME,
+        max_age=auth.settings.SESSION_MAX_AGE_SECONDS,
+        same_site="lax",
+        https_only=False,
+    )
+
     app.include_router(router)
 
     def override_get_db():
@@ -21,7 +40,24 @@ def client():
 
     app.dependency_overrides[get_db] = override_get_db
 
-    return TestClient(app)
+    @app.get("/test-session")
+    def create_test_session(request: Request):
+        """Create an authenticated session for route tests."""
+
+        request.session["analyst_username"] = "test_analyst"
+        request.session["csrf_token"] = "test-csrf-token"
+
+        return {"status": "authenticated"}
+
+    test_client = TestClient(
+        app,
+        headers={"X-CSRF-Token": "test-csrf-token"},
+    )
+
+    session_response = test_client.get("/test-session")
+    assert session_response.status_code == 200
+
+    return test_client
 
 
 def make_review_response(

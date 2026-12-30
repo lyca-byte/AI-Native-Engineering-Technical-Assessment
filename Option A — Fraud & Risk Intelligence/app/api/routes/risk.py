@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.api.risk_api_service import RiskAPIService
 from app.api.review_queue_api_service import ReviewQueueAPIService
+from app.core.auth import require_analyst
 from app.database.connection import get_db
 from app.schemas.risk import ReviewQueueResponse
 
@@ -20,8 +21,9 @@ router = APIRouter(
 def get_customer_risk(
     customer_id: str,
     db: Session = Depends(get_db),
+    _: str = Depends(require_analyst),
 ):
-    """Retrieve both risk assessment results for one customer."""
+    """Retrieve both risk assessment results for an authenticated analyst."""
 
     result = RiskAPIService.get_customer_risk(
         db=db,
@@ -47,8 +49,9 @@ def get_review_queue(
         "isolation_forest",
     ] = Query(default="rule_based"),
     db: Session = Depends(get_db),
+    _: str = Depends(require_analyst),
 ):
-    """Retrieve the investigation queue using one selected method."""
+    """Retrieve the investigation queue for authenticated analysts."""
 
     try:
         return ReviewQueueAPIService.get_review_queue(

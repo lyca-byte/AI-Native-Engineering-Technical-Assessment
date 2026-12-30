@@ -119,10 +119,15 @@ function getCustomerId() {
     return customerIdElement?.textContent.trim() || "";
 }
 
+function getCsrfToken() {
+    return document.querySelector('meta[name="csrf-token"]')?.content || "";
+}
+
 
 /*
  * 3. API request helper
  */
+
 
 async function fetchJson(url, options = {}) {
     const response = await fetch(url, {
@@ -132,6 +137,11 @@ async function fetchJson(url, options = {}) {
             ...(options.headers || {})
         }
     });
+
+    if (response.status === 401) {
+        window.location.assign("/login");
+        throw new Error("Authentication required. Redirecting to login.");
+    }
 
     let data;
 
@@ -158,6 +168,7 @@ async function fetchJson(url, options = {}) {
 
     return data;
 }
+
 
 
 /*
@@ -200,25 +211,11 @@ function renderLoginHistory(events) {
     events.forEach((event) => {
         const row = document.createElement("tr");
 
-        row.appendChild(
-            createCell(formatDate(event.event_timestamp))
-        );
-
-        row.appendChild(
-            createCell(event.device_id)
-        );
-
-        row.appendChild(
-            createCell(event.ip_address)
-        );
-
-        row.appendChild(
-            createCell(event.location)
-        );
-
-        row.appendChild(
-            createCell(event.login_status)
-        );
+        row.appendChild(createCell(formatDate(event.event_timestamp)));
+        row.appendChild(createCell(event.device_id));
+        row.appendChild(createCell(event.ip_address));
+        row.appendChild(createCell(event.location));
+        row.appendChild(createCell(event.login_status));
 
         loginHistoryBody.appendChild(row);
     });
@@ -249,29 +246,12 @@ function renderTransactionHistory(transactions) {
     transactions.forEach((transaction) => {
         const row = document.createElement("tr");
 
-        row.appendChild(
-            createCell(formatDate(transaction.transaction_timestamp))
-        );
-
-        row.appendChild(
-            createCell(transaction.transaction_id)
-        );
-
-        row.appendChild(
-            createCell(formatNumber(transaction.amount))
-        );
-
-        row.appendChild(
-            createCell(transaction.transaction_type)
-        );
-
-        row.appendChild(
-            createCell(transaction.transaction_status)
-        );
-
-        row.appendChild(
-            createCell(transaction.device_id)
-        );
+        row.appendChild(createCell(formatDate(transaction.transaction_timestamp)));
+        row.appendChild(createCell(transaction.transaction_id));
+        row.appendChild(createCell(formatNumber(transaction.amount)));
+        row.appendChild(createCell(transaction.transaction_type));
+        row.appendChild(createCell(transaction.transaction_status));
+        row.appendChild(createCell(transaction.device_id));
 
         transactionHistoryBody.appendChild(row);
     });
@@ -302,25 +282,11 @@ function renderDeviceHistory(devices) {
     devices.forEach((device) => {
         const row = document.createElement("tr");
 
-        row.appendChild(
-            createCell(device.device_id)
-        );
-
-        row.appendChild(
-            createCell(device.device_type)
-        );
-
-        row.appendChild(
-            createCell(device.operating_system)
-        );
-
-        row.appendChild(
-            createCell(device.browser)
-        );
-
-        row.appendChild(
-            createCell(formatDate(device.first_seen_at))
-        );
+        row.appendChild(createCell(device.device_id));
+        row.appendChild(createCell(device.device_type));
+        row.appendChild(createCell(device.operating_system));
+        row.appendChild(createCell(device.browser));
+        row.appendChild(createCell(formatDate(device.first_seen_at)));
 
         deviceHistoryBody.appendChild(row);
     });
@@ -336,30 +302,16 @@ function renderRiskAssessment(data) {
     const anomalyRisk = data.anomaly_risk;
 
     if (ruleBasedRisk) {
-        setText(
-            riskScoreElement,
-            formatNumber(ruleBasedRisk.risk_score, 0)
-        );
-
-        setText(
-            riskCategoryElement,
-            ruleBasedRisk.risk_category
-        );
+        setText(riskScoreElement, formatNumber(ruleBasedRisk.risk_score, 0));
+        setText(riskCategoryElement, ruleBasedRisk.risk_category);
     } else {
         setText(riskScoreElement, "-");
         setText(riskCategoryElement, "-");
     }
 
     if (anomalyRisk) {
-        setText(
-            anomalyScoreElement,
-            formatNumber(anomalyRisk.anomaly_score, 4)
-        );
-
-        setText(
-            anomalyRankElement,
-            anomalyRisk.anomaly_rank
-        );
+        setText(anomalyScoreElement, formatNumber(anomalyRisk.anomaly_score, 4));
+        setText(anomalyRankElement, anomalyRisk.anomaly_rank);
     } else {
         setText(anomalyScoreElement, "-");
         setText(anomalyRankElement, "-");
@@ -390,9 +342,7 @@ function renderRiskEvidence(ruleBasedRisk, anomalyRisk) {
     riskEvidenceElement.replaceChildren();
 
     if (!ruleBasedRisk && !anomalyRisk) {
-        riskEvidenceElement.textContent =
-            "No risk evidence available.";
-
+        riskEvidenceElement.textContent = "No risk evidence available.";
         return;
     }
 
@@ -407,10 +357,7 @@ function renderRiskEvidence(ruleBasedRisk, anomalyRisk) {
 
         if (reasonCodes.length === 0) {
             const message = document.createElement("p");
-
-            message.textContent =
-                "No rule-based reason codes triggered.";
-
+            message.textContent = "No rule-based reason codes triggered.";
             riskEvidenceElement.appendChild(message);
         }
 
@@ -527,18 +474,11 @@ async function loadCustomerDetail() {
     const customerId = getCustomerId();
 
     if (!customerId) {
-        setStatus(
-            customerStatusElement,
-            "Customer ID is missing.",
-            true
-        );
+        setStatus(customerStatusElement, "Customer ID is missing.", true);
         return;
     }
 
-    setStatus(
-        customerStatusElement,
-        "Loading customer information..."
-    );
+    setStatus(customerStatusElement, "Loading customer information...");
 
     try {
         const data = await fetchJson(
@@ -551,10 +491,7 @@ async function loadCustomerDetail() {
         renderDeviceHistory(data.devices || []);
 
         renderRiskAssessment(data);
-
-        renderReviewHistory(
-            data.investigation_reviews || []
-        );
+        renderReviewHistory(data.investigation_reviews || []);
 
         setStatus(
             customerStatusElement,
@@ -574,10 +511,7 @@ async function loadCustomerDetail() {
             true
         );
 
-        console.error(
-            "Failed to load customer detail:",
-            error
-        );
+        console.error("Failed to load customer detail:", error);
     }
 }
 
@@ -594,11 +528,7 @@ async function submitInvestigationReview(event) {
     const customerId = getCustomerId();
 
     if (!customerId) {
-        setStatus(
-            reviewSubmitStatusElement,
-            "Customer ID is missing.",
-            true
-        );
+        setStatus(reviewSubmitStatusElement, "Customer ID is missing.", true);
         return;
     }
 
@@ -609,6 +539,17 @@ async function submitInvestigationReview(event) {
         setStatus(
             reviewSubmitStatusElement,
             "Please select an investigation outcome.",
+            true
+        );
+        return;
+    }
+
+    const csrfToken = getCsrfToken();
+
+    if (!csrfToken) {
+        setStatus(
+            reviewSubmitStatusElement,
+            "Security token is missing. Please reload the page.",
             true
         );
         return;
@@ -629,7 +570,8 @@ async function submitInvestigationReview(event) {
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
                 },
                 body: JSON.stringify({
                     outcome: outcome,
@@ -654,10 +596,7 @@ async function submitInvestigationReview(event) {
             true
         );
 
-        console.error(
-            "Failed to submit investigation review:",
-            error
-        );
+        console.error("Failed to submit investigation review:", error);
 
     } finally {
         if (submitReviewButton) {

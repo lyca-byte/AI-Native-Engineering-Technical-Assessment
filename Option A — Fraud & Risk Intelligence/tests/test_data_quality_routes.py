@@ -1,11 +1,17 @@
 
+import base64
+import json
 from datetime import datetime, timezone
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from itsdangerous import TimestampSigner
+from starlette.middleware.sessions import SessionMiddleware
 
 from app.api.routes.data_quality import router
+from app.core import auth
+from app.core.config import settings
 from app.database.connection import get_db
 
 
@@ -14,19 +20,50 @@ GENERATED_AT = datetime(
 )
 
 
-@pytest.fixture
-def client():
-    """Create a test client with a dummy database dependency."""
+def create_authenticated_session_cookie(username: str) -> str:
+    """Create a signed session cookie for an authenticated analyst."""
 
-    app = FastAPI()
-    app.include_router(router)
+    session_data = {
+        "analyst_username": username,
+        "csrf_token": "test-csrf-token",
+    }
+    encoded_session = base64.b64encode(
+        json.dumps(session_data).encode("utf-8")
+    )
+    signer = TimestampSigner(settings.SECRET_KEY)
+    return signer.sign(encoded_session).decode("utf-8")
+
+
+@pytest.fixture
+def client(monkeypatch):
+    """Create a test client with database and analyst session dependencies."""
+
+    monkeypatch.setattr(auth.settings, "ANALYST_USERNAME", "test_analyst")
+
+    assert settings.SECRET_KEY, "Session secret key is not configured."
+
+    test_app = FastAPI()
+    test_app.add_middleware(
+        SessionMiddleware,
+        secret_key=settings.SECRET_KEY,
+        session_cookie=settings.SESSION_COOKIE_NAME,
+        max_age=settings.SESSION_MAX_AGE_SECONDS,
+        same_site="lax",
+        https_only=settings.SESSION_COOKIE_SECURE,
+    )
+    test_app.include_router(router)
 
     def override_get_db():
         yield object()
 
-    app.dependency_overrides[get_db] = override_get_db
+    test_app.dependency_overrides[get_db] = override_get_db
 
-    return TestClient(app)
+    with TestClient(test_app) as test_client:
+        test_client.cookies.set(
+            settings.SESSION_COOKIE_NAME,
+            create_authenticated_session_cookie("test_analyst"),
+        )
+        yield test_client
 
 
 def make_data_quality_report():
@@ -60,10 +97,18 @@ def make_data_quality_report():
     }
 
 
-def test_get_data_quality_success(
-    client,
-    monkeypatch,
-):
+def test_get_data_quality_requires_authentication(client):
+    """Unauthenticated requests should receive HTTP 401."""
+
+    client.cookies.clear()
+
+    response = client.get("/api/data-quality")
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Authentication required."
+
+
+def test_get_data_quality_success(client, monkeypatch):
     """Endpoint should return the data quality report."""
 
     expected_result = make_data_quality_report()
@@ -89,16 +134,11 @@ def test_get_data_quality_success(
     assert len(data["datasets"]) == 1
 
 
-def test_get_data_quality_missing_dataset_files(
-    client,
-    monkeypatch,
-):
+def test_get_data_quality_missing_dataset_files(client, monkeypatch):
     """Missing required dataset files should return HTTP 503."""
 
     def mock_generate_report(db):
-        raise FileNotFoundError(
-            "Required dataset file not found."
-        )
+        raise FileNotFoundError("Required dataset file not found.")
 
     monkeypatch.setattr(
         "app.api.routes.data_quality.DataQualityAPIService.generate_report",
@@ -113,16 +153,11 @@ def test_get_data_quality_missing_dataset_files(
     )
 
 
-def test_get_data_quality_inconsistent_data(
-    client,
-    monkeypatch,
-):
+def test_get_data_quality_inconsistent_data(client, monkeypatch):
     """Inconsistent data should return HTTP 500."""
 
     def mock_generate_report(db):
-        raise ValueError(
-            "Data quality counts are inconsistent."
-        )
+        raise ValueError("Data quality counts are inconsistent.")
 
     monkeypatch.setattr(
         "app.api.routes.data_quality.DataQualityAPIService.generate_report",
@@ -137,11 +172,8 @@ def test_get_data_quality_inconsistent_data(
     )
 
 
-def test_get_data_quality_calls_service_once(
-    client,
-    monkeypatch,
-):
-    """Endpoint should delegate report generation to the API service."""
+def test_get_data_quality_calls_service_once(client, monkeypatch):
+    """Endpoint should delegate report generation to the API service once."""
 
     call_count = 0
 

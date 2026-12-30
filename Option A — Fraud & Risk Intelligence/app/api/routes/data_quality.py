@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.data_quality_api_service import DataQualityAPIService
+from app.core.auth import require_analyst
 from app.database.connection import get_db
 from app.schemas.data_quality import DataQualityResponse
 
@@ -19,14 +20,14 @@ router = APIRouter(
 )
 def get_data_quality(
     db: Session = Depends(get_db),
+    _: str = Depends(require_analyst),
 ):
-    """Retrieve a read-only data quality report."""
+    """Retrieve a read-only data quality report for authenticated analysts."""
 
     try:
         return DataQualityAPIService.generate_report(
             db=db,
         )
-
     except FileNotFoundError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
