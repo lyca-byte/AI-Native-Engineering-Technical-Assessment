@@ -1,4 +1,3 @@
-
 import json
 
 import pytest
@@ -291,6 +290,81 @@ def test_successful_execution_is_idempotent(
     assert execution["attempt_count"] == 1
 
     assert get_request_status(invoice_request) == "Completed"
+
+
+def test_successful_execution_replay_does_not_require_approval(
+    test_database,
+    invoice_request,
+    monkeypatch,
+):
+    """
+    A successful execution can be replayed without approval records.
+
+    Replaying must return the stored result without calling
+    the integration a second time.
+    """
+    approve_invoice(invoice_request)
+
+    integration_calls = []
+
+    def fake_payment(**kwargs):
+        integration_calls.append(kwargs)
+
+        return {
+            "payment_id": "PAY-EXEC-005",
+            "status": "paid",
+        }
+
+    monkeypatch.setattr(
+        execution_service,
+        "process_invoice_payment",
+        fake_payment,
+    )
+
+    first_result = execution_service.execute_request(invoice_request)
+
+    assert first_result["success"] is True
+    assert first_result["already_processed"] is False
+
+    assert len(integration_calls) == 1
+
+    # Simulate approval records becoming unavailable after completion.
+    with database.get_connection() as connection:
+        connection.execute(
+            """
+            DELETE FROM approvals
+            WHERE request_id = ?
+            """,
+            (invoice_request,),
+        )
+
+    second_result = execution_service.execute_request(invoice_request)
+
+    assert second_result["success"] is True
+    assert second_result["already_processed"] is True
+
+    assert second_result["execution"] == first_result["execution"]
+
+    # The integration must not be invoked again.
+    assert len(integration_calls) == 1
+
+    execution = get_execution_record(invoice_request)
+
+    assert execution["status"] == "succeeded"
+    assert execution["attempt_count"] == 1
+
+    assert get_request_status(invoice_request) == "Completed"
+
+    # Replay must not create another execution-started audit event.
+    assert get_audit_count(
+        invoice_request,
+        "execution_started",
+    ) == 1
+
+    assert get_audit_count(
+        invoice_request,
+        "execution_succeeded",
+    ) == 1
 
 
 def test_failed_execution_can_be_retried(

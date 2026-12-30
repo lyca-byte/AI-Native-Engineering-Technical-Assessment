@@ -1,4 +1,3 @@
-
 import json
 from datetime import datetime, timezone
 from uuid import NAMESPACE_URL, uuid4, uuid5
@@ -324,6 +323,9 @@ def claim_execution(
 
     Existing pending or unknown executions are never retried
     automatically.
+
+    A successful execution replay does not require approval
+    verification because it does not initiate a new operation.
     """
     request_id = request["request_id"]
     timestamp = get_current_timestamp()
@@ -344,12 +346,6 @@ def claim_execution(
             raise ExecutionNotAllowedError(
                 f"Request '{request_id}' was not found."
             )
-
-        verify_required_approvals(
-            connection,
-            request_id,
-            request["required_approvers"],
-        )
 
         existing = connection.execute(
             """
@@ -373,6 +369,12 @@ def claim_execution(
                 )
 
             if existing["status"] == "succeeded":
+                if current_request["status"] != "Completed":
+                    raise ExecutionConflictError(
+                        "Execution succeeded, but the request status "
+                        "is not Completed."
+                    )
+
                 try:
                     response = json.loads(
                         existing["tool_response_json"] or "{}"
@@ -387,6 +389,15 @@ def claim_execution(
                     "execution": response,
                 }
 
+        # Approval verification is required for every operation
+        # that may initiate a new integration call or retry.
+        verify_required_approvals(
+            connection,
+            request_id,
+            request["required_approvers"],
+        )
+
+        if existing is not None:
             if existing["status"] == "pending":
                 raise ExecutionAlreadyInProgressError(
                     "An execution is already pending. "
